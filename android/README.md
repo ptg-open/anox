@@ -19,11 +19,13 @@ export ANDROID_HOME="$HOME/Library/Android/sdk"
 ./build.sh
 ```
 
-Set `ANDROID_NDK_HOME` if the NDK is installed outside the SDK. The first build
-downloads checksum-pinned NoX Core and SDL source archives and their build
-dependencies. The script places generated code in `.work/` and writes the
-APK to `app/build/outputs/apk/debug/app-debug.apk`. If the checkout moves,
-the script creates a fresh native build cache for the new path.
+Set `ANDROID_NDK_HOME` if the NDK is installed outside the SDK. The native
+build uses the Git subtrees listed in [Native sources](../vendor/SOURCES.md).
+A first build may download Gradle and Android build dependencies. Once those
+are cached, use `./build.sh --offline` to build without downloads. The script
+places generated code in `.work/` and writes the APK to
+`app/build/outputs/apk/debug/app-debug.apk`. If the checkout moves, the script
+creates a fresh native build cache for the new path.
 
 The APK uses the build machine's Android debug signing key for personal testing.
 Keep that key to update the existing installation. After authorizing USB

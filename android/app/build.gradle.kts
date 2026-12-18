@@ -12,13 +12,13 @@ android {
         applicationId = "org.noxmac.android"
         minSdk = 34
         targetSdk = 36
-        versionCode = 7
-        versionName = "0.1.6"
+        versionCode = 8
+        versionName = "0.1.7"
         ndk { abiFilters += "arm64-v8a" }
     }
 
     sourceSets.named("main") {
-        java.srcDir(rootProject.file(".work/sdl/android-project/app/src/main/java"))
+        java.srcDir(rootProject.file("../vendor/sdl/android-project/app/src/main/java"))
         assets.srcDir(rootProject.file(".work/package/assets"))
         jniLibs.srcDir(rootProject.file(".work/package/jniLibs"))
     }
