@@ -1,0 +1,104 @@
+# Build and install Nox on Android
+
+The development APK targets ARM64 phones on Android 14 or later. The reference
+device is the Pixel 8. The [specification](../docs/android/spec.md) and
+[milestones](../docs/android/implementation-plan.md) describe the intended
+release and its acceptance tests.
+
+## Build on a Mac
+
+Install Android Studio, Android SDK Platform 36.1, Android Build Tools 36.0.0,
+Platform Tools and NDK 29.0.14206865. Make CMake 3.29 or later, Ninja, Python 3
+and glslang available on `PATH`.
+
+```sh
+brew install cmake ninja glslang
+cd android
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+./build.sh
+```
+
+Set `ANDROID_NDK_HOME` if the NDK is installed outside the SDK. The first build
+downloads checksum-pinned NoX Core and SDL source archives and their build
+dependencies. The script places generated code in `.work/` and writes the
+APK to `app/build/outputs/apk/debug/app-debug.apk`. If the checkout moves,
+the script creates a fresh native build cache for the new path.
+
+The APK uses the build machine's Android debug signing key for personal testing.
+Keep that key to update the existing installation. After authorizing USB
+debugging on the Pixel, run the following from the `android` directory.
+
+```sh
+"$ANDROID_HOME/platform-tools/adb" install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+## Import game files
+
+If you already installed NoX Core on Mac with your GOG data, use its
+`~/Library/Application Support/NoXCore/GameData` folder. Otherwise, run
+`brew install innoextract` and unpack the GOG installer locally.
+
+```sh
+innoextract --gog --exclude-temp --output-dir "$HOME/Downloads/GameData" \
+    'setup_nox_1.2_gog_v2_(93536).exe'
+```
+
+Transfer the extracted folder or a ZIP of it to the phone. To create a ZIP
+from the Mac installation, run the following.
+
+```sh
+ditto -c -k --keepParent "$HOME/Library/Application Support/NoXCore/GameData" "$HOME/Downloads/NoxGameData.zip"
+```
+
+Open **Nox**, choose **Import ZIP** or **Select folder**, and tap **Play** once
+the import completes. The phone keeps a private copy. The build uses only
+engine and application resources. Your GOG installer and game data stay separate.
+
+Use the Android launcher to verify or reimport game files and change touch
+settings. The in-game **Menu** button opens the native save and pause menu.
+
+## Transfer a campaign save
+
+Quit gameplay before transferring saves. On the Mac, save slots live in
+`~/Library/Application Support/NoXCore/UserData/Save`. Back up this folder
+before replacing a slot.
+
+- **Mac to Android**. Make a ZIP of the Mac `Save` folder. In the Android
+  launcher choose **Import saves**, select the ZIP and choose which slots to
+  restore. Confirm any occupied destination you want to replace.
+- **Android to Mac**. Choose **Export saves** and copy the ZIP to the Mac.
+  Open the ZIP and copy complete slot folders, including their nested maps,
+  into the Mac `Save` folder while NoX Core is closed.
+
+The launcher offers **Restore recovery save** when a completed interruption
+snapshot exists. Choose a slot there and open it through **Solo**.
+
+## Verification status
+
+The debug-signed ARM64 APK passes signature and 16 KB alignment checks.
+Inspection found only declared engine and app resources. The GOG installer
+was present in the checkout during the build.
+
+- Imported a separately supplied ZIP on a Pixel 6 emulator, reached the
+  Warrior campaign in airplane mode, moved with the thumbstick and wrote a
+  normal save. An in-place APK update preserved the game files and saves.
+- Reimported an extracted folder, verified its checksums and loaded a save
+  offline. A ZIP with missing game files left the active copy in place. Force
+  stopping the first launch of a staged replacement restored the previous
+  copy on restart and preserved the original save.
+- Loaded a Conjurer slot from Mac NoX Core on Android, then exported an Android
+  recovery checkpoint and loaded it in an isolated Mac NoX Core profile.
+  Moving via tap-to-move kept the inventory open with auto-close disabled.
+  Long-press showed a drop prompt, and dragging assigned an item shortcut.
+- Started the Wizard campaign offline, entered a name with the phone keyboard,
+  dismissed the enlarged opening dialogue by touch and checked that the
+  thumbstick closes the inventory when auto-close is enabled.
+- Pressing Home and locking the emulator each wrote a recovery checkpoint.
+  Returning to the current activity showed **Tap to resume**. After a force
+  stop, the launcher restored the newer checkpoint to an empty slot and the
+  engine loaded it. The recovery copy and the original campaign slot were
+  both preserved.
+
+The physical Pixel 8 performance target, complete playthroughs of all three
+campaigns and remaining phone UI polish still need release testing.
