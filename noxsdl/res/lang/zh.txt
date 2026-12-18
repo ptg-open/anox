@@ -1,0 +1,5990 @@
+# NoX Core's own text: 简体中文 (Simplified Chinese). UTF-8; written by noxsdl/l10n/l10n.py (extract, apply, format).
+# Machine translation unless marked @ok (a native speaker checked it).
+# [section], then "name = text": the key is section.name; name[one] [few] [many] [other] give a
+# plural's forms. @stale: the English changed since (shown in English until translated again).
+# Keep every {placeholder}, %d and ## id. \n is a new line, \t a tab, \s a space at either end,
+# \\ a backslash, \@ an @ starting a text's last word. CONTRIBUTING.md has the whole format.
+
+[book]
+mod_cooldown = 冷却 {s} 秒
+mod_tab = 模组技能
+
+[console.load]
+ambiguous = 有多个模组包含名为{map}的地图（{mods}）。请指明要载入哪一个，例如：load {mod}/{map}
+mod_data = {map}属于{mod}，该模组使用自己的游戏数据。请用{mod}创建主机来游玩。
+name_taken = 本游戏已有自己的名为{map}的地图，因此无法在此载入{mod}的同名地图。
+party_busy = 小队暂时无法前往{map}（正在存档，或房主已掉线）。请稍后再试。
+
+[content.audio]
+nothing_to_play = 无可播放内容
+
+[content.background]
+black = 黑色
+checker = 棋盘格
+grey = 灰色
+magenta = 品红
+white = 白色
+
+[content.browser]
+changed_only = 仅看改动
+changed_only_tip = 只显示内容包改动过的记录（与搜索同用时，只显示其中匹配的）
+first_5000 = \s（仅前5000条）
+missing = 缺失
+n_changed = {n}项改动
+n_found = 找到{n}项
+play = 播放
+search_hint = 搜索所有文件的记录
+
+[content.changes]
+col_change = 改动
+col_reach = 影响范围
+col_what = 内容
+hd_pack_image = 高清包 #{index}  {name}
+hd_put_in = 已放入高清图像
+hd_removed = 已移除高清图像
+image_replaced = 图像已替换
+made_like = 仿照{name}制作
+more_variants = \s（另有{n}个）
+new_type = thing.bin  新类型{name}
+none = 无改动：一切与游戏文件一致。
+removed = 已移除
+revert = 还原
+sound_from = 来自{file}
+sound_in_pack = 在包中
+sound_taken_out = 已从包中取出
+stock_new_type = （新类型）
+stock_none = （无）
+value_removed = {stock} -> 已移除
+
+[content.character]
+beard = 络腮胡
+body = 身体（任意颜色）
+cloth_colour = {garment}  (UserColor{n})
+clothes = 服装（modifier.bin 的 UserColor1-32）
+clothes_note = .plr 文件会指定这32种之一；颜色取自 modifier.bin\n（内容包的 modifier.patch 可以修改它们，对所有拥有该内容包的玩家生效）。
+conjurer = 召唤师
+doll_note = 与角色创建界面中的样子一致。
+game_install = {folder}中有 GAME.EXE（是游戏安装目录）：请保存到其他位置
+games_colours = 游戏配色...
+games_colours_tip = 角色创建界面中此项的32种颜色
+goatee = 山羊胡
+hair = 头发
+in_game_folder = 该位置在游戏文件夹内：请保存到其他位置（例如游戏的副本）
+man = 男
+multiplayer = 多人角色。
+mustache = 八字胡
+name_length = 名字长度为1到24个字符。
+no_doll = （video.bag 中没有人偶的图片）
+no_file_name = 未指定文件名
+off_bald = 关：光头
+off_none = 关：无
+pants = 裤子
+plr_filter = Nox角色
+quest = 探险角色。
+same_file = 这是读取它的原文件：请另存为新文件
+save_tip = 写入一个新的 .plr（绝不覆盖此文件，也绝不写入游戏文件夹）。要用它游玩，请把它放入\n游戏副本的 Save 文件夹。
+shirt = 衬衫
+shirt_trim = 衬衫饰边
+shoe_trim = 鞋子饰边
+shoes = 鞋子
+skin = 皮肤
+solo = 单人角色。
+warrior = 战士
+who = {class}，{level}级，{sex}。{kind}
+wizard = 巫师
+woman = 女
+
+[content.check]
+bad_colour = 颜色是三个0-255的数字（r g b）；否则游戏会拒绝整个文件
+bad_slot = 槽位应为 COLOR1 .. COLOR6；否则游戏会拒绝整个文件
+no_numbers = 没有数字
+not_number = 不是数字（游戏读作0）
+not_whole = 不是整数（游戏读作{n}）
+outside_range = {value}不在{min} .. {max}范围内
+too_many_numbers = 超过255个数字（游戏只读取前255个）
+unknown_name = '{name}'是游戏不认识的名称（不起任何作用）
+unknown_sound = '{name}'不是游戏的音效名称：将没有声音
+word_not_number = '{word}'不是数字（游戏读作0）
+
+[content.common]
+cancel = 取消
+cant_save = 无法保存：{error}
+files_exist = 以下文件已存在，将被替换：{files}
+no = 否
+not_saved = 未保存：{why}
+not_there = 不存在：{why}
+ok = 确定
+overwrite_title = 覆盖？
+play = 播放
+replace_ask = {file}已存在。要替换吗？
+replace_title = 替换？
+saved_file = 已保存{file}
+show_in_folder = 在文件夹中显示
+thing_bin_not_loaded = thing.bin 未能载入。
+yes = 是
+
+[content.compare]
+empty = 空图像（0 x 0）：不绘制任何内容
+fill = 用 video.bag 填充
+fill_tip = 在高清窗格中，包内没有高清图像的帧显示 video.bag 图像，与 NoX Core 的绘制方式相同
+fit = 适应
+loading = 正在载入...
+no_bag_image = 此处没有 video.bag 图像
+no_hd = 包中没有此槽位的高清图像
+no_pack = 未打开图像包
+side_by_side = 并排
+stand_in = 包中没有此帧的高清图像：显示 video.bag 图像
+tab_tip = Tab 在 video.bag 和高清之间切换
+tint = 着色
+tint_tip = 用示例颜色为材质槽像素着色（数据中为灰色，由游戏着色）
+zoom = 缩放{n}x
+
+[content.dialog]
+image_pack_filter = 图像包
+
+[content.field.equip]
+armor_value = 护甲：可抵挡的打击伤害比例。
+classuse = 可使用它的职业，以'+'连接（缺省：任何人）。由房主决定谁可以装备它；玩家自己的副本决定“警告”光标以及是否自动换用其他武器，因此没有此包的玩家会看到这些表现不同（不会造成不同步）。
+color1 = 物品灰色部分所用的材质颜色1（r g b）。
+color2 = 材质颜色2。
+color3 = 材质颜色3。
+color4 = 材质颜色4。
+color5 = 材质颜色5。
+color6 = 材质颜色6。
+damage_coefficient = 武器：力量每超过 REQUIRED_STRENGTH 一点所增加的伤害。
+damage_min = 武器：最小伤害。
+damage_type = 武器：伤害类型。原版游戏的读取器会读取它（不认识的名称会导致整个文件失败）；NoX Core 不使用它。
+desc = 名称的字符串 id。
+durability = 在网络游戏中的生命值。
+effectiveness = 效能修饰重新着色的颜色槽。
+material = 材质修饰重新着色的颜色槽。
+primaryenchantment = 第一个附魔重新着色的颜色槽。
+range = 武器：近战打击超出持用者边缘的距离，或远程武器的射程。（机器人使用自己的副本进行规划。）
+required_strength = 武器：使用它所需的力量。
+secondaryenchantment = 第二个附魔重新着色的颜色槽。
+
+[content.field.gamedata]
+arrow_trap_damage = 箭矢陷阱的伤害；毒云的持续秒数。
+base_health = 单人：每个职业起始的1级属性。
+berserker_charge_delay = 战士技能再次就绪前的帧数（HUD 的冷却会显示）。
+berserker_charge_duration = 技能持续时间（帧）。（机器人读取自己的副本。）
+berserker_damage = 狂战冲锋：命中伤害；眩晕时间以及撞墙时损失的生命比例。
+bolt_solo_damage_min = 单人：弓箭手弩箭的最小伤害。
+burn_duration = 燃烧火焰的持续时间；复仇之拳和陨石术。
+camper_radius_sq = 反蹲点：半径（平方）和计时器。
+counterspell_range = 反制法术和反转术的半径。
+death_ball_collide_damage = 死亡球的伤害和爆炸。
+death_ray_out_radius = 死亡射线的半径和伤害。
+default_ammo_amount = 新箭袋中的箭或飞环数量。
+earthquake_range = 地震术的半径、伤害和屏幕震动。
+energy_bolt_trap_cost = 该法术放入陷阱时消耗的法力（快捷栏据此变暗）。
+fear_enchant_duration = 附魔的持续帧数。
+field_guide_damage_bonus = 单人：对图鉴中生物的伤害倍率。
+fire_spell_protection = 各防护附魔的减免量，按威力。
+fireball_speed_coeff = 火球速度；牵引术和推斥术的力度，按威力。
+flagball_poss_duration = 旗球：玩家可持球的帧数；球的重置速度。
+generator_max_active_creatures_high = 生成器按其设置保持的最多存活生物数；附近怪物的上限。
+item_damage_percentage = 穿戴的物品（或格挡的盾牌）承受的打击伤害比例。
+kotr_king_kills_pawn_points = 王国之王的得分。
+lightning_range = 闪电和能量箭：范围、伤害，以及一道电弧持续打击的时间。
+magic_missile_count = 每次施放的飞弹或小精灵数，以及同时存在的上限，按威力（达到上限时法术变灰）。
+magic_missile_damage = 魔法飞弹的伤害、追踪范围和推力。
+mana_bomb_init_power = 湮灭的蓄力、爆炸和震动。
+mana_bomb_out_radius = 湮灭的外圈爆炸半径（蓄力火花的光环会显示）。
+mana_drain_coeff = 吸取法力、生命引导、传送前的延迟。
+mana_drain_range = 吸取法力的范围。（机器人使用自己的副本进行规划。）
+max_extra_lives = 探险：额外生命的上限；开始时的生命数。
+max_harpoon_distance = 鱼叉的范围、持续时间、伤害和拉力。
+max_harpoon_flight_distance = 鱼叉的最远飞行距离。（机器人使用自己的副本进行规划。）
+max_trap_count = 玩家可拥有的符文陷阱和自爆者的上限；符文的范围。
+minions_always_stage = 探险阶段：必定出现首领、传送门关闭的阶段；离开倒计时。
+oblivion_staff_recharge_rate = 湮灭法杖的充能帧数；一名玩家最多可持有的自然之力法杖数。
+pixie_return_timeout = 小精灵和追踪法术放弃追踪前的秒数。
+player_difficulty_delta = 探险难度：每多一名玩家的变化；玩家受到的伤害；怪物生命值。
+quest_durability_multiplier = 探险：武器和护甲耐久度、法杖充能。
+quest_hardcore_stage = 探险：硬核刷怪；生成器的生命上限。
+quest_spell_worth_multiplier = 探险商店价格；商店停售安卡的阶段；修理价格。
+quest_vamp_dur_multiplier = 探险：吸血术的持续时间系数。
+shield_duration = 力场的持续时间和生命值；标记每级威力的帧数。
+shock_damage = 电击的放电伤害；吸血术按威力返还的伤害比例。
+shock_trap_damage = 陷阱中的电击；等离子束；次级治疗；驱散亡灵所摧毁的亡灵生命值。
+spawn_rate_high_value = 生成器按其速率设置的生成间隔。
+sudden_death_countdown = 骤死赛的计时和触发条件。
+summon_duration = 召唤物按生物体型的持续时间；魅惑按体型和威力的持续时间。
+urchin_stone_damage = 投掷石块和小鬼射击的伤害。
+warrior_max_health = 该职业的最高生命值（属性页会显示）。
+warrior_max_mana = 该职业的最高法力值。
+warrior_max_speed = 该职业的最高速度。
+warrior_max_strength = 该职业的最高力量。
+xp_table = 每一级所需的经验（属性页会显示下一级）。
+zombie_dead_duration = 僵尸倒地的最少和最多帧数。
+
+[content.field.modifier]
+allowed_armor = 随机奖励可附加到的护甲。
+allowed_position = PRIMARY、SECONDARY 或两者（以'+'连接），或 NULL。
+allowed_weapons = 随机奖励可附加到的武器（名称以 + 和 - 连接）。
+attackeffect = 攻击时：效果函数及其数值（数值也会显示在鉴定页上）。
+attackpredamageeffect = 造成伤害前：吸血、中毒……
+attackprehiteffect = 命中前：眩晕、火焰、推力……
+color = 它为物品槽着色的颜色（r g b）。
+defendcollideeffect = 有东西接触穿戴者时。
+defendeffect = 穿戴者被击中时：护甲或耐久度倍率。
+desc = 它在物品名称中添加的词（字符串 id）。
+disengageeffect = 卸下时。
+engageeffect = 穿上时（速度……）。
+identifydesc = 鉴定页对它的描述。
+primarydesc = 附魔：作为第一个附魔时添加的词。
+secondarydesc = 附魔：作为第二个附魔时添加的词。
+updateeffect = 穿戴期间定期触发（再生……）。
+worth = 它为物品价格增加的数额。
+
+[content.field.monster]
+dead_function = 死亡状态下运行的引擎函数（NULL 为无）。
+die_function = 死亡时运行的引擎函数（NULL 为无）。
+experience = 仅供模组读取（nox.monsterInfo）：击杀获得的经验来自 thing.bin 的 EXPERIENCE。
+flee_range = 逃跑时跑开的距离。
+health = 生命值（覆盖 thing.bin 的 HEALTH）。
+melee_attack_damage = 一次打击的伤害。
+melee_attack_damage_type = 一次打击的伤害类型。
+melee_attack_frame = 打击命中时的动画帧。
+melee_attack_impact = 打击的击退力度。
+melee_attack_max_delay = 两次打击之间的最多帧数。
+melee_attack_min_delay = 两次打击之间的最少帧数。
+melee_attack_poison_chance = 打击使目标中毒的几率（百分比）。
+melee_attack_poison_max = 打击累积的毒素上限。
+melee_attack_poison_strength = 一次打击增加的毒素。
+melee_attack_range = 打击的范围。
+melee_strike_function = 打击运行的引擎函数（NULL 为无）。
+missile_attack_frame = 射击发出时的动画帧。
+missile_attack_max_delay = 两次射击之间的最多帧数。
+missile_attack_min_delay = 两次射击之间的最少帧数。
+missile_attack_range = 射击距离。
+missile_name = 射出的物体（NULL 为无）。
+move_sound_frame_a = 播放脚步声的一个行走帧。
+move_sound_frame_b = 另一个带脚步声的行走帧。
+questhealth = 探险按难度缩放的生命值。
+resume_ratio = 重新战斗时的生命比例。
+retreat_ratio = 撤退时的生命比例（0 为从不）。
+run_multiplier = 奔跑速度相对行走速度的倍数。
+speed = 行走速度（32 = 每帧一个单位）。
+status = 行为标志，以'+'连接。
+
+[content.field.soundset]
+die_sound = 死亡时。
+engage_sound = 开始战斗时。
+flee_sound = 逃跑时。
+idle_sound = 闲置时偶尔播放。
+injured_sound = 受伤时。
+listen_sound = 听到动静时。
+melee_attack_hitting_sound = 打击命中时。
+melee_attack_init_sound = 准备打击时。
+melee_attack_missing_sound = 打击未命中时。
+melee_attack_sound = 出击时。
+missile_attack_init_sound = 瞄准射击时。
+missile_attack_sound = 射击时。
+move_sound = 脚步声（在 MOVE_SOUND_FRAME_A 和 _B 上）。
+recognize_sound = 看到敌人时。
+retreat_sound = 撤退时。
+spell_init_sound = 开始施法时。
+taunt_sound = 打击命中之后。
+threaten_sound = 威吓时。
+
+[content.field.thing]
+audioloop = 持续播放的声音。
+carrycapacity = 能携带的量。
+class = 它的类别，以'+'连接（MONSTER、WEAPON、IMMOBILE……）。它们决定地图上哪些物体由各玩家自行载入、哪些由服务器发送：值不同的玩家可能会看到物体出现两次或完全看不到。
+clientupdate = 玩家为它运行的绘制更新。
+collide = 它的碰撞函数；也是判断哪些地图物体由玩家自行载入的条件之一。
+create = 它的创建函数。
+damage = 它的伤害函数。
+damagesound = 被击中时的音效函数。
+description = 描述的字符串 id（鉴定页）。
+die = 它的死亡函数。
+draw = 绘制方式：它的动画。服务器按其帧来计时怪物和玩家的打击。
+drop = 它的掉落函数。
+experience = 击杀获得的经验。
+extent = 碰撞形状（CIRCLE r、BOX w h）；玩家的副本只用于绘制。
+flags = 物体标志，以'+'连接（NO_COLLIDE、SHADOW……）；与 CLASS 一起决定哪些物体由玩家自行载入。
+health = 生命值（怪物的取自 monster.bin）。
+init = 它的初始化函数。
+lifetime = 玩家绘制它的时长（特效）。
+lightcolor = 它发出的光的颜色（r g b）。
+lightdirection = 光的方向。
+lightintensity = 光的亮度。
+lightpenumbra = 光的柔和边缘。
+mass = 推动它的难度。
+material = 材质：决定它的撞击和掉落音效。
+menuicon = 物品栏图片（video.bag 图像）。服务器只把有此图片的类型写入存档。
+pickup = 它的拾取函数。
+prettyimage = 大图（video.bag 图像）。
+prettyname = 名称的字符串 id（提示）。
+size = 绘制框（w h）。
+speed = 速度。
+subclass = 子类别，以'+'连接（SWORD、SMALL_MONSTER……）。
+unused = 原版游戏的类型读取器会读取它；NoX Core 不读取。
+update = 它的更新函数（及其数值）。
+use = 它的使用函数（魔杖：充能、飞弹、速率、音效）。
+weight = 重量。
+worth = 商店中的价格。
+xfer = 地图存储该物体记录的方式：所有地图中此类型的物体都由它读取，双方皆然。
+z = 绘制高度。
+zsize = 绘制高度范围。
+
+[content.files]
+not_found = 未找到
+
+[content.font]
+about_old = 原版游戏的位图字体：{glyphs}个字形，高{rows}像素（行距{height}），旧版布局。NoX Core 用 TrueType 字体绘制自己的文字；这些是 GAME.EXE 显示的字体。
+about_tagged = 原版游戏的位图字体：{glyphs}个字形，高{rows}像素（行距{height}），"tNoF"布局。NoX Core 用 TrueType 字体绘制自己的文字；这些是 GAME.EXE 显示的字体。
+characters = 字符：{ranges}
+palette_about = 原版游戏的256种颜色及其颜色表（{sections}）。GAME.EXE 只在8位模式下读取它们；NoX Core 和16位游戏不使用它们。
+sample_hint = 输入文字以预览此字体
+shade_blend = 明暗映射（每种颜色32个亮度级）和混合表（每对颜色的混合）
+
+[content.form]
+add = 添加
+add_line = 添加一行...
+add_variant = 添加变体
+cant_play_file = 无法播放该文件：{error}
+col_network = 网络（竞技场）
+col_read_by = 读取方
+col_solo = 单人
+csf_not_loaded = nox.csf 未能载入。
+draw_bytes = {type}（{n}字节动画数据；在预览和精灵图中显示）
+file_not_loaded = {file}未能载入。
+filter_hint = 筛选
+games_own = 游戏原值：{value}
+in_pack = 在内容包中
+key_unread = 游戏不读取此键。
+key_unread_noxcore = NoX Core 不读取此键。
+locked = （已锁定）
+locked_tip = 类型的{key}永不改变：每个玩家的游戏和地图都靠它读取其物体。\n新类型（仿照此项新建类型...）会选择自己的值。
+name = 名称
+name_mods_only = 游戏中没有任何东西读取此名称；游戏模式模组可以在主机上读取它（nox.gameNumber）。
+name_rule = 字母、数字和'_'，以字母开头；不能与已有类型重名。
+new_type_about = 它排在 thing.bin 的类型之后。它的 CLASS、XFER、FLAGS、COLLIDE 和 MENUICON 可自行选择。\n使用此包创建主机的游戏只允许装有相同包的 NoX Core 玩家加入（原版玩家无法加入）。
+new_type_button = 仿照此项新建类型...
+new_type_like = 类型{n}：此包新增，仿照{like}制作。
+new_type_made_like = 此包的新物体类型，仿照{name}制作：复制它的各行、动画和图片，再由你修改。
+new_type_tip = 此包的新类型：{name}的副本，可自行选择各行，包括 CLASS。
+new_type_title = 新类型
+new_type_warning = 添加类型的包会改变游戏的类型列表，而游戏之间按编号传送类型：\n用它创建主机的游戏只允许装有相同包的 NoX Core 玩家加入。原版玩家，以及没有此包的 NoX Core\n玩家，都无法加入。
+no_monster_record = monster.bin 中没有{name}：作为怪物，它只有自身各行的数值（没有 monster.bin 的力量、速度\n或法术）。在包的 monster.patch 中为它添加一条记录即可补上。
+none = （无）
+not_in_file = 不在{file}中。
+not_set = （未设置）
+null_none = NULL（无）
+one_word = 此处的值只能是一个词（词与词只能用'+'连接）：否则游戏会把下一个词当作键来读取。
+own_line = 游戏原有的台词，来自 dialog 文件夹。
+own_sample = 游戏原有的采样，来自 Audio.bag。
+pick_pack = 改动会存入内容包：保存前请在顶部选择一个（或新建一个）。
+play_packs = 播放包内版本
+reach_tip = \n\n影响范围：{reach}。{docs}
+read_by_both_structural = 双方！
+read_by_mods = 模组
+read_by_nothing = 无
+read_in = \n读取自{files}。
+remove = 移除
+remove_label = 移除标签
+remove_label_tip = 之后游戏在使用它的地方不显示任何内容（或显示标签名）。
+remove_new_type = 移除此新类型
+remove_tip = 移除此类型的所有{key}行
+remove_variant = 移除此变体
+removed_own = （已移除；游戏原值：{value}）
+replace_again = 再次替换...
+replace_wav = 用 .wav 替换...
+replaced_by = 已替换为{file}
+replaced_by_unsaved = 已替换为{file}（保存包时复制进去）
+sound_reach = 由玩家自己的游戏播放（客户端可见）：只有安装了此包的玩家能听到。
+speech_file = 语音文件：
+string_removed = （已被包移除；游戏原文：{text}）
+strings_reach = 房主以文本形式发送的文字（地图脚本的 Print / PrintToAll / Chat、服务器消息）对所有人都遵循房主的包；\n其余的（菜单、HUD、名称、按标签发送的台词）来自每个玩家自己的游戏：只有安装了\n此包的玩家才能看到。
+text_longer = {n}个字符，游戏原文为{own}个：请检查它在游戏中显示的位置是否放得下。
+type_number = 类型{n}：它在 thing.bin 中的编号，供地图和网络使用（类型永不移动）。
+unwritable = 该值无法以游戏能读回的方式写入。
+value_hint = 值
+wav_filter = Wave 音频
+wav_taken = {file}：{seconds} s，{rate} Hz{stereo}
+wav_tip = .wav 会以{name}.wav 放入包的{folder}文件夹（PCM、IMA ADPCM 或封装在 WAV 中的 MP3；原版游戏自己的\naudio 文件夹只能正常播放 PCM 文件）。
+
+[content.group]
+armour = 护甲
+books = 书籍
+doors = 门
+effectiveness = 效能
+elevators = 升降梯
+enchantments = 附魔
+exits = 出口
+fire = 火焰
+food = 食物和药水
+generators = 生成器
+keys = 钥匙
+lights = 光源
+materials = 材质
+missiles = 投射物
+monsters = 怪物
+new_types = 新类型（此包）
+no_class = 无类别
+no_file = （无文件）
+obstacles = 障碍物
+players = 玩家
+scenery = 场景
+teleporters = 传送点
+treasure = 财宝
+triggers = 触发器
+wands = 魔杖
+weapons = 武器
+
+[content.image_type]
+floor_tile = 地板图块
+full_5551 = 完整图像（RGBA5551）
+rle = 游程编码精灵
+rle_4444 = 游程编码精灵（RGBA4444）
+rle_565 = 游程编码精灵（RGB565）
+tile_edge = 图块边缘
+unknown = 未知
+
+[content.images]
+add_hd = 添加高清图像...
+all_types = 所有类型
+bc7 = 新高清图像使用 BC7
+bc7_tip = 带 mipmap 的 BC7，与 NoX Core 高清包的存储方式相同（否则无损）
+bytes_in_segment = 段{segment}中的{n}字节
+count_selected = {n}张图像，已选{selected}张
+edited_only = 仅看已编辑
+edited_removed = 已移除（随包保存）
+edited_suffix = \s ·  已编辑
+edited_unsaved = 是（尚未保存）
+extra_slot = 额外包槽位
+extra_slot_paren = （额外包槽位）
+extract_bag = 提取 video.bag（{n}）
+extract_both = 两者都提取
+extract_hd = 提取高清
+extract_what = PNG + .json 附属文件（+ 遮罩），用于编辑后放回
+extracted = 已将{bag}张 video.bag 图像和{hd}张高清图像提取到{folder}
+extracting = 正在提取
+fact_draw_offset = 绘制偏移
+fact_edge_mask = 边缘遮罩
+fact_edited = 已编辑
+fact_header_byte = 头字节
+fact_material_slots = 材质槽
+fact_stored = 已存储
+fact_stored_as = 存储格式
+fact_stored_at = 存储位置
+fact_type = 类型
+filter_hint = 名称，或 #索引 / 100-200,305
+hd_any = 有无高清均可
+hd_no_pack = 高清：未打开图像包
+hd_pane = 高清（图像包）
+hd_with = 有高清图像
+hd_without = 无高清图像
+messages = 消息（{n}）
+n_failed = \s（{n}个失败）
+n_skipped = \s（跳过{n}个：见消息）
+nothing_matches = 无匹配项。
+open_game = 请在上方打开游戏文件夹（含 video.bag 和 video.idx）。
+pick = 请在左侧选择一张图像。
+png_filter = PNG 图像
+put_folder = 放入 PNG 文件夹...
+put_folder_tip = 每个带附属文件（或命名为 <index>_name.png / <index>_name.hd.png，或来自精灵图导出：比原图大的作为 HD 放入）的 PNG 放入其槽位
+putting_in = 正在放入... 剩余{n}个
+putting_in_from = 正在从{folder}放入{n}个 PNG
+read_only = \s 只读
+remove_hd = 移除高清（{n}）
+remove_hd_ask[other] = 要从包中移除{n}张高清图像吗？之后 NoX Core 将绘制 video.bag 图像。\n（保存包之前不会写入任何内容。）
+remove_hd_title = 移除高清图像？
+replace_bag = 替换 video.bag 图像...
+replace_bag_tip = 用于 #{index} 的 PNG，按该槽位的类型重新编码（如有 .json 附属文件，则取用其中的偏移）
+replace_hd = 替换高清图像...
+replace_hd_tip = 用于 #{index} 的更大 PNG：按原图的尺寸和偏移绘制
+revert_n = 还原（{n}）
+select_all = 全选
+skipped = {file}：没有附属文件，名称中也没有索引；已跳过
+type0 = 0 地板图块
+type1 = 1 图块边缘
+type2 = 2 完整图像
+type3 = 3 精灵
+type4 = 4 精灵
+type5 = 5 精灵（RGBA4444）
+type6 = 6 精灵
+type7 = 7 完整图像
+type8 = 8 精灵（RGB565）
+type_n = 类型{n}
+yes = 是
+
+[content.label]
+break_sound = 破碎音效
+cast_sound = 施法音效
+channels = 声道
+close_sound = 关上音效
+columns_x_rows = 列 x 行
+debris = 碎片
+delay = 延迟
+description = 描述
+effect = 效果
+files = 文件
+flags = 标志
+format = 格式
+frame_delay = 帧延迟
+frames = 帧
+game = 游戏
+health = 生命
+hearing = 听觉
+icon = 图标
+icon_enabled = 图标（启用）
+icon_n = 图标{n}
+id = ID
+image = 图像
+images = 图像
+index = 索引
+kind = 种类
+label = 标签
+length = 长度
+loops = 循环
+loudness = 响度
+mana_cost = 法力消耗
+material = 材质
+max_instances = 最大实例数
+minimap_colour = 小地图颜色
+name = 名称
+off_sound = 关闭音效
+on_sound = 开启音效
+open_sound = 打开音效
+phonemes = 音素
+pitch = 音高
+price = 价格
+priority = 优先级
+random_variations = 随机变化
+range = 范围
+rate = 速率
+section = 分区
+size = 大小
+sound_n = 音效{n}
+speech_file = 语音文件
+text = 文本
+title = 标题
+type_id = 类型 ID
+value = 值
+value_n = 值{n}
+variant_n = 变体{n}
+variants = 变体
+volume = 音量
+
+[content.log]
+empty = 暂无内容。
+
+[content.menu]
+close_hd_pack = 关闭高清包
+edit = 编辑
+export_whole = 导出完整文件...
+export_whole_tip = 将改动过的文件以游戏自己的格式（加密）完整写入你选择的文件夹：供 NoX Core 以外使用。
+file = 文件
+floating = 浮动面板
+floating_tip = 拖出窗口的面板会成为独立窗口（可放到另一台显示器上）。
+help = 帮助
+help_never_written = 绝不写入原始文件：保存时都写入新文件。
+help_opens = 打开游戏的文件：thing.bin、modifier.bin、gamedata.bin、
+interface_size = 界面大小
+new_content_pack = 新建内容包...
+new_hd_pack = 新建高清包
+open_game = 打开游戏文件夹...
+open_hd_pack = 打开高清包...
+quit = 退出
+reload_game = 重新载入游戏文件夹
+reset_layout = 重置布局
+revert_images = 还原所有图像编辑
+revert_images_ask = 放弃全部{n}项图像编辑？
+revert_images_title = 全部还原？
+revert_pack = 还原所有包改动
+revert_pack_ask = 放弃内容包中的全部{n}项改动（恢复游戏原值）？
+revert_pack_title = 还原此包？
+save_bag_as = video.bag 另存为...
+save_content_pack = 保存内容包
+save_pack_as = 包另存为...
+theme = 主题
+view = 视图
+
+[content.mod]
+cant_start = 无法启动 noxcore.exe：{error}
+content_pack = 内容包：{files}
+edit_it = 编辑它
+game_mode = 游戏模式：{mode}
+launch_tip = noxcore.exe 将以死亡竞赛模式创建{map}主机，载入所有已安装的包和模组，仅限本机\n（不开放路由器端口，不在线上列出）。用完后关闭即可。
+launch_tip_as = noxcore.exe 将以{mode}模式创建{map}主机，载入所有已安装的包和模组，仅限本机\n（不开放路由器端口，不在线上列出）。用完后关闭即可。
+map = 地图
+no_exe = noxcore.exe 不在本程序旁边（{folder}）：把 noxcontent.exe 放到它旁边，即可在此测试。
+none = 无
+other_mods = noxcore.exe 读取它旁边的 mods 文件夹（{folder}）；此模组在其他位置：请复制到那里再测试。
+pick_it = 在顶部（包）选择它即可编辑：{id}
+started = 已启动 noxcore.exe，正在创建{map}主机（仅限本机）。
+started_as = 已启动 noxcore.exe，正在以{mode}模式创建{map}主机（仅限本机）。
+test_launch = 测试启动
+try_it = 试玩
+unlisted = mode.json（按现状 NoX Core 不会列出它）
+
+[content.modbag]
+bag_bad = 无法读取 data\\video.idx：{error}
+bag_has = data\\video.bag 包含{n}张图片（thing.patch 以 mod:<name> 命名它们）。
+bag_none = 还没有 data\\video.bag：从一个 PNG 文件夹构建。
+build = 构建到 data\\
+build_failed = 未构建：{error}
+build_tip = 用这些图片按当前状态生成模组的 data\\video.bag 和 video.idx\n（包括已修改的偏移，无论是否已保存）。客户端等级 18 及以上的 NoX Core 玩家可以看到它们。
+built = 已构建 data\\video.bag 和 video.idx：{n}张图片，{segments}个分段。
+centre = 以十字为中心
+col_name = 名称（mod:<name>）
+col_size = 尺寸
+col_type = 类型
+col_x = 偏移 X
+col_y = 偏移 Y
+cross_help = 十字是物体站立的位置：偏移量以游戏像素为单位，把图片从这里移开。
+folder = PNG 文件夹：
+no_folder = （未选择）
+no_png = 此文件夹中没有 PNG。
+offset_x = 偏移 X
+offset_y = 偏移 Y
+pick = 选择文件夹...
+reload = 重新读取
+save = 保存偏移（{n}）
+save_tip = 把每张已修改图片的类型和偏移写入其 PNG 旁边的 .json\n（每次构建该文件夹时都会重新读取）。
+title = 图片（data\\video.bag）
+type = 类型
+zoom = 缩放
+
+[content.note]
+floor_index = 地图的地板图块以此编号指定地板。
+game = SOLO 行用于单人游戏，ARENA 行用于网络游戏，无前缀的行两者通用。
+loudness = 满刻度为0 dB。
+max_instances = 同时发声数，0 = 无限制。
+modifier_id = 物品为它携带的编号（网络和存档）：它在所有修饰中的位置。
+pitch = 在100基础上增加的播放速率百分比，每次播放时随机选取。
+range = 以15单位为一级；0或更小则保持默认的600单位。
+type_id = 地图和网络用于此类型的编号：它在 thing.bin 中的位置。
+wall_flags = 1 阻挡视线，2 被视线追踪忽略，4 可透视并按精灵排序。
+wall_index = 地图的墙以此编号指定材质。
+
+[content.pack]
+bad_key = 键是由普通字母组成的一个词，不含空格或'='。
+keep_printf = 文本必须按顺序保留游戏原有的 printf 代码：{codes}（由游戏填入）。
+key_error = {key}：{error}。
+locked_key = thing.bin 中已有类型的{key}永不改变：每个玩家的游戏和地图都靠它读取其物体。只有新类型（新建类型...）才会选择自己的值。
+made_like_it = {name}是仿照它制作的：请先把那个移除。
+menuicon_add = 只有带 MENUICON 的类型才会保存在存档中：无法添加。
+menuicon_remove = 只有带 MENUICON 的类型才会保存在存档中：无法移除。
+monster_not_type = monster.patch：{name}不是 thing.bin 中的类型：已拒绝（原版游戏会因此丢失所有怪物）
+new_left_out = thing.patch：NEW {name}：{why}（已略去）
+no_draw = 包不会改动 DRAW（动画数据）。
+no_like_type = 没有可仿照的类型{name}
+no_like_type_sentence = 没有可仿照的类型{name}。
+no_percent_n = 文本中不允许使用 %n。
+no_printf = 此文本不能包含 printf 代码（%% 以外的 %）：否则游戏会读取超出其参数的内容。
+no_such_type = thing.patch：thing.bin 中没有类型{name}（新类型用 NEW {name} LIKE <type> 添加）
+none_open = 未打开内容包
+not_new_type = {name}不是此包添加的类型。
+nothing_to_remove = {type}没有可移除的{key}。
+too_many_types = thing.bin 最多只能有{n}个类型。
+too_many_variants = 一个标签最多有{n}条文本。
+type_exists = 已有名为{name}的类型（名称比较不区分大小写）。
+type_name_taken = 已有同名类型
+
+[content.panel]
+changes = 改动
+changes_count = 改动（{n}）
+content = 内容
+images = 图像
+log = 日志
+preview = 预览
+problems = 问题
+problems_count = 问题（{n}）
+record = 记录
+references = 引用
+sprites = 精灵图
+
+[content.preview]
+cant_decode = 无法解码{name}：{error}
+cant_play = 无法播放：{error}
+edit_image = 编辑图像
+frame_of = 第{n}/{total}帧  ·  #{image}
+its_sound_set = 其音效组
+maps_looking = 地图：正在查找...
+no_audio_bag = 未打开 Audio.bag。
+no_links = 未找到关联。
+no_sample = Audio.bag 中没有名为{name}的采样。
+no_sound_files = thing.bin 中没有{name}的音效文件。
+not_found = 在已打开的文件中未找到。
+nothing_selected = 未选择任何内容。
+nothing_to_play_from = 没有可用于播放的 thing.bin 或 Audio.bag。
+open_in_sprites = 在精灵图中打开
+pause = 暂停
+sounds = 音效
+stop = 停止
+used_in_maps[other] = 用于{n}张地图
+used_in_no_map = 未用于任何地图
+
+[content.problems]
+error = 错误
+key_unread = {field}：NoX Core 不读取此键
+name_unread = {field}：游戏中没有任何东西读取此名称（只有游戏模式模组可以）
+new_types = 此包添加了{n}个物体类型：用它创建主机的游戏只允许装有相同包的 NoX Core 玩家加入（原版玩家无法加入），而装有它的游戏只能加入装有相同包或未添加类型的主机
+no_bag = 无法打开游戏的 video.bag：{error}（请在顶部设置游戏文件夹并点击“打开”）
+no_such_key = {field}：{file}中没有此键
+no_such_key_stops = {field}：{file}中没有此键（游戏会在此处停止读取该文件）
+no_type = thing.bin 中没有类型{name}（新类型用“仿照此项新建类型...”添加）
+none = 没有问题。
+pack_other_idx = 此高清包是为另一个 video.idx 制作的：在为当前文件重新标记之前（包另存为...），NoX Core 不会使用它。
+structural = {field}：每个玩家都需要此包：{docs}
+thing_patch = thing.patch：{problem}（NoX Core 会略去整个文件）
+warning = 警告
+
+[content.reach]
+client_visible = 客户端可见
+client_visible_docs = 只有安装了此包的玩家能看到；对其他人没有任何改变，也不会扰乱游戏。
+server_only = 仅服务器
+server_only_docs = 对用此包创建主机的游戏中的所有人生效，包括使用原版游戏的玩家：他们无需安装任何东西。
+server_shown = 服务器生效，客户端显示
+server_shown_docs = 玩法遵循房主的包；没有此包的玩家在游戏显示数值的地方（冷却条、鉴定页）看到的是原版数值。
+structural = 结构性
+structural_docs = 房主和玩家必须一致（它决定各方载入什么，或网络传送的编号）。内置类型的 CLASS、XFER、FLAGS 和 COLLIDE 已锁定：包无法修改（只有新类型——在后续版本中——才能自选）。
+
+[content.readby]
+both = 双方
+client = 客户端
+server = 服务器
+
+[content.record]
+adpcm_blocks = IMA ADPCM，{n}字节块
+animation = 动画
+anyone = 任何人
+armour = 护甲
+bytes = {n}字节
+cant_decode = 无法解码：{error}
+content_pack = 内容包
+delay_ms = {min} .. {max} ms
+draw_bytes = {type}（{n}字节）
+edge_n = 边缘{n}
+files_n = {n}个文件
+floor_n = 地板{n}
+game_both = 双方
+health_n = {n}生命
+hz = {n} Hz
+id_n = ID {n}
+image = 图像
+images_view = 图像（video.bag 和高清包）
+images_view_detail = 按索引列出所有图像
+loudness = 峰值{peak} dB，RMS {rms} dB
+mana_n = {n}法力
+mod = 模组
+none = 无
+pcm16 = 16位 PCM
+pcm8 = 8位 PCM
+sample_detail = {rate} Hz{stereo}{adpcm}
+seconds = {n} s
+set = （已设置）
+solo_arena = 单人{solo}   竞技场{arena}
+sprites_view = 精灵图（按物体）
+sprites_view_detail = 动画，按 thing.bin 的绘制方式
+stereo = \s立体声
+type_n = 类型{n}
+type_n_new = 类型{n}，新增
+wall_n = 墙{n}
+weapon = 武器
+
+[content.record_panel]
+cant_read = （无法读取：{error}）
+col_field = 字段
+col_value = 值
+file_bytes = （{n}字节）
+no_fields = 此记录没有可显示的字段。
+pick = 请在“内容”中选择一条记录（或搜索）。
+play_event_tip = {name}的文件之一（游戏会随机选取一个；这里按顺序播放）。
+play_sample = 播放{name}
+tab_form = 表单
+tab_text = 文本
+
+[content.ref]
+armour = modifier.bin 护甲：{name}
+audio_bag = Audio.bag：{name}
+audioloop = 音效事件（AUDIOLOOP）：{name}
+dialog = 对话：{name}
+missile = 投射物：{name}
+monster_bin = monster.bin：{name}
+sound_event = 音效事件：{name}
+sound_set = 音效组：{name}
+string = 字符串：{name}
+string_key = 字符串（{key}）：{name}
+thing = 物体：{name}
+thing_key = 物体（{key}）：{name}
+weapon = modifier.bin 武器：{name}
+window = 窗口：{name}
+
+[content.section]
+abilities = 技能
+audio = 音频
+characters = 角色
+dialog = 对话
+edges = 边缘
+floors = 地板
+fonts = 字体
+game_data = 数值调校
+images = 图像 / 高清
+maps = 地图
+modifiers = 武器和护甲
+mods = 模组
+monsters = 怪物
+named_images = 命名图像
+palette = 调色板
+rules = 规则（.rul）
+sound_events = 音效事件
+sound_sets = 音效组
+spells = 法术
+strings = 字符串
+text = 地图轮换 / 每日消息
+things = 物体
+walls = 墙
+windows = 窗口（.wnd）
+
+[content.session]
+bag_replaced = #{index}：已用{file}替换 video.bag 图像
+bag_replaced_same = #{index}：已用{file}替换 video.bag 图像（与原图相同：无改动）
+cant_open_pack = 无法打开包{file}：{error}
+cant_put_bag = 无法将{file}放入 video.bag #{index}：{error}
+choose_file = 选择文件...
+codec_gradient = zstd + 渐变
+codec_stored = 原样存储
+copy_sidecar = 将其动画附属文件（<pack>.animations.json）复制到新包旁边
+idx_differs = 保存的 video.idx 与此包制作时所用的不同：NoX Core 只会将包与其对应的 video.idx 一起使用。请同时保存此包，并为已保存的 video.idx 重新标记。
+job_failed = {job}失败
+job_failed_because = {job}失败：{error}
+log_error = 错误：{text}
+mip_levels = ，{n}级 mipmap
+new_pack = 新的空图像包：放入高清图像后另存为新文件
+no_bag_open = 未打开 video.bag
+no_pack_open = 这是高清图像，但未打开任何包（请打开一个或新建一个）
+none_yet = 暂无
+problem_title = 问题
+put_in[other] = 已放入{n}张图像
+put_in_failed = ，{n}张失败（见消息）
+removed_hd[other] = 已从包中移除{n}张高清图像（随包保存）
+reverted[other] = 已还原{n}项编辑
+save_pack_title = 保存图像包
+saved_bag[other] = 已保存{bag}和{idx}：替换了{n}张图像（重建{rebuilt}个段，复制{copied}个）；video.idx CRC {crc}
+saved_pack = 已保存{file}：写入{written}个，移除{removed}个，原样复制{copied}个
+saving = 正在保存{file}
+sidecar_copied = ，已复制动画附属文件
+stamp_for = NoX Core 只会将包与其制作时对应的 video.idx 一起使用。标记为适用于：
+stamp_made_for = 制作时对应的 video.idx（{crc}）
+stamp_open = 已打开游戏文件夹的 video.idx（{crc}）
+stamp_saved = 上次保存的 video.bag（{crc}）
+
+[content.shell]
+browse_game = 浏览##game
+browse_out = 浏览##out
+cant_export = 无法导出：{error}
+cant_save_pack = 无法保存内容包：{error}
+close_pack = 关闭##pack
+drop_edits = 打开游戏文件夹会丢弃未保存的编辑。继续吗？
+drop_edits_title = 丢弃编辑？
+drop_pack_close = 打开的包有未保存的编辑。仍要关闭吗？
+drop_pack_new = 打开的包有未保存的编辑。仍要新建吗？
+drop_pack_open = 打开的包有未保存的编辑。仍要打开另一个吗？
+drop_pack_title = 丢弃包的编辑？
+export = 导出
+export_everything_ask = 将所有类别（{n}张图像，重复使用的图像重复计数）导出到
+export_everything_button = 全部导出...
+export_everything_cost = 这需要几分钟时间和几 GB 空间。
+export_everything_title = 全部导出
+export_everything_what = 每个动画导出 PNG 帧 + animation.json，取自磁盘上已保存的 video.bag
+export_to = 导出到
+exported = 已将{n}个完整文件导出到{folder}
+game_folder = 游戏文件夹
+hd_pack = 高清包
+hd_pack_new = 新建（尚未保存）
+hd_pack_none = 无
+hd_pack_other_idx = （为另一个 video.idx 制作）
+hd_pack_other_idx_tip = NoX Core 只会将包与其制作时对应的 video.idx 一起使用。保存时请重新标记。
+new_pack = 新建##pack
+new_pack_exists = mods\\{id} 已存在：已打开其中的包（其改动与你的合并）。
+new_pack_make = 创建
+new_pack_name = 名称（字母、数字、- 和 _）：
+new_pack_open = 打开
+new_pack_tip = 一个用于此 video.bag 的空包，用来添加高清图像
+new_pack_title = 新建内容包
+new_pack_where = 内容包是 mods 文件夹中的一个文件夹：
+no_bag_open = 未打开 video.bag。
+no_changes = 无改动
+open_folder = 打开文件夹
+open_game = 打开##game
+open_out = 打开##out
+open_pack = 打开...##pack
+opened = 已打开{folder}：{n}条记录
+opened_failed = ，{n}个文件缺失或损坏（见问题）
+pack_label = 包
+pack_new_item = 新建包...
+pack_none = （无）
+pack_none_item = （无：未打开包）
+pack_opened = 内容包{id}：{n}项改动（{folder}）
+pack_problem = 内容包{id}：{problem}
+pack_saved = 已保存内容包{id}：{n}项改动，位于{folder}
+pack_tip = 正在编辑的内容包：mods\\<name>\\content\\（存放改动的补丁文件；需手动安装，绝不会自动下载）
+quit_edits = 有{n}项编辑未保存。仍要退出吗？
+quit_pack = 内容包的改动未保存。仍要退出吗？
+quit_title = 不保存就退出？
+reach = 影响范围：
+save_bag_as = video.bag 另存为...
+save_bag_tip = 写入新的 video.bag 和 video.idx（绝不覆盖游戏原文件）
+save_hd_pack_as = 包另存为...
+save_hd_pack_tip = 写入新的 .nxp（绝不覆盖已打开的包）
+save_pack = 保存包
+save_pack_dirty = 保存包 *
+
+[content.sprites]
+bag_index = bag 索引
+bag_name = bag 名称
+cancelled_after = 已在{n}张图像后取消
+cant_decode = 无法解码 #{index}：{error}
+col_animations = 动画
+col_browse = 浏览
+col_preview = 预览
+edge_mask_yes = 是（已导出到 masks/）
+edit_in_images = 在“图像”中编辑
+edited_suffix = \s (已编辑)
+eight_dirs = 8方向 x {n}
+empty_frames = ，{n}个空帧
+entry_sub[other] = {n}个动画，{images}张图像
+error = 错误
+export_all = 导出所有动画（{n}张图像）
+export_animation = 导出此动画
+export_category = 导出类别（{n}张图像）
+exporting = 正在导出{what}
+exporting_everything = 正在全部导出
+exports_as = 导出为
+exports_nothing = 无（空帧，列在 animation.json 中）
+failed = ，{n}个失败（见 animation.json）
+find_uses = 查找此图像的所有用处
+frame = 帧
+frame_of = {track}{n}（共{total}）
+frame_rate = \s ·  每帧{n}个游戏帧（{fps} fps）
+frame_slider = 第{n}帧
+hd_image = 高清图像
+image_type = 图像类型
+n_images = {n}张图像
+n_matches = {n}个匹配
+no_catalog = 无目录（thing.bin）：{error}
+no_entries = 无条目。
+no_things = 未打开 thing.bin
+onion_skin = 洋葱皮
+pick_animation = 请选择一个动画。
+pick_entry = 请在左侧选择一个条目。
+registration = 画布{w}x{h}  原点({ox}, {oy})  裁剪{cw}x{ch}，位于{x},{y}（偏移{dx}, {dy}）
+registration_box = 对齐
+registration_key = 灰色：画布（填充{n}）   橙色：所有帧   青色：此帧的裁剪
+search_hint = 搜索所有名称，或用 #索引 查找 bag 图像
+slots_tinted = {slots}  （游戏会着色的灰色像素）
+sound = \s ·  音效{name}
+state = \s ·  状态{n}
+still_images = 静态图像
+thing_attributes = 物体属性
+type_id = \s ·  类型 ID {n}
+unresolved = 此帧的图像引用无法解析。
+unresolved_short = 未解析
+wall_offset = 墙偏移
+wrote = 已写入{n}张图像
+
+[content.text]
+and_more = \s及另外{n}个
+cant_read = 游戏无法读取：{error}
+cycle_full = 第{line}行：{name}超出了一个分区可容纳的25张地图：已丢弃
+cycle_no_headers = 没有分区标题：所有地图都按死亡竞赛地图读取（且第一行被略去）
+cycle_no_map = 第{line}行：没有地图{name}（maps\\{name}\\{name}.map）：已丢弃
+cycle_wrong_mode = 第{line}行：{name}不是{mode}地图：已丢弃
+description = 描述
+kind_manifest = 游戏模式清单
+kind_map_cycle = 地图轮换
+kind_motd = 每日消息
+kind_rules = 规则集
+kind_text = 文本
+kind_window = 窗口文件
+mode = 模式
+mode_refused = NoX Core 不会列出此模式：{error}
+motd_sent = 发送
+motd_sent_how = 在房主发送时，完整发送给每个加入网络游戏（非探险）的玩家
+motd_size = 大小
+motd_size_value = {bytes}字节，{lines}行
+motd_zero = 在{at}处有一个零字节：玩家的游戏会在那里停止读取
+no_ui_script = 无（仅文本）
+none = 无
+players = 玩家
+players_range = {min}到{max}
+rules_no_things = 未载入 thing.bin：无法检查法术
+rules_off = 禁用法术：{spells}；禁用武器：{weapons}；禁用护甲：{armour}
+rules_unknown_section = 第{line}行：{section}不是游戏认识的分区：其后的行仍算作前一个分区（分区有：{sections}）
+script_missing = {file}不在模组文件夹中
+server_script = 服务器脚本
+stock_can_join = 可以加入（GAME.EXE）
+stock_cant_join = 不能：仅限 NoX Core 玩家
+stock_players = 原版玩家
+ui_script = 界面脚本
+window_bad_type = 窗口{id}：类型"{type}"不是游戏能创建的类型
+window_no_label = 窗口{id}：nox.csf 中没有{label}（游戏会直接显示标签名）
+windows = 窗口
+windows_value = {n}（顶层{id}，{w} x {h}）
+
+[content.text_form]
+cant_read = 无法读取：{error}
+changed = 已更改（未保存）。
+filter_text = 文本
+nothing_wrong = 没有会被丢弃或误读的内容。
+revert = 还原
+save_as = 另存为...
+save_as_tip = 写入新文件（绝不覆盖此文件，也绝不写入游戏文件夹）。要使用它，请放入游戏的副本中。
+what_game_reads = 游戏读取的内容
+
+[controller]
+none = 未连接手柄：按键以位置命名。
+show_layer = 显示{button}层
+title = 手柄
+
+[controller.action]
+action = 动作
+auto_load = 快速自动载入
+auto_save = 快速自动保存
+chat = 聊天
+decrease_gamma = 降低伽马
+decrease_window_size = 缩小窗口
+increase_gamma = 提高伽马
+increase_window_size = 放大窗口
+interact = 互动
+invert_spell_target = 反转法术目标
+invoke_slot1 = 施放槽位1
+invoke_slot2 = 施放槽位2
+invoke_slot3 = 施放槽位3
+invoke_slot4 = 施放槽位4
+invoke_slot5 = 施放槽位5
+jump = 跳跃
+laugh = 大笑
+map_zoom_in = 地图放大
+map_zoom_out = 地图缩小
+menu_accept = 确认
+menu_back = 返回
+mod_windows = 模组窗口
+modifier = 第二层（按住）
+move_forward = 向前移动
+next_spell_set = 下一法术组
+place_trap_bomber = 放置陷阱/自爆者
+point = 指向
+previous_spell_set = 上一法术组
+quick_cure_poison = 快速解毒
+quick_health = 快速回复生命
+quick_mana = 快速回复法力
+screen_shot = 保存截图
+select_spell_set = 选择法术组
+select_spell_set1 = 选择法术组1
+select_spell_set2 = 选择法术组2
+select_spell_set3 = 选择法术组3
+select_spell_set4 = 选择法术组4
+select_spell_set5 = 选择法术组5
+swap_weapons = 切换武器
+tab_next = 向右切换标签
+tab_previous = 向左切换标签
+target_next = 下一目标
+target_previous = 上一目标
+taunt = 嘲讽
+team_chat = 队伍聊天
+toggle_book = 开关法术书
+toggle_console = 开关控制台
+toggle_gui = 开关界面
+toggle_inventory = 开关物品栏
+toggle_map = 开关地图
+toggle_netstat = 开关网络图表
+toggle_quit_menu = 开关退出菜单
+toggle_rank = 开关排名界面
+toggle_server_menu = 开关服务器菜单
+warrior_also = {action}（战士：{warrior}）
+warrior_does = 战士：{action}
+
+[controller.aim]
+normal = 普通
+off = 关
+strong = 强
+weak = 弱
+
+[controller.button]
+back = 返回
+defaults = 默认
+reset = 重置
+
+[controller.caption]
+layer = 按住{button}时
+left_stick = 左摇杆：行走，推到底时奔跑
+right_stick = 右摇杆：瞄准；轻拨可切换到下一目标
+
+[controller.header]
+action = 动作
+button = 按键
+second = 或
+
+[controller.list]
+menus = 菜单中
+
+[controller.lock]
+held = 按住时保持
+retarget = 重新选取
+
+[controller.notice]
+moved = 已从{actions}移来。
+refused = 该按键不能放在那里。
+swapped = 已与{actions}互换。
+
+[controller.popup]
+cancel = 按住{button}保持不变，或按 Escape。
+cancel_key = 按 Escape 保持不变。
+layer = {action}，按住{button}时
+press = 请按下手柄上的按键，用于
+
+[controller.prompts]
+auto = 跟随手柄
+
+[controller.setting]
+aim_assist = 辅助瞄准
+invert = 反转右摇杆上下
+left_dead_zone = 左摇杆死区{value}
+lock = 目标锁定
+prompts = 按键名称
+right_dead_zone = 右摇杆死区{value}
+rumble = 震动（受伤和升级时）
+run = 摇杆推至{value}时奔跑
+use = 操作方式
+
+[controller.tab]
+buttons = 按键
+settings = 设置
+
+[controller.tip]
+aim_assist = 攻击和法术向你瞄准处附近的敌人偏转的强度。\n无论如何设置，对其他玩家都只有轻微的牵引。
+dead_zone = 摇杆需推多远才算输入。\n如果松开摇杆后角色仍在缓慢移动或准星漂移，\n请调高此值。
+lock = 按住时保持：按住攻击或法术键时目标保持不变。\n重新选取：转身时选取最佳目标。
+prompts = 按键显示的名称和符号，用于此\n界面和法术栏：跟随已连接手柄的样式，\n或始终使用某一系列。
+run = 左摇杆推多远时角色开始奔跑\n（低于此值则行走，就像鼠标指针靠近角色时一样）。
+use = 你的操作方式。手柄：忽略鼠标并\n隐藏其指针。鼠标和键盘：忽略\n手柄。连接手柄时每次启动都会询问。
+
+[editor.browser]
+add_to_category = 添加到类别
+card_empty = 选择一个类型即可在此查看；在地图上点击即可放置（物体工具）。
+card_not_placeable = \s （不可放置：游戏的物体存档会丢弃它）
+cell_help = 缩略图大小。
+chip_help = 只显示这些类别的类型（再次点击取消筛选）。
+edge_set = 边缘组：{name}
+edge_shapes = {cols} x {rows}（{n}种形状）
+empty = 此处为空。
+favourite = 添加到收藏
+floor_brush = 地板画笔：{name}
+floor_variants = {cols} x {rows}种变体
+floor_variants_animated = {cols} x {rows}种变体，动画
+game_name_help = 游戏中显示的名称。
+monster_stats = monster.bin（单人）：生命{health}，速度{speed}
+new_category = 新建类别
+no_favourites = 没有收藏：右键点击缩略图即可加星标。
+no_match = 无匹配项。
+not_placeable = （不可放置：游戏的存档会丢弃它）
+paint_click = 点击会为对应工具选中它，并切换到该工具。
+place_at_centre = 放置在视图中心
+reload = 重新载入
+search_help = 每个词都必须匹配：类型名、游戏中显示的名称（“生命药水”）、文件夹、XFER 或 CLASS / SUBCLASS 名称。搜索会查找所有文件夹。
+search_hint = 搜索（名称、游戏名、文件夹、xfer、class）
+search_results = 搜索结果
+select_type = 在地图上选中所有此类型
+show_all = 全部显示
+show_all_help = 也显示游戏的物体存档会丢弃的类型（无菜单图标：特效、投射物、生成器标记）。
+show_folder = 显示所在文件夹
+star = 加星##fav
+subfolders = 子文件夹
+subfolders_help = 文件夹也显示其子文件夹中的内容。
+thumbs_pending = 缩略图：还有{n}个待绘制
+unfavourite = 从收藏中移除
+unstar = 取消星标##fav
+wall_material = 墙材质：{name}
+wall_variations = {n}种随机变化
+
+[editor.browser.chip]
+creatures = 生物
+doors = 门和出口
+hazards = 危险物
+immobile = 固定物
+items = 物品
+lights = 光源
+triggers = 触发器
+
+[editor.browser.folder]
+edges = 边缘
+favourites = 收藏
+floors = 地板
+prefabs = 预制件
+recent = 最近使用
+user = 用户类别
+walls = 墙
+
+[editor.browser.prefab]
+card_counts = {objects}个物体，{walls}面墙，{tiles}个图块，{waypoints}个路径点
+cell_aligned = （按整格放置：它包含墙或地板）
+counts = {objects}个物体，{walls}面墙，{tiles}个地板图块，{waypoints}个路径点
+name = 预制件{name}
+none = 还没有预制件：在地图上选中内容，然后选择“将选区保存为预制件”。
+reload_help = 预制件保存在用户文件夹的 prefabs\\ 中（每个预制件一个 .nxprefab 文件）。
+save = 将选区保存为预制件...
+
+[editor.browser.status]
+no_type = 没有物体类型{type}
+
+[editor.browser.tree]
+edges_help = thing.bin 的边缘组：点击即选为边缘工具的边缘组。
+favourites = * 收藏
+favourites_help = 你加了星标的类型（右键点击缩略图）。
+floors_help = thing.bin 的地板：点击即选为地板画笔的地板。
+prefabs_help = 已保存的选区，再次放置时保留其连接（编辑 > 将选区保存为预制件）。
+recent_help = 最近放置的30个类型。
+user_help = 你自己的类别：旧编辑器的 categories.xml 规则（NAME_BEGIN、NAME_CONTAIN、OBJECT_CLASS、ANYTHING……）。
+walls_help = thing.bin 的墙材质：点击即选为墙工具的材质。
+
+[editor.browser.user]
+about = 你的类别来自用户文件夹中的 categories.xml（旧社区编辑器的格式：<Category Name=".."> 包含 <Include Rule="NAME_BEGIN">Tree</Include> 和 Exclude 行；规则有 OBJECT_CLASS、NAME_BEGIN、NAME_ENDING、NAME_CONTAIN、NAME_EQUAL、ANYTHING）。
+add_rule = 添加规则
+count = {n}个类别
+edit = 编辑类别
+exclude = 排除
+import = 导入
+include = 包含
+name = 名称
+new_help = 在用户文件夹的 categories.xml 中新建类别（右键点击缩略图：添加到类别）。
+path_hint = categories.xml 的路径
+pattern_hint = 类型名文本
+save_failed = 无法写入 categories.xml
+saved = 已保存{n}个类别（categories.xml）
+show = 显示
+
+[editor.builtins]
+priority_favourite = 收藏
+priority_high = 高
+priority_low = 低
+priority_normal = 普通
+sort_category = 类别
+sort_name = 名称
+sort_number = 内置编号
+sort_priority = 优先级
+sort_usage = 原版地图使用次数
+
+[editor.category]
+edit = 编辑
+file = 文件
+help = 帮助
+mod = 模组
+play = 游玩
+script = 脚本
+select = 选择
+tools = 工具
+view = 视图
+window = 窗口
+
+[editor.chat]
+disconnected = 已断开连接
+disconnected_why = 已断开连接：{why}
+empty = 此处显示游戏的聊天：玩家说的话（包括队伍消息），以及谁加入、谁离开。
+joined = {name}加入了游戏
+left = {name}离开了游戏
+not_in_game = 不在游戏中
+say_hint = 对玩家们说点什么...
+send = 发送
+someone = 某人
+someone_left = 有人离开了游戏
+status = 聊天 - {line}
+status_closed = 聊天 - {line}  （窗口 > 聊天）
+team = 队伍
+team_mark = （队伍）\s
+title = 聊天
+title_unread = 聊天（{n}）
+
+[editor.cmd.brush.bigger]
+help = 地板画笔增大一格。
+label = 增大画笔
+
+[editor.cmd.brush.smaller]
+help = 地板画笔缩小一格。
+label = 缩小画笔
+
+[editor.cmd.edges.recompute]
+help = 在选中的图块上重新自动生成边缘（未选中时则对所有图块），使用地板工具的边缘选项。
+label = 重新计算边缘
+
+[editor.cmd.edit.area_copy]
+help = 在地图上拖出一个框：框内属于“工具选项”中已勾选图层的所有内容都会进入剪贴板。
+label = 复制区域
+
+[editor.cmd.edit.copy]
+help = 将选中内容（墙、图块、物体及其携带的物品、路径点）复制到剪贴板。
+label = 复制
+
+[editor.cmd.edit.copy_coords]
+help = 以文本形式复制鼠标（或选中内容）所在的世界坐标。
+label = 复制坐标
+
+[editor.cmd.edit.copy_extents]
+help = 以文本形式复制选中物体的 extent。
+label = 复制 extent
+
+[editor.cmd.edit.copy_waypoints]
+help = 以文本形式复制选中路径点的 ID。
+label = 复制路径点 ID
+
+[editor.cmd.edit.cut]
+help = 将选中内容复制到剪贴板并删除。
+label = 剪切
+
+[editor.cmd.edit.delete]
+help = 删除选中内容（可撤销）。
+label = 删除
+
+[editor.cmd.edit.duplicate]
+help = 将选中内容向下复制两格，并选中副本。
+label = 复制一份
+
+[editor.cmd.edit.nudge]
+help = 移动选中内容（未选中任何内容时平移视图）。
+
+[editor.cmd.edit.nudge_cell_down]
+label = 下移一格
+
+[editor.cmd.edit.nudge_cell_left]
+label = 左移一格
+
+[editor.cmd.edit.nudge_cell_right]
+label = 右移一格
+
+[editor.cmd.edit.nudge_cell_up]
+label = 上移一格
+
+[editor.cmd.edit.nudge_down]
+label = 向下微移
+
+[editor.cmd.edit.nudge_left]
+label = 向左微移
+
+[editor.cmd.edit.nudge_right]
+label = 向右微移
+
+[editor.cmd.edit.nudge_up]
+label = 向上微移
+
+[editor.cmd.edit.paste]
+help = 粘贴到鼠标处：分配新的 extent 和路径点 ID，副本内部的连接保持不变。
+label = 粘贴
+
+[editor.cmd.edit.redo]
+help = 重做已撤销的操作。
+label = 重做
+
+[editor.cmd.edit.undo]
+help = 撤销上一次更改。
+label = 撤销
+
+[editor.cmd.extents.reorder]
+help = 按记录顺序将所有物体重新编号为 1、2、3……，并同步改写每个连接（传送门、升降梯、移动器）和物体组成员（旧命令会破坏组）。
+label = 重排 extent
+
+[editor.cmd.file.close]
+help = 返回主菜单（会询问未保存的更改）。若你正在主持会话，会为所有人结束会话（会先询问）；若在他人的会话中，则切回其游戏画面。
+label = 关闭编辑器
+
+[editor.cmd.file.new]
+help = 新地图：设置铺设地板的面积、基础地板和游戏类型。
+label = 新建地图...
+
+[editor.cmd.file.open]
+help = 从地图文件夹打开地图，或打开任意 .map / .nxz 文件。
+label = 打开...
+
+[editor.cmd.file.recover]
+help = 打开自动保存写入的最近一份恢复副本（以新名称保存）。
+label = 打开自动保存...
+
+[editor.cmd.file.save]
+help = 将地图（.map、.nxz 及编辑器的 .nxe）保存到地图文件夹。
+label = 保存
+
+[editor.cmd.file.save_as]
+help = 以新名称保存。不能使用原版地图的名称。
+label = 另存为...
+
+[editor.cmd.file.validate]
+help = 按游戏的接受标准检查地图（结果见“问题”面板）。
+label = 验证
+
+[editor.cmd.help.about]
+label = 关于地图编辑器
+
+[editor.cmd.help.keys]
+help = 所有命令的快捷键；点击一项即可重新绑定。
+label = 键盘快捷键...
+
+[editor.cmd.help.palette]
+help = 按名称搜索所有命令。
+label = 命令面板（F1）
+
+[editor.cmd.mod.close]
+help = 关闭模组的窗口（会询问未保存的更改）。
+label = 关闭模组
+
+[editor.cmd.mod.export]
+help = 将模组文件夹打包为 zip，供他人解压到自己的 mods\\ 中（不会上传任何内容）。
+label = 导出模组...
+
+[editor.cmd.mod.new]
+help = 在 noxcore.exe 旁的 mods\\ 中按模板新建模组（mode.json、一个服务器脚本、一个 UI 脚本及其预览）：保存后即可游玩。
+label = 新建模组...
+
+[editor.cmd.mod.open]
+help = 打开 mods\\ 中的模组（参考模组会以其副本打开）。
+label = 打开模组...
+
+[editor.cmd.mod.play]
+help = 在此主持该模组并游玩（使用其自带地图或当前打开的地图：见下方“游玩地图”设置），与地图试玩的方式相同。
+label = 游玩模组
+
+[editor.cmd.mod.preview]
+help = 在此运行模组的 UI，不连接服务器，由 ui/preview.luau 的测试消息驱动。
+label = 预览 UI
+
+[editor.cmd.mod.publish]
+help = （会话房主）将会话中模组文件的当前状态写入你的 mods\\ 文件夹：待发布的更改即成为模组本身。
+label = 发布模组
+
+[editor.cmd.mod.save]
+help = 保存模组已打开的文件及其表单（mode.json）。正在运行的模组测试会重新载入其服务器脚本，并保留脚本状态。
+label = 保存模组
+
+[editor.cmd.mod.session_open]
+help = 在模组窗口中重新打开会话所携带的模组（执行“关闭模组”之后）。
+label = 打开会话的模组
+
+[editor.cmd.object.change_type]
+help = 将选中物体改为内容浏览器中的类型，并使用新类型的初始数据。
+label = 改为浏览器中的类型
+
+[editor.cmd.object.random]
+help = 每次放置的物体都是浏览器当前文件夹中的随机类型（即旧编辑器的“随机化”）。
+label = 从文件夹随机
+
+[editor.cmd.object.reset_data]
+help = 将选中物体的类型数据恢复为游戏给新物体的默认值（monster.bin 中的数值……）：即旧编辑器的“载入默认值”。
+label = 重置类型数据
+
+[editor.cmd.object.rotate_left]
+help = 将物体工具的朝向（或选中物体的朝向）逆时针旋转一步：门转四分之一圈，生物转八分之一圈，哨卫转 5 度。
+label = 向左旋转
+
+[editor.cmd.object.rotate_right]
+help = 将物体工具的朝向（或选中物体的朝向）顺时针旋转一步。
+label = 向右旋转
+
+[editor.cmd.object.scatter]
+help = 物体工具按加权列表绘制物体（密度、间距、随机朝向）。
+label = 散布笔刷
+
+[editor.cmd.play.full_window]
+help = 在整个窗口中试玩（在游戏中按 F2 返回），而不是在编辑器环绕的地图面板中试玩。
+label = 全窗口试玩
+
+[editor.cmd.play.here]
+help = 从光标处进入：试玩开始时，玩家位于鼠标下方的地图位置（鼠标不在地图上时为视图中心）。试玩运行期间，玩家会被放到鼠标下方的位置，无论是在编辑器的地图上，还是在地图面板中的游戏画面上。
+label = 从此处试玩
+
+[editor.cmd.play.pause]
+help = 让试玩的世界停在当前状态，或让它继续运行。
+label = 暂停试玩
+
+[editor.cmd.play.players_can_die]
+help = 用于测试陷阱：玩家会像在该地图的模式中一样死亡。关闭时（沙盒规则）：生命值最低停在 1。
+label = 玩家可死亡
+
+[editor.cmd.play.release]
+help = 将键盘和鼠标交还编辑器；游戏继续运行（点击游戏即可继续游玩）。全窗口时：返回编辑器。
+label = 释放鼠标
+
+[editor.cmd.play.start]
+help = 在此以地图的游戏模式主持正在编辑的地图，并在地图面板中游玩（点击即可游玩，Shift+F1 释放鼠标），或通过“全窗口试玩”在整个窗口中游玩（在游戏中按 F2 返回）。运行期间：在地图面板中将键盘和鼠标交还游戏，或返回整个窗口中的游戏。
+label = 试玩
+
+[editor.cmd.play.stop]
+help = 结束试玩。
+label = 停止试玩
+
+[editor.cmd.polygon.new]
+help = 绘制新多边形：依次点击各角点；按 Enter、双击或点击第一个角点即可闭合。
+label = 新建多边形
+
+[editor.cmd.prefab.save]
+help = 将选中的物体（以及墙、地板、路径点）以一个名称保存，以便再次放置。
+label = 将选中内容存为预制件...
+
+[editor.cmd.script.compile]
+help = 将源码编译为地图脚本（可撤销的更改）；错误和警告会显示在“问题”面板中。
+label = 编译脚本
+
+[editor.cmd.script.decompile]
+help = 用地图已编译脚本的反编译结果替换源码（可撤销）。
+label = 反编译地图脚本
+
+[editor.cmd.script.export_ns]
+help = 将源码以 <name>.ns 写入地图旁（即监视功能所跟踪的文件）。
+label = 导出 .ns
+
+[editor.cmd.script.export_obj]
+help = 编译并将地图脚本以 <name>.obj 写入地图旁（ScriptObject 的字节，nsc 的格式）。
+label = 导出 .obj
+
+[editor.cmd.script.focus]
+help = 显示脚本面板，并将键盘焦点置于源码中。
+label = 转到脚本面板
+
+[editor.cmd.script.font_bigger]
+help = 增大脚本面板的字体（也可在面板中按 Ctrl+滚轮）。
+label = 脚本字体放大
+
+[editor.cmd.script.font_reset]
+help = 将脚本面板的字体恢复为面板的默认大小。
+label = 脚本字体默认大小
+
+[editor.cmd.script.font_smaller]
+help = 减小脚本面板的字体（也可在面板中按 Ctrl+滚轮）。
+label = 脚本字体缩小
+
+[editor.cmd.script.import_obj]
+help = 用已编译的 .obj（nsc 生成的，或游戏的 nc.obj）替换地图脚本并反编译。
+label = 导入 nsc .obj...
+
+[editor.cmd.script.reimport_save]
+help = 再次导入上次导入的 .obj（在外部编译后）并保存地图（即旧编辑器的 F10）。
+label = 重新导入 .obj 并保存
+
+[editor.cmd.script.reload]
+help = 编译新脚本并替换到正在运行的试玩中，保留全局变量的值、计时器和对话（按名称匹配）。
+label = 热重载
+
+[editor.cmd.script.restart_map]
+help = 重新载入正在编辑的地图，并重新开始试玩。
+label = 重启地图
+
+[editor.cmd.script.restart_scripts]
+help = 编译后在试玩中再次运行 GLOBAL、MapInitialize 和 MapEntry（物体保留，计时器清空）。
+label = 重启脚本
+
+[editor.cmd.script.run_tests]
+help = 在服务器中以无界面方式运行脚本的 Test* 函数，每个函数都使用重新载入的地图；失败的断言会列在“问题”中。
+label = 运行脚本测试
+
+[editor.cmd.script.watch]
+help = 跟踪地图旁的 .ns 文件：在外部编辑器中保存该文件会更新源码，并热重载正在运行的试玩。
+label = 监视 .ns 文件
+
+[editor.cmd.select.all]
+help = 选择筛选器所允许类别的全部内容。
+label = 全选
+
+[editor.cmd.select.filter]
+help = 点击和框选是否选取此类内容。
+
+[editor.cmd.select.filter_objects]
+label = 选取物体
+
+[editor.cmd.select.filter_tiles]
+label = 选取地板图块
+
+[editor.cmd.select.filter_walls]
+label = 选取墙
+
+[editor.cmd.select.filter_waypoints]
+label = 选取路径点
+
+[editor.cmd.select.invert]
+help = 选择未选中的内容（限于筛选器允许的类别）。
+label = 反选
+
+[editor.cmd.select.none]
+help = 取消拖动或区域复制，否则清除选择。
+label = 取消选择 / 取消
+
+[editor.cmd.select.same_type]
+help = 选中物体所属类型的所有物体。
+label = 选择同类型
+
+[editor.cmd.select.shape45]
+help = 拖动时沿地板的对角线方向框选。
+label = 45 度框选
+
+[editor.cmd.select.shape_box]
+help = 在地图空白处拖动时，框选与屏幕对齐的矩形。
+label = 框选
+
+[editor.cmd.select.shape_lasso]
+help = 拖动绘制轮廓，选中其内部的内容。
+label = 套索选择
+
+[editor.cmd.tool.edge]
+help = 手动编辑地板边缘：在点击处添加、移除或自动生成边缘。
+label = 边缘工具
+
+[editor.cmd.tool.eyedropper]
+help = 将鼠标下的内容拾取到工具中：墙的材质、图块的地板、边缘（也可 Alt+点击；按住 Shift 拾取全部）。
+label = 吸管
+
+[editor.cmd.tool.floor]
+help = 地板笔刷：绘制、擦除、替换、填充、平滑，并自动生成边缘。
+label = 地板工具
+
+[editor.cmd.tool.object]
+help = 从内容浏览器放置物体（P2c）。
+label = 物体工具
+
+[editor.cmd.tool.polygon]
+help = 绘制多边形，拖动、插入和删除角点，移动多边形。
+label = 多边形工具
+
+[editor.cmd.tool.select]
+help = 点击选择，Shift+点击添加，Ctrl+点击移除；拖动以框选或移动。
+label = 选择
+
+[editor.cmd.tool.toggle]
+help = 返回之前使用的工具。
+label = 上一个工具
+
+[editor.cmd.tool.wall]
+help = 绘制、放置、画线、画矩形、画轮廓及擦除墙；墙属性。
+label = 墙工具
+
+[editor.cmd.tool.waypoint]
+help = 放置路径点、连接路径点（单向或双向）、断开连接、移动。
+label = 路径点工具
+
+[editor.cmd.view.ambient_preview]
+help = 用各多边形的环境光填充多边形（越暗的多边形越不透明）。
+label = 多边形环境光预览
+
+[editor.cmd.view.edges]
+label = 地板边缘
+
+[editor.cmd.view.extents]
+help = 循环切换显示的碰撞形状。
+label = 碰撞体：隐藏 / 仅碰撞 / 全部
+
+[editor.cmd.view.facing]
+label = 朝向箭头
+
+[editor.cmd.view.floor]
+label = 地板
+
+[editor.cmd.view.frame]
+help = 将视图居中并缩放至选中内容。
+label = 聚焦选中内容
+
+[editor.cmd.view.grid]
+help = 循环切换网格。
+label = 网格：关 / 墙格 / 地板图块
+
+[editor.cmd.view.label_extents]
+label = 标签：extent
+
+[editor.cmd.view.label_script_names]
+label = 标签：脚本名称
+
+[editor.cmd.view.label_types]
+label = 标签：类型名称
+
+[editor.cmd.view.layer]
+help = 显示或隐藏此图层。
+
+[editor.cmd.view.light_rings]
+label = 光照半径圈
+
+[editor.cmd.view.lighting]
+label = 光照预览
+
+[editor.cmd.view.mark_disabled]
+label = 标记禁用的物体
+
+[editor.cmd.view.objects]
+label = 物体
+
+[editor.cmd.view.palette]
+help = 按名称搜索所有命令。
+label = 命令面板
+
+[editor.cmd.view.pending_final]
+help = 会话中：显示工作副本发布后的样子。
+label = 待发布更改：按最终效果
+
+[editor.cmd.view.pending_hidden]
+help = 会话中：只显示游戏中已有的内容（已发布的地图）。
+label = 待发布更改：隐藏
+
+[editor.cmd.view.pending_published]
+help = 会话中：在已发布的地图（待发布更改：隐藏）与按原设置显示的工作副本之间切换。
+label = 显示已发布 / 工作副本
+
+[editor.cmd.view.pending_shaded]
+help = 会话中：尚未发布的墙、地板和仅客户端可见的内容以灰色显示；它们将移除的内容显示为虚影。
+label = 待发布更改：灰显
+
+[editor.cmd.view.polygons]
+label = 多边形
+
+[editor.cmd.view.schematic]
+label = 示意图叠加层
+
+[editor.cmd.view.see_through_walls]
+label = 透视视图中心附近的墙
+
+[editor.cmd.view.special_walls]
+help = 秘密墙显示为蓝色，可破坏墙为红色，窗户为青色。
+label = 特殊墙着色
+
+[editor.cmd.view.triggers]
+label = 触发器和压力板范围框
+
+[editor.cmd.view.walls]
+label = 墙
+
+[editor.cmd.view.waypoints]
+label = 路径点
+
+[editor.cmd.view.zoom_in]
+label = 放大
+
+[editor.cmd.view.zoom_out]
+label = 缩小
+
+[editor.cmd.view.zoom_reset]
+help = 一个屏幕像素对应一个世界单位，与游戏绘制一致。
+label = 实际大小
+
+[editor.cmd.waypoint.connect]
+help = 路径点工具的连接方式：点击会将选中的路径点连接到被点击的路径点并选中它（形成链），Shift+点击断开连接。
+label = 路径点连接模式
+
+[editor.cmd.waypoint.disable_all]
+help = 关闭所有路径点（脚本可以重新开启）。
+label = 禁用所有路径点
+
+[editor.cmd.waypoint.enable_all]
+help = 开启所有路径点（旧编辑器中同名按钮会将其全部删除）。
+label = 启用所有路径点
+
+[editor.cmd.window.browser]
+help = 按文件夹列出所有物体类型及缩略图；还有地板、墙和边缘。
+label = 内容浏览器
+
+[editor.cmd.window.chat]
+help = 显示或隐藏聊天面板：会话的游戏内聊天，以及与玩家聊天的输入框。
+label = 聊天
+
+[editor.cmd.window.edge_rules]
+help = 地板优先级，以及每对地板相接时使用的边缘。
+label = 边缘规则...
+
+[editor.cmd.window.function_info]
+help = 显示或隐藏函数信息：内置函数的完整说明、参数、边界情况和示例（右键点击内置函数）。
+label = 函数信息
+
+[editor.cmd.window.groups]
+help = 由物体、路径点、墙或组构成的脚本组：成员在地图上选取。
+label = 组
+
+[editor.cmd.window.history]
+label = 历史记录
+
+[editor.cmd.window.layers]
+label = 图层
+
+[editor.cmd.window.map_info]
+help = 地图的标题、制作人员、游戏类型、版本、玩家数、探险开场、环境光和开场文字。
+label = 地图信息
+
+[editor.cmd.window.minimap]
+help = 一览整张地图：点击或拖动以移动视图；还有对称参考线。
+label = 小地图
+
+[editor.cmd.window.mod_code]
+help = 显示或隐藏模组已打开的文件。
+label = 模组代码
+
+[editor.cmd.window.mod_files]
+help = 显示或隐藏模组的文件。
+label = 模组文件
+
+[editor.cmd.window.mod_form]
+help = 显示或隐藏模组的表单（mode.json）。
+label = 模组
+
+[editor.cmd.window.mod_preview]
+help = 显示或隐藏 UI 预览。
+label = 模组预览
+
+[editor.cmd.window.mod_reference]
+help = 显示或隐藏服务器工具箱和 UI API。
+label = 模组参考
+
+[editor.cmd.window.object_list]
+help = 地图上的所有物体：搜索、排序、选择、跳转。
+label = 物体列表
+
+[editor.cmd.window.panel]
+help = 显示或隐藏该面板。
+
+[editor.cmd.window.polygons]
+help = 按列表顺序（即游戏中的优先级）排列的多边形：选择、重新排序、新建、删除。
+label = 多边形
+
+[editor.cmd.window.problems]
+label = 问题
+
+[editor.cmd.window.properties]
+label = 属性
+
+[editor.cmd.window.reset_layout]
+help = 将各面板恢复到初始位置。
+label = 重置布局
+
+[editor.cmd.window.script]
+help = 显示或隐藏脚本面板。
+label = 脚本
+
+[editor.cmd.window.script_reference]
+help = 显示或隐藏内置函数、函数和全局变量。
+label = 脚本参考
+
+[editor.cmd.window.settings]
+help = 界面缩放、主题、自动保存。
+label = 编辑器设置...
+
+[editor.cmd.window.strings]
+help = 游戏的字符串表（nox.csf）：搜索标签和文本，复制标签。
+label = 游戏文本
+
+[editor.cmd.window.tool]
+label = 工具选项
+
+[editor.cmd.window.waypoints]
+help = 所有路径点：搜索、排序、选择、启用或禁用、跳转。
+label = 路径点
+
+[editor.code]
+hover_error = 错误：{message}
+hover_warning = 警告：{message}
+
+[editor.common]
+browse = 浏览...
+cancel = 取消
+clear = 清除
+close = 关闭
+delete = 删除
+dont_save = 不保存
+filter_all_files = 所有文件
+n_listed = （列出 {n} 项）
+n_selected = 已选 {n} 项
+none = （无）
+off = 关
+ok = 确定
+open = 打开
+redo = 重做
+refresh = 刷新
+remove = 移除
+rename = 重命名
+save = 保存
+search = 搜索
+search_hint = 搜索
+undo = 撤销
+
+[editor.content.folder]
+ambient_sounds = 环境音效
+armour = 护甲
+arms = 护臂
+axes = 斧
+back = 背部
+blockers = 阻挡物
+bodies_bones = 尸体与骸骨
+body = 躯干
+bombers = 自爆者
+books = 书籍
+boots = 靴子
+bows_arrows = 弓与箭
+bridges_stairs = 桥与楼梯
+columns_statues = 柱子与雕像
+containers = 容器
+crossbows = 弩
+decorations = 装饰
+doors = 门
+dun_mir = 敦米尔
+effects = 特效
+elevators = 升降梯
+exits = 出口
+exits_travel = 出口与传送
+flags_balls = 旗帜与球
+food = 食物
+furniture = 家具
+galava = 加拉瓦
+generators = 生成器
+helmets = 头盔
+hidden = 隐藏
+items = 物品
+ix_temple = 伊克斯神殿
+keys = 钥匙
+keys_treasure_flags = 钥匙、财宝与旗帜
+land_of_the_dead = 亡者之地
+large = 大型
+lava_ice_mud = 熔岩、冰与泥
+legs = 腿部
+lights = 光源
+lights_fire = 光源与火焰
+maces_hammers = 钉头锤与战锤
+machines_tools = 机械与工具
+maidens = 少女
+markers = 标记
+medium = 中型
+missiles = 投射物
+monsters = 怪物
+movers = 移动器
+npcs = 非玩家角色
+obelisks = 方尖碑
+ogres_urchins = 食人魔与顽童
+other = 其他
+pits = 坑洞
+potions = 药水
+potions_food = 药水与食物
+quest_rewards = 任务奖励
+readables_signs = 可阅读物与告示牌
+rocks_crystals = 岩石与水晶
+shields = 盾牌
+shopkeepers = 店主
+small = 小型
+starts = 出生点
+staves_wands = 法杖与魔杖
+swords = 剑
+teleporters = 传送门
+throwing = 投掷武器
+tombs_shrines = 坟墓与神龛
+traders = 商人
+traps_hazards = 陷阱与危险物
+treasure_gold = 财宝与金币
+trees_plants = 树木与植物
+triggers_plates = 触发器与压力板
+undead = 亡灵
+water_shore = 水与岸边
+weapons = 武器
+webs_debris = 蛛网与碎片
+wounded = 伤者
+
+[editor.dialog.about]
+maps = 地图按游戏读取的格式写入；原版地图会以新名称保存。
+name = NoX Core 地图编辑器（框架，P2a）
+panels = 面板：Dear ImGui {version}（停靠），MIT。
+title = 关于地图编辑器
+
+[editor.dialog.end_session]
+close_text = 关闭编辑器会为会话中的所有人结束你的地图编辑器会话：他们的游戏会结束，并返回各自的菜单。
+end = 结束会话
+end_quit = 结束并退出
+publish_first = 请先发布，以将工作副本的更改保留到会话的地图中。
+quit_text = 退出会为会话中的所有人结束你的地图编辑器会话：他们的游戏会结束，并返回各自的菜单。
+title = 结束会话？
+
+[editor.dialog.error]
+title = 问题##err
+
+[editor.dialog.new_map]
+base_floor = 基础地板
+cells = {n} x {n} 格
+create = 创建
+floored_area = 铺设地板的区域
+floored_area_help = 地图中央的一块正方形地板（整张地图为 256 x 256 个墙格）。
+game_types = 游戏类型
+map_title = 标题
+no_floor = 无地板
+player_start = 在中央放置玩家出生点
+player_start_help = 多人地图至少需要一个 PlayerStart。
+title = 新建地图
+
+[editor.dialog.open_map]
+empty = 此文件夹中没有地图。
+filter_maps = Nox 地图
+search_hint = 搜索地图
+stock_note = （原版：将以新名称保存）
+title = 打开地图
+
+[editor.dialog.save_as]
+exists = 已存在同名地图：保存将替换它。
+into = 保存到 {folder}
+map_name = 地图名称
+own_name_bad = “{name}”不能以原名保存：{why}。
+stock = {name} 是原版地图：对它的编辑会以新名称保存，因此不会覆盖任何人自己的副本。
+title = 另存为
+writes = 写入 {name}\\{name}.map、.nxz 和 .nxe
+
+[editor.dialog.start]
+blank = 从空白地图开始
+new = 新建地图...
+open = 打开地图...
+recent = 最近打开
+title = 地图编辑器##start
+
+[editor.dialog.unsaved]
+dont_save = 不保存
+question = 先保存对 {name} 的更改吗？
+this_map = 此地图
+title = 未保存的更改
+
+[editor.element]
+element = 元素
+group = 组 #{id}
+map_info = 地图信息
+object = 物体 {id}
+polygon = 多边形 #{id}
+script = 脚本
+script_function = 脚本函数 {name}
+tile = 图块 {x},{y}
+wall = 墙 {x},{y}
+waypoint = 路径点 {id}
+
+[editor.error]
+cant_open = 无法打开 {path}：\n{error}
+cant_save_as = 无法另存为“{name}”：{why}
+not_saved = 未保存：\n{error}
+
+[editor.game_texts]
+copied_text_of = 已复制 {label} 的文本
+copy_label = 复制标签
+copy_text = 复制文本
+count = {n} / {total} 条文本
+no_table = 在游戏文件夹中未找到游戏的字符串表（nox.csf）。
+pick = 为该字段选择一条文本（字段中存储的是标签）
+pick_left = 请在左侧选择一条文本。
+pick_now = 为该字段选择一条文本（字段中存储的是标签）：当前为 {label}
+search_hint = 搜索标签和文本
+speech = 语音：{file}
+use = 使用
+use_help = 将此标签填入打开此浏览器的字段。
+variant = 变体 {n}（游戏会随机选择一条）
+
+[editor.game_type]
+arena = 竞技场
+capture_the_flag = 夺旗
+chat = 聊天
+elimination = 淘汰赛
+flag_ball = 旗球
+king_of_the_realm = 王国之王
+quest = 探险
+solo = 单人
+
+[editor.group_kind]
+groups = 组
+objects = 物体
+walls = 墙
+waypoints = 路径点
+
+[editor.group_problem]
+empty_group_of_groups = 没有成员的组之组：游戏的 for-each 遍历它时会崩溃（请添加成员或删除它）。
+extent_missing = 成员 extent {extent}：没有物体使用它。
+extent_shared = 成员 extent {extent}：有 {n} 个物体共用它。
+group_cycle = 成员组 ID {id} 会绕回此组（遍历永远不会结束）。
+group_missing = 成员组 ID {id}：没有组使用它。
+name_too_long = 名称超出了游戏 75 字节的缓冲区。
+no_name = 没有名称（脚本按名称查找组）。
+same_id = 另一个组的 ID 也是 {id}（脚本只能访问其中最后一个）。
+same_name = 另一个组与它同名（脚本只能找到其中一个）。
+unterminated = 名称存储时缺少结束符（游戏会继续读入其缓冲区之后的内容）。
+wall_missing = 成员墙 {x},{y}：此处没有墙。
+waypoint_missing = 成员路径点 {id} 不存在。
+
+[editor.groups]
+add_group = 添加组...
+add_group_help = 脚本对此组的 for-each 会依次遍历每个成员组。
+add_group_item = {name}（{kind}，ID {id}）
+add_selection = 添加选中内容
+add_selection_help = 选中的物体、路径点或墙（与组类别相符的）成为成员。
+already_member = 已是成员
+being_edited = （{who} 正在编辑）
+change_and_clear = 更改并清空
+change_kind_text = {name} 有 {n} 个成员。将其类别改为 {kind} 会清空这些成员。
+change_kind_title = 更改组类别？
+col_kind = 类别
+col_members = 成员
+col_name = 名称
+create = 创建
+delete = 删除组
+delete_help = 删除该组（可撤销）；其成员仍保留在地图上。
+fresh_id = 分配新 ID
+fresh_id_help = 另一个组的 ID 与它相同：脚本只能访问其中最后一个。
+id = ID
+id_help = 脚本访问该组所用的编号（编译器会将名称转换为它）。必须唯一。
+kind = 类别
+kind_groups = 组
+kind_groups3 = 组（类别 3）
+kind_help = 成员的类别。更改类别会清空成员（会先询问）。
+kind_objects = 物体
+kind_walls = 墙
+kind_waypoints = 路径点
+member_group = 组 {id}“{name}”（{kind}）
+member_group_missing = 组 {id}（缺失）
+member_help = 点击以在地图上显示。
+member_no_object = #{extent}（没有物体使用它）
+member_no_wall = （无墙）
+member_wall = 墙 {x},{y}
+member_waypoint_missing = 路径点 {id}（缺失）
+members_n = 成员（{n}）
+name = 名称
+name_help = 脚本按此名称查找该组（编译为其 ID）。
+name_too_long = 超出了游戏 75 字节的名称缓冲区。
+new_kind_help = 成员的类别：物体（按 extent）、路径点、墙，或其他组（组之组：脚本的 for-each 会逐一遍历）。
+new_name_help = 脚本按名称查找组（ObjectGroup("name")、WaypointGroup、WallGroup）。
+new_name_hint = 新组的名称
+no_member_groups = 没有成员组。
+no_members = 没有成员：请在地图上选取。
+no_name = （无名称）
+none = 还没有组。
+not_member = 不是成员
+nothing_fits = 选中的内容中没有符合该组类别的（或已在组中）
+pick = 在地图上选取
+pick_help = 在地图上依次点击成员；Shift+点击移除一个。右键点击或按 Esc 停止。
+pick_objects = 点击物体以添加到 {group}（Shift+点击移除）
+pick_walls = 点击墙以添加到 {group}（Shift+点击移除）
+pick_waypoints = 点击路径点以添加到 {group}（Shift+点击移除）
+picking = 选取中...（点击停止）
+remove_member_help = 移除此成员。
+remove_selection = 移除选中内容
+search_hint = 搜索组
+select_members = 选择成员
+select_members_help = 在地图上选中成员（并聚焦到它们）。
+title = 组：{name}
+
+[editor.history]
+changes = {n} 项更改
+dropped = （较早的更改已丢弃）
+opened = （已打开）
+
+[editor.json]
+at_line = 第 {line} 行：{why}
+char_expected = 应为 '{c}'
+control_char = 字符串中有控制字符（请写成转义形式）
+key_twice = 键 "{key}" 出现了两次
+more_after_value = 值之后还有多余内容
+not_a_number = "{text}" 不是数字
+string_not_closed = 字符串未闭合
+too_deep = 嵌套深度超过 64
+u_escape_hex = \\u 转义需要四位十六进制数字
+unexpected = 意外的 '{c}'
+unknown_escape = 未知的转义 \\{e}
+value_expected = 此处应为一个值
+
+[editor.keys]
+also_on = 也绑定于 {command}
+command = 命令
+conflicts = {n} 处快捷键冲突（列在最前的命令生效）
+filter_hint = 筛选
+menu = 菜单
+press_new = 为“{command}”按下新的快捷键（Esc 取消，Backspace 清除）
+reset = 重置
+reset_all = 全部重置
+shortcut = 快捷键
+
+[editor.layers]
+edges = 地板边缘
+edges_help = 叠加在图块上的边缘。
+extents3d = 3D 碰撞体
+extents3d_help = 在类型高度处绘制一份抬高的碰撞体副本（需显示碰撞体）。
+extents_all = 碰撞体：全部
+extents_colliding = 碰撞体：仅碰撞
+extents_help = 物体的碰撞形状（thing.bin EXTENT）。
+extents_hidden = 碰撞体：隐藏
+facing = 朝向箭头
+facing_help = 生物和 NPC 的朝向、门的悬挂方向以及哨卫的光束。
+floor = 地板
+floor_help = 地板图块。
+grid_cells = 墙格
+grid_help = 网格：墙格（23 x 23）或地板的菱形格。
+grid_tiles = 地板图块
+label_extents = extent 编号
+label_script_names = 脚本名称
+label_types = 类型名称
+labels = 标签
+light_rings = 光照半径圈
+light_rings_help = 每个不可见光源的半径，以其颜色显示。
+lighting = 光照预览
+lighting_help = 地图的光源和环境色，按游戏的方式照明。
+links = 连接
+links_help = 从传送门、升降梯和竖井连到其配对物体，从移动器连到其路径点和所载物体，从符文连到其目标，从出口和坑洞连到其目的点。
+live_creatures = 实时生物
+live_creatures_help = 会话中：运行中游戏的生物和移动物体。仅供查看。
+live_players = 实时玩家
+live_players_help = 会话中：运行中游戏里玩家的当前位置（名称、队伍颜色、原版或 NoX Core 客户端）。仅供查看。
+lock_floor = 地板##lock
+lock_objects = 物体##lock
+lock_polygons = 多边形##lock
+lock_walls = 墙##lock
+lock_waypoints = 路径点##lock
+locked = 锁定的图层
+locked_note = 显示，但工具不会选取或更改：
+map = 地图
+mark_disabled = 标记禁用的物体
+objects = 物体
+overlays = 叠加层
+pending_final = 待发布更改：按最终效果
+pending_help = 会话中：尚未发布的墙、地板和仅客户端可见的内容。灰显：以灰色显示，它们将移除的内容显示为半透明的斜线虚影；按最终效果：显示发布后的样子；隐藏：只显示游戏中已有的内容（按 G 在两者间切换）。
+pending_hidden = 待发布更改：隐藏
+pending_shaded = 待发布更改：灰显
+polygons = 多边形
+schematic = 示意图
+schematic_help = 在地图上覆盖纯色：墙按种类着色（秘密墙蓝色、可破坏墙红色、窗户青色），物体显示为圆点。
+see_through = 透视视图中心附近的墙
+see_through_help = 视图中心下方的墙会以半透明方式覆盖在所有内容之上，与游戏绘制一致。关闭时，所有墙都完整且不透明地绘制。
+special_walls = 特殊墙着色
+special_walls_help = 在绘制的地图上，秘密墙显示为蓝色，可破坏墙为红色，窗户为青色。
+triggers = 触发器和压力板范围框
+triggers_help = 触发器和压力板的区域（按其尺寸，旋转 45 度），以各自的颜色显示。
+walls = 墙
+waypoints = 路径点
+
+[editor.link.field]
+came_from = 来自
+carries = 搭载
+elevator = 升降梯
+heading_for = 前往
+light_target = 光照目标
+member = 成员
+partner = 配对
+shaft = 竖井
+starts_at = 起点
+waypoint_link = 路径点连接
+
+[editor.map_info]
+about = 关于地图
+advanced = 高级
+ambient = 环境光
+ambient_help = 视图中心（即玩家）位于所有多边形之外时的地图光照（AmbientData）。在多边形内部时，游戏会改用该多边形自己的环境光照亮整个视图，因此在多边形覆盖整个游戏区域的地图上（大多数原版地图都是如此），此设置永远不会显示。光照预览图层（L）会显示视图中心所在位置游戏实际使用的光照。
+another_editor = 另一个编辑器
+author = 作者
+author2 = 第二作者
+authors = 作者
+being_edited = {who} 正在编辑。
+bytes63 = 63 字节。
+centre_in_polygon = 视图中心位于多边形 {n}（{name}）内：那里显示的是它的环境光，而不是此设置。
+copyright = 版权
+copyright_help = 127 字节。
+date = 日期
+date_help = 自由文本（31 字节）。
+description = 描述
+description_help = 在游戏的列表中随地图一起显示（511 字节）。
+email = 电子邮箱
+email2 = 第二电子邮箱
+game_types = 游戏类型
+game_types_help = 地图提供的模式（位域：可任意组合）。游戏的地图列表按这些位进行筛选。
+info_version = 信息版本
+info_version_help = 版本 2 存储推荐玩家数；版本 3 则改为存储探险开场的标题和图片（游戏自身保存时写入 3）。更改版本会保留其他字段。
+intro_text = 开场文字（地图开始时显示）
+light_intro = 光照与开场
+max_players = 最大玩家数
+max_players_help = 推荐值（仅在版本 2 中存储）。
+min_above_max = 最小值大于最大值。
+min_players = 最小玩家数
+min_players_help = 推荐值，显示在游戏的列表中（仅在版本 2 中存储）。
+not_named_image = 不是游戏中已命名的图片：将显示 WarriorChapterBegin8。
+picture_too_long = “{name}”有 {n} 字节：探险图片的名称最多容纳 31 字节（游戏的缓冲区为 32 字节）
+pictures = 图片...
+pictures_help = 浏览游戏中带缩略图的图片（点击即可设置字段）。
+players_v2_only = 推荐玩家数仅在版本 2 中存储（游戏在此读到的是 2 / 16）。
+quest_intro = 探险开场
+quest_intro_help = 探险开场的标题（31 字节：游戏会不加检查地将其读入 32 字节的缓冲区）。
+quest_picture = 探险图片
+quest_picture_help = 探险开场的图片：thing.bin 中的某张已命名图片，按名称填写（31 字节：游戏会不加检查地将其读入 32 字节的缓冲区）。游戏中不存在的名称会显示 WarriorChapterBegin8。
+quest_v3_only = 探险开场的标题和图片仅在版本 3 中存储。
+raw_flags = 原始标志：{flags}
+texts = 文本...
+texts_help = 从游戏的文本中选择一个标签。
+title = 标题
+title_help = 游戏的地图列表中显示的名称（63 字节）。
+turn_on_lighting = 开启光照预览图层（L）即可在地图上看到效果。
+unknown_field = 第二电子邮箱之后的 256 字节字段：游戏会读取它但从不使用。按原样保留（已设置 {n} 字节）。
+unknown_text = 文本：{text}
+version = 版本
+version2 = 2：推荐玩家数
+version3 = 3：探险开场
+version_help = 地图自身的版本文本（15 字节）。
+version_players = 版本与玩家数
+version_stored = {n}（按存储值）
+
+[editor.markers]
+disable = 禁用
+enable = 启用
+flags = 标志
+new = 新建
+other_bits = 其他位：{bits}（游戏不读取；按原样保留）
+text_bytes = 地图 8 位（Windows-1252）文本的字节数，以及字段的容量。
+text_cut = 已截断为 {n} 字节（地图中该字段的容量）
+text_lossy = 地图的 8 位文本无法容纳的字符已变为 '?'
+text_lossy_help = 有些字符不在地图的 8 位文本中：它们会存储为 '?'。
+text_too_long = 超出了地图中该字段的容量：编辑结束时会被截断。
+
+[editor.markers.game_type]
+arena = 竞技场
+chat = 聊天
+ctf = 夺旗
+elimination = 淘汰赛
+flagball = 旗球
+kotr = 王国之王
+quest = 探险
+solo = 单人 / 合作
+
+[editor.markers.game_type.arena]
+help = 竞技场（死亡竞赛）。
+
+[editor.markers.game_type.chat]
+help = 社交 / 聊天。
+
+[editor.markers.game_type.ctf]
+help = 夺旗。
+
+[editor.markers.game_type.elimination]
+help = 淘汰赛。
+
+[editor.markers.game_type.flagball]
+help = 旗球。
+
+[editor.markers.game_type.kotr]
+help = 王国之王。
+
+[editor.markers.game_type.quest]
+help = 探险模式。
+
+[editor.markers.game_type.solo]
+help = 单人（或合作）游戏的地图。
+
+[editor.markers.link_class]
+c1 = 路线类别 1
+c2 = 路线类别 2
+c3 = 路线类别 3
+c4 = 路线类别 4
+c5 = 路线类别 5
+c6 = 路线类别 6
+c7 = 路线类别 7
+default = 默认（漫游、闪现）
+
+[editor.markers.link_class.c1]
+help = 漫游标志包含类别 1 的生物可以走这条连接。
+
+[editor.markers.link_class.c2]
+help = 漫游标志包含类别 2 的生物可以走这条连接。
+
+[editor.markers.link_class.c3]
+help = 漫游标志包含类别 3 的生物可以走这条连接。
+
+[editor.markers.link_class.c4]
+help = 漫游标志包含类别 4 的生物可以走这条连接。
+
+[editor.markers.link_class.c5]
+help = 漫游标志包含类别 5 的生物可以走这条连接。
+
+[editor.markers.link_class.c6]
+help = 漫游标志包含类别 6 的生物可以走这条连接。
+
+[editor.markers.link_class.c7]
+help = 漫游标志包含类别 7 的生物可以走这条连接。
+
+[editor.markers.link_class.default]
+help = 默认类别：漫游的怪物和闪现的随机目的地都使用它（原版的每条连接都带有此类别）。
+
+[editor.markers.polygon_flag]
+secret = 秘密区域
+
+[editor.markers.polygon_flag.secret]
+help = 探险中的秘密区域：计入探险的秘密总数，玩家首次进入时即算作发现。
+
+[editor.markers.waypoint_flag]
+enabled = 已启用
+registered = 已注册（仅运行时）
+
+[editor.markers.waypoint_flag.enabled]
+help = 生物、移动器和脚本的路径点搜索会使用它（脚本可开启或关闭它）。
+
+[editor.markers.waypoint_flag.registered]
+help = 游戏在载入时将路径点放入地图网格后为其设置的标记。若地图中存储了该标志，路径点就不会进入网格，最近路径点搜索将永远找不到它：请清除此标志。
+
+[editor.menu]
+clear_recent = 清除最近记录
+copy_as_text = 复制为文本
+host_session = 主持会话...
+labels = 标签
+layout_name_hint = 名称
+layouts = 布局
+mod = 模组
+no_layouts = 没有已保存的布局
+open_recent = 打开最近
+pending_changes = 待发布更改
+play = 试玩
+save_layout = 保存布局
+script = 脚本
+theme = 主题
+theme_help = 编辑器的配色：浅色、中等（NoX Core 的石灰色与金色）或深色（近黑底色配蓝色点缀）。
+
+[editor.minimap]
+cell_tip = 格子 {x}, {y}（点击或拖动以移动视图）
+go_centre = 转到中心
+go_centre_help = 将主视图移到地图中心（对称参考线的交点）。
+guides = 参考线
+guides_help = 两条对角线（旧编辑器的 Divide1 / Divide2）：旋转 / 镜像复制所依据的轴。
+objects = 物体
+pending_walls[other] = {n} 面待发布的墙
+pending_walls_help = 尚未发布的新墙或已更改的墙：只有 NoX Core 玩家能看到，游戏中不会被它们阻挡。
+polygons = 多边形
+removed_walls = 已移除 {n} 面，游戏中仍存在
+removed_walls_help = 工作副本已移除的墙：发布之前，游戏会保留它们（仍会阻挡）。
+waypoints = 路径点
+zoom = 缩放
+zoom_help = 每个墙格的像素数。
+
+[editor.mod]
+play_map = 游玩地图
+reload_no_answer = 运行中的模式未响应重新载入
+reloading = 正在重新载入运行中的模式...
+the_form = 模组表单
+zip_filter = Zip 压缩包
+
+[editor.mod.check]
+defs_error = ；第 {line} 行：{error}
+defs_failed = 工具箱的声明未能载入
+failed = 检查失败：{error}
+unknown_server = nox.{name} 不在服务器工具箱中（模组参考列出了可用内容）
+unknown_ui = nox.{name} 不在 UI API 中（模组参考列出了可用内容）
+
+[editor.mod.close]
+text = 模组有未保存的更改。
+title = 关闭模组？
+
+[editor.mod.code]
+analysis_ms = Luau 分析，{ms} ms
+checking = 检查中...
+empty = 在“模组文件”中双击文件即可打开。
+errors[other] = {n} 个错误，{warnings} 个警告（见“问题”）
+held = {name} 正在编辑此文件：在其释放之前为只读。
+no_errors = 无错误
+no_errors_warnings = 无错误（{warnings} 个警告）
+not_checked = 尚未检查
+pending_help = 自房主上次发布模组以来，会话中已更改的内容（由房主的“发布模组”写入）。
+viewer = 你正在查看会话的模组：如需编辑，请向房主请求（会话面板）。
+
+[editor.mod.delete]
+file = 删除 {path}？此操作无法撤销。
+folder = 删除 {path} 及其中的所有内容？此操作无法撤销。
+title = 删除？##mod
+
+[editor.mod.err]
+cant_write = 无法写入 {path}
+copy_reference = 无法复制参考模组：\n{error}
+create = 无法创建模组：\n{error}
+doesnt_load = 模组无法载入：\n{problem}
+export = 无法导出模组：\n{error}
+export_too_big = 模组超过 64 MB：未导出。
+open = 无法打开模组：\n{error}
+playtest = 模组试玩未能启动：\n{error}
+prefix_not_saved = 模组的 mode.json 未保存：其地图前缀 {prefix}：{why}。
+private_test = 模组的私人测试未能启动：\n{error}
+save_file = 无法保存模组的 {path}：\n{error}
+save_manifest = 无法保存模组的 mode.json：\n{error}
+
+[editor.mod.file]
+bad_path = 各部分以 '/' 分隔，不能为空、不能为 ".."，也不能包含 < > : " \\ | ? *
+new_file = 新文件（以 '/' 分隔，位于模组内）：
+new_folder = 新文件夹：
+rename = 将 {path} 重命名为：
+title = 模组文件
+
+[editor.mod.files]
+deleted_pending = {path}（已删除，待发布）
+new_file = 新建文件
+new_folder = 新建文件夹
+new_pending = \s（新建，待发布）
+pending = \s（待发布）
+
+[editor.mod.form]
+back_to_game = 返回游戏
+changed = 已更改：保存时写入 mode.json（正在运行的测试会在下次启动时采用）。
+description = 描述
+description_help = 在列表中显示的一行文字（最多 120 个字符）。
+folder_mismatch = 文件夹为 mods\\{folder}：游戏会将该模式列为“{id}”。
+id = ID
+id_help = 模式的键名（a-z、0-9 和 _，最多 24 个字符）：游戏以此名注册该模式。其文件夹名称应与之一致。
+levels = 关卡
+levels_help = 地图文件（房主的地图），或由模式自行生成的关卡。
+map_prefix = 地图前缀
+map_prefix_help = 该模式生成的地图名称所用的 2-3 个大写字母前缀（"DSC"：DSC_...），不能与其他模式或模组重复。留空：无前缀。
+map_prefix_problem = 地图前缀：{why}。
+name = 名称
+name_help = 在模式列表中显示的名称（最多 32 个字符）。
+options = 选项
+options_help = 在“自定义主机”中该模式一行下方显示的设置；脚本通过 nox.option(key) 读取。
+players = 玩家
+players_help = 最少和最多玩家数（1-32）。
+plays_as = 游戏方式
+plays_as_help = 在游戏和客户端看来它所对应的原版模式（其自身规则由脚本决定）。
+save_help = 保存 mode.json 和已打开的文件（在文件中按 Ctrl+S）。
+server_script = 服务器脚本
+server_script_help = 房主运行的脚本（以 '/' 分隔，位于文件夹内）。
+session_pending = 会话的模组：保存内容将进入会话（{n} 项待发布）
+stock_clients = 原版客户端
+stock_clients_help = 是否允许 GAME.EXE 玩家加入（关闭：仅限 NoX Core 玩家；原版玩家会被告知原因并拒绝加入）。
+ui_api = UI API
+ui_api_help = 1：方框、轮廓、文本、点击。2：图像、音效、按键等。3：线条、工具提示、物体上方的标签、HUD 条、拖动和滚轮。4：游戏的法术图标、点击区域、计时、保留的标签。5：游戏左上角的图标不会被方框遮挡。6：游戏自身的图片和窗口外观、裁剪、整个视图、覆盖 HUD。7：全局快捷键（每项只发送给支持它的客户端；其余客户端收到文本）。
+ui_script = UI 脚本
+ui_script_help = 发送给 NoX Core 玩家的 UI（留空：无；所有人都以文本形式看到视图）。
+
+[editor.mod.form.levels]
+generated = 自动生成
+map_files = 地图文件
+
+[editor.mod.form.plays_as]
+arena = 竞技场
+ctf = 夺旗
+own = 独立模式
+
+[editor.mod.new]
+bad_id = ID 由 1-24 个 a-z、0-9 和 _ 组成。
+create = 创建
+default_name = 我的模式
+id = ID
+id_help = 其文件夹名和模式的键名：a-z、0-9 和 _，最多 24 个字符。
+name = 名称
+taken = mods\\{id} 已存在。
+text = 在 {path} 中按模板新建模组：mode.json、server/main.luau、ui/main.luau 和 ui/preview.luau。
+title = 新建模组
+
+[editor.mod.open]
+doesnt_load = （无法载入）
+hint = 双击模组即可打开。
+none = 还没有模组：用“新建模组”创建一个。
+reference = \s 参考模组：以副本打开
+title = 打开模组
+
+[editor.mod.option]
+add = 添加选项
+choices = 可选项
+choices_help = 以逗号分隔，1-16 个。
+default = 默认值
+key = 键名
+key_help = a-z、0-9 和 _（nox.option 的键名）。
+kind = 类型
+label = 标签
+min_max = 最小值，最大值
+new_label = 选项 {n}
+
+[editor.mod.option.kind]
+choice = 单选
+number = 数值
+text = 文本
+toggle = 开关
+
+[editor.mod.play_map]
+open = 当前打开的地图
+open_help = 编辑器中打开的地图，按“试玩”的方式写入，无论模式指定的是哪张地图。
+own = 模式自带地图
+own_help = 模式的 configure 指定的地图（未指定时为 Estate）。
+
+[editor.mod.preview]
+assets_error = 资源：{error}
+no_samples = 无：ui/preview.luau 返回 { { name = ..., message = ... } }
+no_ui = 该模组没有 UI 脚本（mode.json 的 "ui"）。
+reload = 重新载入
+reload_help = 重新运行 UI（保存 UI 文件时会自动重新载入）。
+running = 运行中
+sent = 已发送 {name}
+stopped = UI 已停止：
+test_messages = 测试消息
+test_messages_help = 来自 ui/preview.luau：每条都按服务器发送的方式发给 UI。
+ui_sent = UI 发送了
+ui_unreadable = 无法读取 {path}。
+view_suffix = \s（视图）
+
+[editor.mod.problems]
+error = 错误
+heading = 模组 {name}
+map_prefix = mapPrefix "{prefix}"：{why}
+play_at = 试玩模组：{file} {line}
+play_server = 试玩模组：服务器
+play_ui = 试玩模组：UI
+problem = 问题
+warning = 警告
+where = 位置
+
+[editor.mod.project]
+bad_id = ID 由 1-24 个 a-z、0-9 和 _ 组成
+bad_prefix = 地图前缀由 2-3 个大写字母（A-Z）组成
+cant_copy = 无法复制 {file}
+cant_copy_why = 无法复制 {file}：{why}
+cant_write = 无法写入 {file}
+cant_write_why = 无法写入 {file}：{why}
+exists = {path} 已存在
+folder_into_itself = 文件夹不能移入其自身
+manifest_keeps_name = mode.json 必须保留原名（游戏会查找它）
+manifest_not_object = mode.json 必须只包含一个对象
+manifest_stays = mode.json 就是模组本身：不能移除
+missing = {path} 不存在
+no_manifest = {folder} 中没有 mode.json
+outside = “{path}”不是模组内的路径
+prefix_taken_mod = mods\\{folder} 也以 {prefix}_ 命名其地图
+prefix_taken_mode = 模式 {mode} 以 {prefix}_... 命名其地图
+too_big = 超过游戏可读取的单个文件上限 1 MB
+
+[editor.mod.ref]
+click_inserts = （点击：插入到打开的文件中）
+globals = 全局变量
+hooks = 钩子
+server = 服务器工具箱
+server_help = 服务器脚本（server/...）可用的内容：全局变量 nox、require，以及其表中可包含的钩子。
+ui = UI API
+ui_help = UI 脚本（ui/...）在 NoX Core 客户端上可用的内容。
+
+[editor.mod.status]
+cant_read = 无法读取 {path}（超过 1 MB，或不是文件）
+changed_by = 在此期间会话中已更改：{files}：你的编辑已保留（保存将替换他人的更改）
+data_failed = 无法读取模组的游戏数据：{why}
+exported = 已将 {name}（{n} 个条目）导出到 {path}：请将其解压到 noxcore.exe 旁的 mods\\ 文件夹中
+no_playtest = 此处无法试玩
+not_taken = {files}：未保存到会话中（见会话日志）；你的文本已保留，但未保存
+opened = 模组 {name}（{path}）
+playing = 正在游玩模组 {id}：保存服务器脚本会重新载入它，并保留其状态
+playing_on = 正在 {map} 上游玩模组 {id}：保存服务器脚本会重新载入它，并保留其状态
+playing_open = 正在打开的地图上游玩模组 {id}：保存服务器脚本会重新载入它，并保留其状态
+playtest_running = 试玩正在运行：请先停止
+private_test = 正在独立窗口中私人测试会话的模组 {id}（会话在此继续进行）
+reference_copy = {mod} 是参考模组：已作为副本打开，mods\\{copy}
+saved = 模组 {name} 已保存
+saved_reload = 模组 {name} 已保存；{reload}
+session_bad_id = 会话的模组 ID 无效：未打开
+session_closed = 会话的模组已关闭
+session_closed_dropped = 会话的模组已关闭；未保存的内容已丢弃：{files}（已保存的内容在其副本中）
+session_no_manifest = 会话的模组 {id} 没有可打开的 mode.json
+session_no_mod = 在会话中，“游玩模组”会游玩会话的模组（此会话未携带模组）
+session_opened = 会话的模组 {id}：保存内容将进入会话，在房主发布前处于待发布状态
+tab_unsaved = {path} 有未保存的更改：请先保存（Ctrl+S）
+
+[editor.object]
+back_to_type = 恢复为浏览器中的类型
+facing = 朝向
+facing_format = %.0f 度
+facing_help = 新放置的门、生物、NPC 和哨卫面朝此方向（0 为东，90 为南）。Q 和 E 每次旋转一步：门转四分之一圈，生物转八分之一圈，哨卫转 5 度。使用选择工具时，Q 和 E 旋转选中内容。
+heading = 物体
+new_objects = 新物体
+new_objects_about = 每个物体都是游戏自身保存时为新创建物体写入的记录：类型的初始状态（MonsterCreate 的数值配合 monster.bin 的单人表、武器的耐久度、压力板的颜色……）、下一个空闲的 extent，不含脚本 ID（载入时分配）。
+pick_type = 在内容浏览器中选择一种类型（或将其拖到地图上）。
+place = 放置
+place_about = 点击放置（可连续点击：多次放置）；Alt+点击拾取鼠标下的类型。物体按工具栏的“吸附”设置吸附；门总是吸附到网格，与旧编辑器的放置方式一致。每次放置算作一次更改。
+placing_prefab = 正在放置预制件 {name}
+random_from_folder = 从文件夹随机
+random_from_folder_help = 每次点击放置浏览器当前文件夹中的随机类型（即旧编辑器的“随机化”）。
+right_deletes = 右键删除
+right_deletes_help = 右键点击删除鼠标下的物体（旧编辑器放置模式的按键绑定）。
+scatter_brush = 散布笔刷
+
+[editor.object.scatter]
+about = 在地图上拖动：一笔为一次更改（撤销会将其全部撤回）。同一笔每次都放置相同的物体（以笔画计数为种子，从不使用时钟）。
+add_folder = 添加文件夹
+add_folder_help = 浏览器当前文件夹中所有可放置的类型，权重各为 1（树木、岩石、花朵……）。
+add_type = 添加浏览器中的类型
+avoid_walls = 避开墙
+density = 密度
+density_format = 每图块 %.2f 个
+density_help = 每次点涂时，在半径内每个地板图块（46 x 46 菱形）尝试放置的物体数。
+empty = （空：使用浏览器中的类型）
+list = 列表（每次按权重随机选取）：
+only_floor = 仅在地板上
+radius = 半径
+random_facing = 随机朝向
+spacing = 间距
+spacing_help = 散布物体之间，以及与地图上已有物体之间的最小距离（泊松圆盘）。
+
+[editor.object_list]
+col_extent = extent
+col_folder = 文件夹
+col_script_name = 脚本名称
+col_team = 队伍
+col_type = 类型
+count = {n} / {total} 个物体
+double_click = 双击：跳转到该物体
+go_to = 跳转
+in_view = 视图内
+in_view_help = 只列出地图面板中显示的物体。
+items_carried = 携带 {n} 件物品
+search_hint = 搜索（类型、游戏名称、脚本名称、文件夹、#extent）
+select_listed = 选择列出项
+
+[editor.objects]
+cant_place = 无法放置 {type}：{error}
+cursor_prefab = 预制件 {name}
+cursor_random = 从 {folder} 随机
+eyedropper = 吸管：{type}
+facing_status = 朝向 {n} 度
+nothing_turns = 选中内容中没有可旋转的（门、生物、NPC 和哨卫可旋转）
+pick_something = 请在内容浏览器中选择要放置的内容
+scatter_no_types = 散布：请向列表添加类型（或在浏览器中选择一种）
+scatter_nothing = 散布：没有可放置的位置（间距、墙或空洞）
+
+[editor.op]
+add_corner = 为 {polygon} 添加角点
+add_details_of = 添加 {type} 的头部详情
+add_group = 添加组 {name}
+add_group_members = 向组 {name} 添加成员
+add_item = 将 {item} 加入 {type} 的物品栏
+add_polygon = 添加多边形 {name}
+auto_edge[other] = 自动生成 {n} 个图块的边缘
+change_type[other] = 将 {n} 个物体改为 {type}
+clear_waypoint_flag[other] = 清除 {n} 个路径点的标志 {flag}
+clone_item = 克隆 {type}
+compile_script = 编译脚本
+delete[other] = 删除 {n} 项
+delete_group = 删除组 {name}
+delete_items = 删除 {n} 项
+delete_polygons[other] = 删除 {n} 个多边形
+disable_waypoints[other] = 禁用 {n} 个路径点
+duplicate[other] = 复制 {n} 项
+edit_group = 编辑组 {name}
+edit_polygon = 编辑 {polygon}
+edit_waypoint = 编辑路径点 {id}
+enable_waypoints[other] = 启用 {n} 个路径点
+equip = 装备 {type}
+erase_floor = 擦除地板（{tiles}）
+fill_floor = 用 {floor} 填充（{tiles}）
+floor_unnamed = 地板
+generator_monster_edit = {label}（生成器怪物）
+group_id = 组 {name} 的 ID 设为 {id}
+group_kind = 组 {name} 的类别设为 {kind}
+group_remove_member = 从组 {name} 移除一个成员
+link_chain = 将 {n} 个路径点连成链
+link_waypoints = 连接路径点 {from} 到 {to}
+link_waypoints_both = 双向连接路径点 {from} 和 {to}
+map_ambient = 地图环境光
+map_info_field = 地图信息：{field}
+map_info_game_type_add = 地图信息：添加游戏类型 {bit}
+map_info_game_type_remove = 地图信息：移除游戏类型 {bit}
+map_info_max_players = 地图信息：最大玩家数 {n}
+map_info_min_players = 地图信息：最小玩家数 {n}
+map_info_quest_intro = 地图信息：探险开场
+map_info_quest_picture = 地图信息：探险图片
+map_info_quest_picture_name = 地图信息：探险图片 {name}
+map_info_version = 地图信息：版本 {n}
+map_intro = 地图开场文字
+move[other] = 移动 {n} 项
+move_corner = 移动 {polygon} 的一个角点
+move_item = 将 {type} 移到第 {n} 格
+move_polygons[other] = 移动 {n} 个多边形
+move_waypoint = 移动路径点 {id}
+paint_floor = 绘制 {floor}（{tiles}）
+paste[other] = 粘贴 {n} 项
+place_objects = 放置 {n} 个物体
+place_one = 放置 {type}
+place_prefab = 放置预制件 {name}
+place_walls[other] = 放置 {n} 面墙（{name}）
+place_waypoint = 放置路径点 {id}
+place_waypoint_linked = 放置路径点 {id}，从 {from} 连接
+polygon_ambient = 多边形环境光
+polygon_flag_clear = 清除多边形标志 {bit}
+polygon_flag_set = 设置多边形标志 {bit}
+polygon_minimap_group = 多边形小地图组 {n}
+polygon_minimap_none = 多边形小地图组：无
+polygon_monster_handler = 多边形怪物进入处理程序 {function}
+polygon_monster_handler_none = 多边形怪物进入处理程序：无
+polygon_named = 多边形 {name}
+polygon_numbered = 多边形 {n}
+polygon_player_handler = 多边形玩家进入处理程序 {function}
+polygon_player_handler_none = 多边形玩家进入处理程序：无
+recompute_edges = 重新计算边缘（{tiles}）
+remove_corner = 移除 {polygon} 的一个角点
+remove_details_of = 移除 {type} 的头部详情
+remove_group_members = 从组 {name} 移除成员
+remove_walls[other] = 移除 {n} 面墙
+rename_group = 重命名组 {name}
+rename_polygon = 重命名多边形 {name}
+rename_waypoint = 重命名路径点 {id}
+reorder_extents = 从 {extent} 起重排 extent
+reorder_polygon = 将 {polygon} 移到第 {n} 位
+replace_floor = 替换为 {floor}（{tiles}）
+reset_type_data = 重置类型数据
+rotate_objects[other] = 旋转 {n} 个物体
+scatter = 散布 {n} 个物体
+set_extent = 将 {type} 的 extent 设为 {extent}
+set_field_of = 设置 {type} 的 {field}
+set_field_on = 设置 {n} 个物体的 {field}
+set_link_flags = 将连接 {from} 到 {to} 的标志设为 {flags}
+set_waypoint_flag[other] = 为 {n} 个路径点设置标志 {flag}
+smooth_floor = 平滑地板（{tiles}）
+snapshot = 快照
+tiles[other] = {n} 个图块
+unequip = 卸下 {type}
+unlink_waypoints = 断开路径点 {from} 与 {to} 的连接
+wall_unnamed = 墙
+
+[editor.palette]
+hint = 输入命令
+none = 没有匹配的命令。
+
+[editor.pictures]
+count = {n} 张图片
+every_image = 所有已命名图像
+every_image_help = 关闭：仅显示全屏图片（各章节的简报、探险自身的图片、菜单背景）以及原版地图用到的图片。开启：显示 thing.bin 中所有已命名图像（任意一张都可用，从屏幕左上角开始绘制）。
+filter_hint = 按名称筛选
+intro = 探险界面为此地图显示的图片（游戏按名称从 thing.bin 的已命名图像中载入）。点击即可设置“探险图片”字段；直接在该字段中输入也可以。
+name_too_long = {n} 字节：探险图片的名称最多容纳 31 字节（游戏的缓冲区为 32 字节）。
+no_game_folder = 没有游戏文件夹：无图片可显示。仍可在“地图信息”中输入名称。
+no_image = （无图像）
+no_match = 没有名称包含“{filter}”的图片。
+none = 没有图片（{error}）。仍可在“地图信息”中输入名称。
+now = 当前：{name}
+reading = 正在读取游戏的图片...
+too_long = 过长（{n} 字节）
+used_by[other] = 被 {n} 张原版地图使用
+used_by_maps = 使用它的原版探险地图：
+v3_only = 只有地图信息版本 3 才会存储探险图片（地图信息：信息版本）。
+
+[editor.play]
+back_to_game = 返回游戏
+back_to_game_tip = 回到试玩的游戏中
+behind_editor = （全窗口，位于编辑器后方）
+click_to_play = （点击游戏即可游玩）
+couldnt_start = 无法启动 {program}：{error}
+edit_f2 = 编辑 (F2)
+edit_f2_tip = 返回编辑：你的角色会作为观战者站到一旁，直到你再次游玩。
+frees_mouse = （{key} 释放鼠标）
+game_running = 此处已有游戏在运行
+hint_click = 点击游戏即可游玩
+hint_click_stop = 点击游戏即可游玩  {stop} 停止
+hint_release = {key} 释放鼠标
+hint_release_stop = {key} 释放鼠标  {stop} 停止
+hint_session_click = 点击游戏即可游玩  F2 编辑
+hint_session_release = F2 编辑  {key} 释放鼠标
+mod_doesnt_load = 模组 {mod} 无法载入：{why}
+no_mod = {folder} 中没有模组 {mod}
+pause = 暂停
+pause_tip = 让试玩的世界停在当前状态
+paused_banner = 已暂停
+play = 试玩
+play_tip_full = 在整个窗口中试玩地图（在游戏中按 F2 返回）{key}\n游戏模式、玩家是否会死亡以及“全窗口试玩”都在“试玩”菜单中。
+play_tip_panel = 在地图面板中试玩地图{key}\n游戏模式、玩家是否会死亡以及“全窗口试玩”都在“试玩”菜单中。
+playing_in_session = 正在会话中游玩
+private_test = 私人测试
+private_test_running = 已有私人测试在运行（请先关闭其窗口）
+private_test_tip = 在你自己的游戏中、于独立窗口里测试工作副本：使用其真实模式，没有其他人，会话不受干扰
+reload = 重新载入
+reload_tip = 将脚本热重载到试玩中
+resume = 恢复
+resume_tip = 让试玩的世界继续运行
+state_paused = 已暂停
+state_playing = 游玩中
+stop = 停止
+stop_tip = 结束试玩
+
+[editor.polygons]
+add_corner = + 角点
+ambient = 环境光
+ambient_fill_help = 在地图上用各多边形的环境光填充其区域。
+ambient_help = 它的环境光：当视野中心（玩家）位于其内时，游戏以此颜色照亮整个视野，进入时立即切换（无渐变）。多边形重叠处，先进入的那个保留光照；否则取列表中靠前的那个。在所有多边形之外，使用地图自身的环境光（地图信息）。
+ambient_preview = 环境光预览
+ambient_preview_help = 每个多边形以其环境光填充：越暗越不透明。
+cancelled = 已取消多边形
+close = 闭合多边形
+col_group = 组
+col_handlers = 处理程序
+col_light = 光照
+col_name = 名称
+col_points = 点数
+corner_picked = 已选取角点{n}（按 Delete 删除）。
+corners_drawn = 已绘制{n}个角点
+corners_n = 角点（{n}）
+corners_note = 用多边形工具拖动它们；Shift+点击边缘可添加一个。
+count = {n}个多边形，按游戏顺序
+count_help = 列表顺序即游戏的优先级：游戏取包含某点的“第一个”多边形，因此多边形重叠时靠前的那个胜出（其光照、处理程序、小地图组）。
+delete_help = 删除所选多边形（可撤销）。
+down_help = 将所选多边形下移。
+draw_first = 绘制多边形：点击其第一个角点
+draw_more = {n}个角点：按 Enter、双击或点击第一个角点即可闭合；右键撤回一个；Escape 取消
+earlier_help = 在列表中靠前：重叠处它胜过其后的多边形。
+edit_corners = 编辑角点
+edit_corners_help = 多边形工具：拖动角点，Shift+点击边缘，右键删除角点。
+first = 置顶
+frame = 聚焦
+handler_monster = 怪物：{function}
+handler_player = 玩家：{function}
+handlers = 处理程序
+info = {name}：{corners}个角点，第{position}位（共{count}个）
+keeps_3 = 多边形至少保留3个角点（未选取角点时按 Delete 会删除该多边形）
+last = 置底
+minimap_group = 小地图组
+minimap_group_help = 其内部墙体的小地图组（0-255；100：无）。某组的任一墙被看到后，游戏的小地图就会显示该组的墙。
+mode_draw = 绘制新的
+mode_draw_help = 点击各角点；按 Enter、双击或点击第一个角点即可闭合（需3个或更多）。它会添加到列表末尾。
+mode_edit = 编辑
+mode_edit_help = 在多边形内点击即选中它（重叠时选列表中靠前的那个，与游戏一致）；拖动角点可移动该角点，在所选多边形内拖动可整体移动；Shift+点击边缘添加角点；右键或 Delete 删除所选取的角点。
+monster_enters = 怪物进入
+monster_enters_help = 怪物走入时调用的脚本函数（怪物只关注带处理程序的多边形）。
+n_polygons = {n}个多边形
+name = 名称
+name_help = 它的名称（显示在编辑器中；脚本不按名称引用多边形）。
+needs_3 = 多边形至少需要3个角点
+new_help = 在地图上绘制新多边形（多边形工具的绘制模式）。它会添加到列表末尾。
+new_hint = 新多边形：点击其各角点；按 Enter、双击或点击第一个角点即可闭合；Escape 取消
+no_group = 无
+no_group_help = 100：无组（所有多边形之外的墙所得的值）。
+open_list = 多边形...
+order = 顺序
+player_enters = 玩家进入
+player_enters_help = 玩家走入时调用的脚本函数。
+position = 第{position}位（共{count}个）
+position_help = 游戏取列表中包含某点的“第一个”多边形：多边形重叠时靠前的那个胜出。
+right_deletes = 右键删除角点
+row_help = 单击在地图上选中它；双击聚焦到它。
+search_hint = 按名称或处理程序搜索
+secret = 秘密
+select_one = 选择一个多边形以编辑其名称、光照、组、处理程序和标志。
+shift_click_edge = Shift+点击多边形的边缘，在该处添加角点
+snap_corners = 吸附到其他多边形的角点
+snap_corners_help = 拖动或绘制的角点靠近另一个多边形的角点时会落在其上（使相邻多边形共用边且无缝隙）。否则使用工具栏的网格吸附。
+snap_radius = 吸附半径（像素）
+title = 多边形：{name}
+up_help = 将所选多边形上移：重叠时靠前的多边形胜出。
+
+[editor.prefab]
+kept_session = 预制件{name}仅保留至本次会话结束（没有可保存的用户文件夹）
+links_kept = 它们之间的连接（传送门、升降梯、移动器、路径点）会被保留。
+name_hint = 名称
+not_saved = 预制件未保存：{error}
+saved = 已将预制件{name}（{n}个物体）保存到{path}
+select_first = 请先选择预制件要包含的内容
+selected = 已选{n}个：保存时保留它们彼此的相对位置，
+title = 保存预制件
+
+[editor.problems]
+counts = {errors}个错误，{warnings}个警告
+error = 错误
+none = 没有问题：游戏可以载入此地图。
+problem = 问题
+save_refused = （修正错误前无法保存）
+session = 会话
+show_help = 点击在地图上显示。
+show_object_help = 点击在地图上显示该物体。
+warning = 警告
+where = 位置
+
+[editor.prop.book.ability]
+help = 它传授的技能。
+label = 技能
+
+[editor.prop.book.creature]
+help = 它描述的生物。
+label = 生物
+
+[editor.prop.book.spell]
+help = 它传授的法术。
+label = 法术
+
+[editor.prop.class.monster]
+help = 生物与NPC。
+
+[editor.prop.class.obstacle]
+help = 可推动的障碍物。
+
+[editor.prop.class.pickup]
+help = 任何可拾取的物品。
+
+[editor.prop.cloud.lifetime]
+help = 云持续的时间（帧）。
+label = 剩余帧数
+
+[editor.prop.creature.action]
+help = 它起始执行的行动（由 MonsterInit 推入：守卫、护卫、漫游……）。
+label = 起始行动
+
+[editor.prop.creature.aggression]
+help = 攻击的积极程度：0 友好……0.83 敌对（AI 自身的数值可以更高）。
+label = 攻击性
+
+[editor.prop.creature.aim]
+help = 投射物和法术的瞄准精度，0-1。
+label = 瞄准
+
+[editor.prop.creature.bomb]
+help = 自爆者的法术（它携带这些法术的符文）。
+
+[editor.prop.creature.bomb1]
+label = 自爆者法术 1
+
+[editor.prop.creature.bomb2]
+label = 自爆者法术 2
+
+[editor.prop.creature.bomb3]
+label = 自爆者法术 3
+
+[editor.prop.creature.color]
+beard = 胡须颜色
+hair = 发色
+hair2 = 发色 2
+sideburns = 鬓角颜色
+skin = 肤色
+skin2 = 肤色 2
+
+[editor.prop.creature.delay]
+attack_help = 两次施放其攻击法术之间的帧数：最少与最多。
+attack_least = 攻击（最少）
+attack_most = 攻击（最多）
+counter_help = 两次施放其反制法术之间的帧数：最少与最多。
+counter_least = 反制（最少）
+counter_most = 反制（最多）
+escape_help = 两次施放其逃脱法术之间的帧数：最少与最多。
+escape_least = 逃脱（最少）
+escape_most = 逃脱（最多）
+hold_help = 两次施放其坚守法术之间的帧数：最少与最多。
+hold_least = 坚守（最少）
+hold_most = 坚守（最多）
+self_help = 两次施放其自身法术之间的帧数：最少与最多。
+self_least = 自身（最少）
+self_most = 自身（最多）
+
+[editor.prop.creature.direction]
+help = 开始时的朝向：8 个网格方向之一。
+label = 朝向
+
+[editor.prop.creature.escort]
+help = 它所护卫对象的脚本名称（配合护卫行动）。
+label = 护卫对象
+
+[editor.prop.creature.escort_distance]
+help = 它与护卫对象保持的距离。
+label = 护卫距离
+
+[editor.prop.creature.immortal]
+help = 保留地图中的生命值：主机完全不给它生命值，因此它无法被杀死（剧情中的少女和船长们）。
+label = 不死
+
+[editor.prop.creature.look_delay]
+help = 两次搜寻敌人之间的帧数（与处理程序一同存储）。
+label = 搜寻间隔
+
+[editor.prop.creature.on_collision]
+label = 碰撞
+
+[editor.prop.creature.on_death]
+label = 死亡
+
+[editor.prop.creature.on_focus]
+label = 焦点改变
+
+[editor.prop.creature.on_hear]
+label = 听到敌人
+
+[editor.prop.creature.on_hit]
+label = 被击中
+
+[editor.prop.creature.on_looking]
+label = 搜寻敌人
+
+[editor.prop.creature.on_lost]
+label = 丢失敌人
+
+[editor.prop.creature.on_retreat]
+label = 撤退
+
+[editor.prop.creature.on_sighted]
+label = 发现敌人
+
+[editor.prop.creature.on_waypoint]
+label = 路径点终点
+
+[editor.prop.creature.poison]
+help = 开始时的中毒等级（0 为无）。
+label = 中毒
+
+[editor.prop.creature.polygon]
+help = 保存时它所在的多边形（0xDEADFACE：未知）。游戏会改写此值。
+label = 多边形
+
+[editor.prop.creature.resume]
+help = 它停止撤退时的生命比例（0-1）。
+label = 恢复战斗于
+
+[editor.prop.creature.retreat]
+help = 它开始撤退时的生命比例（0-1）。
+label = 撤退于
+
+[editor.prop.creature.roam]
+class1 = 路线类别 1
+class2 = 路线类别 2
+class3 = 路线类别 3
+class4 = 路线类别 4
+class5 = 路线类别 5
+class6 = 路线类别 6
+class7 = 路线类别 7
+default = 默认路线（0x80）
+default_help = 原版地图给每个路径点的连接。
+help = 它沿哪些路径点连接漫游：它匹配的连接标志（SetRoamFlag）。
+label = 漫游路线
+
+[editor.prop.creature.sight]
+help = 它的视野距离（世界单位）。
+label = 视野范围
+
+[editor.prop.creature.spell_power]
+help = 其法术的施放等级（1-5）。
+label = 法术强度
+
+[editor.prop.creature.start_health]
+help = 开始时的生命值，占其最大值的比例。
+label = 初始生命
+
+[editor.prop.creature.status]
+help = 它的状态标志（开始时 monster.bin 的 STATUS）。
+label = 状态
+
+[editor.prop.creature.subclass]
+help = 在其类型基础上添加的 SUBCLASS 位（0x180）。
+label = 附加子类位
+
+[editor.prop.creature.unknown1]
+help = 游戏读取后即丢弃。
+label = 处理程序后的字
+
+[editor.prop.creature.voice]
+help = 它的音效组（soundset.bin）。
+label = 语音
+
+[editor.prop.door.current]
+help = 门当前的转角（0..31）；门关闭时等于关闭方向。
+label = 当前转角
+
+[editor.prop.door.direction]
+half = 16（半圈）
+help = 门关闭时的悬挂方向（0..31，8 为四分之一圈：所有原版门都使用 0、8、16 或 24）。同时设置关闭方向和当前转角。
+label = 悬挂方向
+quarter = 8（四分之一圈）
+three_quarters = 24（四分之三圈）
+
+[editor.prop.door.lock]
+gold = 金钥匙
+help = 它需要的钥匙（银、金、红宝石、蓝宝石）；机关锁只能由脚本打开（UnlockDoor）。
+label = 锁
+mechanism = 机关（仅脚本）
+none = 无
+ruby = 红宝石钥匙
+sapphire = 蓝宝石钥匙
+silver = 银钥匙
+
+[editor.prop.elevator.height]
+help = 它当前的高度（运行状态）。
+label = 高度
+
+[editor.prop.elevator.link]
+help = 它的竖井（一个 extent；0 为无）。
+label = 竖井
+
+[editor.prop.elevator.status]
+down = 下
+going_down = 下降中
+going_up = 上升中
+help = 开始时所处的位置。
+label = 状态
+up = 上
+
+[editor.prop.exit.map]
+help = 它将玩家送往的地图（游戏的缓冲区容纳 79 字节外加 NUL）。
+label = 通往
+
+[editor.prop.exit.point]
+help = 出口自身的传送不使用此点：单人模式中，它是玩家回到此地图时的位置；探险的传送门会把玩家送到这里。
+label = 返回点
+
+[editor.prop.flag.active]
+help = 在世界中：带此标志存储的物体在载入时不会被放置。
+
+[editor.prop.flag.dead]
+help = 一个死亡的生物（尸体）。
+
+[editor.prop.flag.destroyed]
+help = 已被摧毁：载入时不会放置它。
+
+[editor.prop.flag.enabled]
+help = 开启（门、光源、生成器、触发器……；由脚本开关）。
+
+[editor.prop.flag.equipped]
+help = 被携带者穿戴或持握。
+
+[editor.prop.flag.no_auto_drop]
+help = 携带者死亡时不掉落。
+
+[editor.prop.flag.no_collide]
+help = 任何东西都不会与它碰撞。
+
+[editor.prop.flag.no_update]
+help = 从不更新（冻结）。
+
+[editor.prop.flag.transient]
+help = 在其衰减帧数后消失。
+
+[editor.prop.gen.alive]
+help = 它有多少怪物存活（由游戏计数）。
+label = 当前存活
+
+[editor.prop.gen.last]
+help = 它上次生成的帧（运行状态）。
+label = 上次生成帧
+
+[editor.prop.gen.level]
+high = 高
+low = 低
+normal = 普通
+singular = 单个
+very_low = 很低
+very_very_low = 极低
+
+[editor.prop.gen.limit]
+help = 此槽位同时存活的最大数量（gamedata 的 GeneratorMaxActiveCreatures：High、Normal、Low、Singular）；其他值则保留“最多存活”。
+keep = 保留“最多存活”
+
+[editor.prop.gen.limit1]
+label = 上限，变体 1
+
+[editor.prop.gen.limit2]
+label = 上限，变体 2
+
+[editor.prop.gen.limit3]
+label = 上限，变体 3
+
+[editor.prop.gen.mode]
+help = 均未勾选：从不生成。即旧编辑器的“algorithm”（算法）0-3（3 等同于 1）。
+label = 生成条件
+near = 玩家靠近
+near_help = 任一存活玩家在 300 单位内（此时忽略下一位）。
+sees = 玩家能看到它
+sees_help = 一屏距离内且视线无阻的随机一名玩家：怪物朝其方向出来。
+
+[editor.prop.gen.most]
+help = 同时存活的怪物最大数量（载入时由下方的上限设置）。
+label = 最多存活
+
+[editor.prop.gen.on_collide]
+label = 被碰撞
+
+[editor.prop.gen.on_die]
+label = 被摧毁
+
+[editor.prop.gen.on_hurt]
+label = 受损
+
+[editor.prop.gen.on_spawn]
+label = 生成怪物
+
+[editor.prop.gen.rate]
+help = 生成频率（gamedata 的 SpawnRate 值；探险的硬核阶段会缩短它）。探险之外游戏使用槽位 1；探险在每次载入地图时随机选取三者之一。
+
+[editor.prop.gen.rate1]
+label = 生成频率，变体 1
+
+[editor.prop.gen.rate2]
+label = 生成频率，变体 2
+
+[editor.prop.gen.rate3]
+label = 生成频率，变体 3
+
+[editor.prop.glyph.direction]
+help = 0-255：0 东，64 南，128 西，192 北。
+label = 朝向
+
+[editor.prop.glyph.target]
+help = 没有东西触碰它时，其法术的去向。设置后符文会转向朝着它。
+label = 目标
+
+[editor.prop.gold.amount]
+help = 它装有多少金币。0：地图开始时由游戏决定数额（15-30，经验丰富的玩家稍多）。
+label = 数量
+
+[editor.prop.group]
+ability_book = 技能书
+advanced = 高级
+behaviour = 行为
+combat = 战斗
+defaults = 默认值
+door = 门
+elevator = 升降梯
+elevator_shaft = 升降梯竖井
+exit = 出口
+field_guide = 图鉴
+generator = 生成器
+glyph = 符文陷阱
+gold = 金币
+header = 头信息
+item = 物品
+light = 光源
+light_cone = 光锥
+look = 外观
+monster = 怪物
+mover = 移动器
+npc = NPC
+obelisk = 方尖碑
+pit = 坑洞
+pressure_plate = 压力板
+quest_reward = 任务奖励
+readable = 可阅读物
+script_handlers = 脚本处理程序
+sentry = 哨卫
+shop = 商店
+slots = 槽位
+spell_book = 法术书
+spell_delays = 法术间隔
+spell_pedestal = 法术基座
+spells = 法术
+teleporter = 传送门
+toxic_cloud = 毒云
+trigger = 触发器
+
+[editor.prop.header.decay]
+help = TRANSIENT 物体衰减前剩余的帧数（头信息版本 0x40）；0 或更小：无。（旧编辑器的默认值 0xFFFFFFFB 其实就是 -5。）
+label = 衰减帧数
+
+[editor.prop.header.details]
+help = 记录是否存储头信息详情（旧编辑器的“Extra Bytes”）：脚本名称、队伍、标志、处理程序、物品栏。没有这些时，物体使用其类型的标志。
+label = 头信息详情
+
+[editor.prop.header.extent]
+help = 地图给它的编号：连接（传送门、升降梯、移动器）和物体组以此指向它。修改后会改写所有指向它的连接和组成员。必须唯一。
+label = Extent
+
+[editor.prop.header.flags]
+help = 物体的标志。游戏保存时只写入编辑用的位（掩码 0x11408162）；载入时整个存储值按位或并入，因此地图中存储的仅运行时位也会被设置。未知位会被保留。
+label = 创建标志
+
+[editor.prop.header.on_pickup]
+help = 玩家拾取它时调用的脚本函数（头信息版本 0x3F 起）。
+label = 拾取处理程序
+
+[editor.prop.header.position]
+help = 它所在的位置，以世界单位计（23 为一个墙格）。
+label = 位置
+
+[editor.prop.header.script_id]
+help = 脚本对它的句柄。0：地图载入时由游戏分配（编辑器写入的每张地图中，新物体均为 0）。游戏会改写此值。
+label = 脚本ID
+
+[editor.prop.header.script_name]
+help = 脚本查找它所用的名称（Object("name")）；游戏会在其前面加上地图名称。最多 255 字节。
+label = 脚本名称
+
+[editor.prop.header.team]
+help = 它的队伍：一个队伍的玩家无法伤害或触发本队的东西；仅限本队的物品。0 为无。
+label = 队伍
+
+[editor.prop.header.type]
+help = thing.bin 类型。修改后物体会获得新类型的初始数据（即游戏给新物体的数据：monster.bin 的数值、压力板的颜色……），保留其位置、extent 和头信息。
+label = 类型
+
+[editor.prop.header.xstatus]
+help = 物体的状态位（旧编辑器的“AnimFlags”）。保存时写入位 0x5E；载入时将存储值按位或并入。
+label = 状态（xStatus）
+
+[editor.prop.hole.fall]
+help = 落入之物出现的位置（世界单位）。
+label = 落至
+
+[editor.prop.hole.opens_at]
+help = 运行状态：它打开的帧（写 0）。
+label = 打开于帧
+
+[editor.prop.hole.script]
+help = 在关闭状态下首次有东西踩上时调用。
+label = 被踩上
+
+[editor.prop.hole.stepped]
+help = 运行状态：它已被踩过。
+label = 被踩上（状态）
+
+[editor.prop.hole.timeout]
+help = 从首次踩上到打开的帧数（每秒 30 帧）；0：从不按时间打开。
+label = 打开延迟
+
+[editor.prop.item.charge_percent]
+help = 充能百分比（0-100）。
+label = 充能百分比
+
+[editor.prop.item.charges]
+help = 当前充能次数。
+label = 充能
+
+[editor.prop.item.charges_max]
+help = 它最多容纳的次数。
+label = 最大充能
+
+[editor.prop.item.count]
+help = 它包含的数量。
+label = 数量
+
+[editor.prop.item.durability]
+help = 它的耐久（最多为其最大值；网络游戏使用 modifier.bin 的值）。
+label = 耐久度
+
+[editor.prop.item.flags]
+label = 物品标志
+outfit = 装束物品
+outfit_help = 属于重生装束（在探险的商店中售价为 1）。
+
+[editor.prop.item.mod]
+effectiveness = 效能
+enchantment1 = 附魔 1
+enchantment2 = 附魔 2
+help = modifier.bin 中可用于此物品的修饰（其 ALLOWED_WEAPONS / ALLOWED_ARMOR）；空：无。
+material = 材质
+
+[editor.prop.item.most]
+label = 最大
+
+[editor.prop.light.anim]
+aims = 瞄准目标
+aims_help = 光锥指向目标物体（一个 extent）；全向光源会变为光锥。需要一个关键帧（见下方）。
+color_loops = 颜色循环
+color_loops_help = 颜色序列跳回第一个关键帧（否则反向回放）。
+cone_loops = 光锥循环
+cone_loops_help = 光锥宽度关键帧循环。
+help = 动画内容及方式。
+intensity_loops = 强度循环
+intensity_loops_help = 强度关键帧循环（否则反向回放：脉动）。
+label = 动画
+rotates = 旋转
+rotates_help = 光锥转动（非全向光源）。只有当光源至少有一个颜色、强度或光锥关键帧时，它才会转动、瞄准或改变宽度。
+sweeps = 往复旋转
+sweeps_help = 从其方向转到最大角度，然后跳回其方向（否则转满一圈）。
+
+[editor.prop.light.anti]
+help = 它改为使周围变暗（客户端将颜色反转使用）。不适用于光锥：游戏的光锥总是照亮。
+label = 反光源
+
+[editor.prop.light.color]
+help = 光源的颜色。
+label = 颜色
+
+[editor.prop.light.color_step]
+help = 从一个颜色关键帧到下一个的帧数（每秒 30 帧）。
+label = 颜色步长
+
+[editor.prop.light.cone]
+help = 它在方向两侧照亮的范围（光锥的一半）；0 或 180 度及以上则什么也不照亮。
+label = 光锥宽度
+
+[editor.prop.light.cone_step]
+help = 从一个光锥关键帧到下一个的帧数。
+label = 光锥步长
+
+[editor.prop.light.direction]
+help = 光锥指向的方向。
+label = 方向
+
+[editor.prop.light.intensity]
+help = 亮度（0..63）；它决定光的照射范围（半径按游戏的方式据此算出）。负值：反光源（黑暗）。
+label = 强度
+
+[editor.prop.light.intensity_step]
+help = 从一个强度关键帧到下一个的帧数。
+label = 强度步长
+
+[editor.prop.light.omni]
+help = 无光锥：全向照明（存储为 0xFFFF）。会关闭光锥的动画和旋转。
+label = 全向
+
+[editor.prop.light.radius]
+help = 存储的照射范围（世界单位）；由强度决定。
+label = 半径
+
+[editor.prop.light.rotation_max]
+help = 它往复转到的角度（配合“往复旋转”），0 及以上。
+label = 最大旋转
+
+[editor.prop.light.rotation_speed]
+help = 每秒度数，-32768 至 32767：正值朝一个方向转，负值（-30）朝另一方向；0 不转动。
+label = 旋转速度
+
+[editor.prop.light.target]
+help = 光锥瞄准的物体（配合“瞄准目标”）：一个静态物体的 extent。
+label = 目标
+
+[editor.prop.light.type]
+coloured = 彩色
+help = 0 无，1 白色，2 彩色。
+label = 类型
+none = 无
+white = 白色
+
+[editor.prop.light.unused]
+help = 会被保存（默认 0x80），从不读取。
+label = 未用字节
+
+[editor.prop.link]
+member = 成员
+waypoint_link = 连接
+
+[editor.prop.monster.color]
+help = 少女的颜色。
+
+[editor.prop.monster.from_type]
+help = 勾选：游戏在其生成时从 monster.bin 取得此值，而非从地图。
+resume = 恢复战斗比例取自类型
+retreat = 撤退比例取自类型
+spells = 法术取自类型
+status = 状态取自类型
+
+[editor.prop.monster.health]
+help = 它的生命值（新建时取 monster.bin 的值）。
+label = 生命
+
+[editor.prop.monster.shop_buy]
+help = 它的收购价，按物品价值的比例计。
+label = 收购价
+
+[editor.prop.monster.shop_greeting]
+help = 它的问候语：字符串表的键。
+label = 问候语
+
+[editor.prop.monster.shop_sell]
+help = 它的要价，按物品价值的倍数计。
+label = 售价
+
+[editor.prop.monster.voice2]
+help = 受伤 NPC 的音效组（soundset.bin）。
+
+[editor.prop.mover.carries]
+help = 它移动的物体（一个 extent）。
+label = 载运
+
+[editor.prop.mover.previous]
+help = 运行状态：它来自的路径点。
+label = 来自
+
+[editor.prop.mover.speed]
+help = 它的速度：每级为每帧四分之一个世界单位。
+label = 速度
+
+[editor.prop.mover.speed_base]
+help = 物体的速度（运行状态）。
+label = 基础速度
+
+[editor.prop.mover.speed_current]
+label = 当前速度
+
+[editor.prop.mover.state]
+done = 完成
+help = 就绪：启用后它前往第一个路径点。到达没有连接的路径点即完成；有一个连接则沿其前进；有多个则随机选一个，但不走来时的路。
+label = 状态
+moving = 移动中
+paused = 已暂停
+ready = 就绪
+
+[editor.prop.mover.target]
+help = 运行状态：它正前往的路径点。
+label = 前往
+
+[editor.prop.mover.waypoint]
+help = 它首先前往的路径点。
+label = 起点
+
+[editor.prop.npc.color]
+help = 它的颜色（setNPCColor）。
+
+[editor.prop.npc.experience]
+help = 杀死它可获得的经验。
+label = 经验
+
+[editor.prop.npc.health]
+help = 当前生命值。
+label = 生命
+
+[editor.prop.npc.health_max]
+help = 它的最大生命值。
+label = 最大生命
+
+[editor.prop.npc.speed]
+help = 它的速度属性：基础速度 = 此值 / 2 + 1.7。
+label = 速度
+
+[editor.prop.npc.strength]
+help = 它的力量（与玩家相同：影响伤害和负重）。
+label = 力量
+
+[editor.prop.obelisk.known]
+help = 开局即显示在小地图上。
+label = 小地图上可见
+
+[editor.prop.obelisk.mana]
+help = 它储存的法力（旧编辑器上限为 255；该字段可容纳更多）。
+label = 法力
+
+[editor.prop.pedestal.spell]
+help = 它授予的法术（按 ID）。
+label = 法术
+
+[editor.prop.readable.text]
+help = 它显示的内容：游戏查找的字符串表键（"file:name"）（键不存在时显示键本身）。
+label = 文本
+
+[editor.prop.reward.chance]
+always = 总是
+help = 它产出任何东西的概率（游戏以 100 为基数掷骰）。
+label = 概率
+
+[editor.prop.reward.flags]
+always = 总是放置
+always_help = 关卡挑选奖励时从不被排除。
+chosen = 已选中（运行时）
+chosen_help = 在关卡挑选期间设置。
+label = 标志
+
+[editor.prop.reward.kinds]
+ability_book = 技能书
+armour = 护甲
+field_guide = 图鉴
+gold = 金币或宝石
+gold2 = 金币或宝石（2）
+gold2_help = 也是探险安卡的候选项。
+help = 它可能产出的奖励种类（按此顺序权重为 16/2/2/24/16/23/16/1）。
+label = 可产出
+potion = 药水
+spell_book = 法术书
+weapon = 武器
+
+[editor.prop.reward.lists]
+abilities = 技能
+field_guides = 图鉴
+help = 书籍取自下方列表（否则取自阶段的表）。
+label = 使用地图的列表
+spells = 法术
+
+[editor.prop.sentry.angle]
+help = 开始时光束指向的方向。
+label = 光束角度
+
+[editor.prop.sentry.current]
+help = 运行状态：保存时光束的角度。
+label = 当前角度
+
+[editor.prop.sentry.speed]
+help = 每帧弧度（0.0105 约为每 20 秒转一圈）。
+label = 转速
+
+[editor.prop.shaft.link]
+help = 它的升降梯（一个 extent；0 为无）。
+label = 升降梯
+
+[editor.prop.spell_use]
+attack = 攻击
+counter = 反制
+counter_help = 针对来袭的法术施放。
+escape = 逃脱
+hold = 坚守
+hold_help = 坚守时的召唤和防御。
+self = 自身
+self_help = 对自身的增益。
+
+[editor.prop.status.bit4]
+help = 未使用。
+
+[editor.prop.status.destroy_when_dead]
+help = 尸体会消失。
+
+[editor.prop.status.injured]
+help = 本帧受伤（运行时）。
+
+[editor.prop.status.morphed]
+help = 伪装成宝箱的宝箱怪。
+
+[editor.prop.team]
+black = 7（黑）
+blue = 2（蓝）
+cyan = 4（青）
+green = 3（绿）
+none = 无
+orange = 9（橙）
+red = 1（红）
+violet = 6（紫）
+white = 8（白）
+yellow = 5（黄）
+
+[editor.prop.transporter.target]
+help = 它传送到的传送门（一个 extent；0 为无）。
+label = 通往
+
+[editor.prop.treasure.gold]
+help = 此物品不含金币。金币（钱袋）、QuestGoldPile 和 QuestGoldChest 装有一定数额：放置其中之一并设置其“数量”。
+label = 金币
+nothing = 无：毫无价值，只是可拾取的普通物品
+worth = 无：商店为它支付{gold}金币
+
+[editor.prop.trigger.allowed]
+help = 可以按下它的东西：均未勾选 = 任何有质量的东西；否则仅限具有这些类别之一的物体。
+label = 触发者（类别）
+
+[editor.prop.trigger.allowed_team]
+help = 0：任何队伍；否则仅限该队伍。
+label = 触发队伍
+
+[editor.prop.trigger.anim]
+help = 其绘制：0 抬起，1 按下。
+label = 绘制为按下
+
+[editor.prop.trigger.back]
+help = 压力板的第二道轮廓，向右偏一像素（其阴影）。
+label = 阴影颜色
+
+[editor.prop.trigger.edge]
+help = 压力板的轮廓，先绘制（PressurePlateDraw 绘制两次菱形，从不填充）。六个颜色字节全为 0：不绘制压力板。
+label = 轮廓颜色
+
+[editor.prop.trigger.flags]
+help = 只有“一次性”是设计设置；其他都是其运行状态。
+initialised = 已初始化（运行时）
+initialised_help = 禁用时清除，因此启用时会重新待命。
+label = 触发器标志
+one_shot = 一次性
+one_shot_help = 一旦释放便保持已用尽（状态 5），直到被禁用后再次启用。
+pressed = 已按下（运行时）
+pressed_help = 本帧有东西按着它时设置。
+pressed_last = 上一帧已按下（运行时）
+
+[editor.prop.trigger.ignored]
+help = 从不会按下它的东西：具有这些类别之一的物体。
+label = 忽略（类别）
+
+[editor.prop.trigger.ignored_team]
+help = 0：无；否则该队伍永远不会触发它。
+label = 忽略队伍
+
+[editor.prop.trigger.on_collided]
+help = 每次触碰时调用；返回 0 时此次触碰不算按下（过滤器）。
+label = 触碰（过滤）
+
+[editor.prop.trigger.on_pressed]
+help = 被按下时调用。
+label = 按下
+
+[editor.prop.trigger.on_released]
+help = 被松开时调用（按住它的东西离开后）。
+label = 松开
+
+[editor.prop.trigger.size_x]
+help = 区域沿一条对角线的边长（世界单位；游戏最多取 60）。
+label = 宽度
+
+[editor.prop.trigger.size_y]
+help = 区域的另一条边（最多 60）。
+label = 高度
+
+[editor.prop.trigger.state]
+help = 它的状态：抬起、按下或已用尽（一次性触发器释放后）。
+label = 状态
+pressed = 按下
+up = 抬起
+used_up = 已用尽
+used_up_help = 忽略所有触碰。
+
+[editor.prop.trigger.unknown2]
+help = 会被存储并保留；触发器代码从不读取。
+label = 状态后的字节
+
+[editor.prop.xstatus]
+bit40 = 位 0x40
+bit40_help = 会被保存；含义未知。
+dialog = 有对话
+dialog_help = 带对话的 NPC。
+open = 打开
+open_help = ……打开。
+opening = 正在打开
+opening_help = ……正在打开。
+shut = 关闭
+shut_help = 宝箱、可破坏物或活板门的状态：关闭。
+
+[editor.props]
+add = 添加
+add_item_help = 按名称添加物品。
+add_type = 添加{type}
+add_type_help = 添加内容浏览器中所选的类型（或将缩略图拖到列表上）。
+advanced = 高级
+advanced_help = 含义部分已知的字段，或游戏保持的运行状态（按存储值显示；请谨慎编辑）。
+browse_strings_help = 浏览游戏的字符串（nox.csf）。
+degrees = 度
+dial_help = 拖动指针（5 度一档；按住 Ctrl：自由）。0 指向东，四分之一圈指向南（世界的 y 向下增长）。
+drop_item = 将物品拖放到此处
+enum_value = 值{n}
+filter_hint = 筛选
+go = 前往
+header_versions = {folder}  |  {xfer} v{xfer_version}  |  头信息 v{header_version}
+linked_from = 被连接自（{n}）
+lists_single = 列表（物品栏、法术、商店、模板……）一次只能编辑一个物体。
+map_name_help = 或输入地图名称（须在 maps 文件夹中；游戏的缓冲区容纳 79 字节）。
+mixed = （混合）
+mixed_help = （所选物体在此处不同。）
+mixed_types = （混合类型：选择后会全部更改）
+n_objects = {n}个物体
+no_extent = 没有物体的 extent 为{n}
+no_match = 没有匹配“{filter}”的内容
+no_such_key = （无此键：游戏会显示键本身）
+no_waypoint = 没有路径点{n}
+none = （无）
+only_type = 仅{type}
+pick = 选取
+pick_help = 在地图上选取（右键或 Escape 取消）。
+pick_object = 点击{field}的物体
+pick_point = 点击{field}的点
+pick_waypoint = 点击{field}的路径点
+radians = {value} rad
+raw_record = 此记录早于游戏的类型化布局（xfer 版本{version}）：其类型数据按存储的字节保留，无法编辑。
+remove_it = 移除它。
+runtime_bits = 已设置运行时位：{bits}
+shared_fields = 它们共有的字段；不同的值显示为“-”。一次编辑作为一个操作应用于全部。
+show_runtime_bits = 显示仅运行时位
+show_runtime_bits_help = 游戏运行时设置、从不保存的位。存储了此类位的地图在载入时会设置它（载入时将存储的字按位或并入）。
+unknown_name = “{name}”不是已知名称：游戏会忽略它
+unnamed_bits = \s（保留未命名位{bits}）
+upgrade = 更新到最新
+upgrade_help = 此记录是旧版本：新版本添加的字段（仅在存储时显示）不在其中。此操作按游戏当前写入的版本写入该记录，新字段取初始值。
+use_browser_type = 使用浏览器中的：{type}
+
+[editor.props.buffs]
+about = 它起始带有的附魔（游戏在载入结束时施加）。
+heading = 附魔（{n}）
+level_help = 其等级。
+shield_help = 护盾的生命值。
+time_help = 持续帧数（每秒 30 帧；0 为永久）。
+
+[editor.props.dir]
+e = 东
+n = 北
+ne = 东北
+nw = 西北
+s = 南
+se = 东南
+sw = 西南
+w = 西
+
+[editor.props.generator]
+about = 每个变体最多 4 个怪物，每次生成时随机挑选一个。探险之外游戏使用变体 1；探险在每次载入地图时随机挑选一个变体。
+add_help = 向此变体添加一个怪物。
+drop = 将怪物拖放到此处
+fields = 字段
+fields_help = 其怪物自身的字段，在此编辑（生成器复制的模板）。
+heading = 怪物
+hide = 隐藏
+unreadable = （无法读取其记录）
+variant = 变体{k}（{n}）
+
+[editor.props.glyph]
+heading = 符文法术（{n}）
+too_many = 游戏的符文只能容纳 5 个法术：更多会覆盖其他数据。
+
+[editor.props.inventory]
+adds_details = （添加物品会为其加上包含物品栏的头信息详情）
+click_help = 点击：在此编辑它自身的字段。
+clone = 克隆
+heading = 物品栏（{n}）
+worn = 穿戴
+worn_help = 穿戴（EQUIPPED）：生物穿戴或持握它。
+
+[editor.props.light]
+add_key = 添加关键帧
+colour_sequence = 颜色序列
+colour_sequence_help = 它渐变经过的颜色，间隔一个颜色步长；黑色结束列表。少于 2 个：无动画。
+cone = 光锥：朝向{facing}，两侧各{width}
+cone_dark = 光锥：朝向{facing}，两侧各{width}（不照亮任何东西）
+cone_keys = 光锥关键帧
+cone_keys_help = 它扫过的光锥宽度（度），间隔一个光锥步长（0 结束列表）。（旧编辑器误以为这些是半径关键帧。）
+heading = 光源关键帧
+intensity_keys = 强度关键帧
+intensity_keys_help = 它脉动经过的强度，间隔一个强度步长（0 结束列表）。
+key_help = 关键帧（右键：移除）
+no_keys = 没有颜色、强度或光锥关键帧时，它不会转动或瞄准。
+now = 当前：颜色 {r} {g} {b}，强度{intensity}，范围{reach}
+now_anti = 当前：颜色 {r} {g} {b}，强度{intensity}，范围{reach}（反光源）
+
+[editor.props.link]
+both_ways = 双向连接
+both_ways_help = 选取配对物体时，也会将其反向连接到此物体（一对传送门、升降梯与其竖井）。
+go_group_help = 在“组”面板中打开该组（其成员在地图上高亮）。
+go_help = 选中它并将视图居中于它（Shift：添加到选择）。
+go_to = 转到
+group = 组“{name}”
+heading = 连接
+in_owner = {owner}中的{item}
+member_help = 此物体是该组的成员。
+names_help = 它的“{label}”指向此物体（{field}）。
+pick_elevator = 点击其升降梯
+pick_partner = 选取配对物体...
+pick_shaft = 点击其升降梯竖井
+pick_teleporter = 点击它通往的传送门
+waypoint = 路径点{n}
+waypoint_named = 路径点{n}“{name}”
+
+[editor.props.op]
+add_details = 添加头信息详情
+add_enchantment = 添加附魔{name}
+add_generator_monster = 添加生成器怪物{type}
+add_glyph_spell = 添加符文法术{name}
+add_shop_item = 添加商店物品{type}
+add_spell = 添加法术{name}
+add_to_list = 添加到{list}
+link = 连接
+move_shop_item = 移动商店物品
+remove_colour_key = 移除光源颜色关键帧
+remove_details = 移除头信息详情
+remove_enchantment = 移除附魔
+remove_from_list = 从{list}移除
+remove_generator_monster = 移除生成器怪物
+remove_glyph_spell = 移除符文法术
+remove_item = 从物品栏移除{type}
+remove_shop_item = 移除商店物品
+remove_spell = 移除法术
+set_colour_key = 设置光源颜色关键帧
+set_cone_keys = 设置光锥关键帧
+set_enchantment = 设置附魔
+set_enchantment_level = 设置附魔等级
+set_enchantment_time = 设置附魔时间
+set_generator_field = 设置生成器怪物的{field}
+set_generator_monster = 将生成器怪物设为{type}
+set_glyph_spell = 设置符文法术
+set_intensity_keys = 设置强度关键帧
+set_light_key = 设置光源关键帧
+set_shield_health = 设置护盾生命值
+set_shop_book = 设置商店书籍
+set_shop_count = 设置商店数量
+set_shop_item = 设置商店物品
+set_shop_modifier = 设置商店物品修饰
+set_spell = 设置法术
+set_spell_use = 设置法术用途
+turn = 旋转{n}度
+upgrade = 将记录更新到最新
+
+[editor.props.overlay]
+return_point = 返回点
+turn_degrees = {n}度
+
+[editor.props.rewards]
+abilities = 技能
+about = 当“使用地图的列表”勾选了其种类时，书籍取自这些列表。
+field_guides = 图鉴
+heading = 奖励列表
+spells = 法术
+
+[editor.props.shop]
+add_help = 为它出售的商品添加物品。
+count_help = 它的数量（1-255）。
+heading = 商店物品（{n}）
+slot_effectiveness = 效能
+slot_enchantment1 = 附魔 1
+slot_enchantment2 = 附魔 2
+slot_material = 材质
+
+[editor.props.spells]
+add_hint = 添加法术（用于攻击）
+from_type = 已勾选“法术取自类型”：游戏使用其类型的法术，而非这些。
+heading = 法术（{n}）
+spell = 法术
+used_for = 用途
+
+[editor.props.status]
+change_type_failed = 更改类型：{error}
+text_cut = {field}：已截断为{n}字节
+text_lossy = {field}：游戏文本无法容纳的字符已变为 '?'
+
+[editor.props.template]
+inventory_help = 此怪物携带的东西。生成器生成的每个怪物都会获得这些物品的副本（NPC 会穿戴已穿戴的物品）。
+items_unreadable = （无法读取其物品的记录：按存储原样保留）
+worn_help = 穿戴（EQUIPPED）：怪物穿戴或持握它（生成器生成的 NPC 也会穿戴）。
+
+[editor.script]
+allow_noxcore = 允许 NoX Core 专属脚本功能
+allow_noxcore_help = 开启 编辑器设置 >“允许 NoX Core 专属脚本功能（物体变量）”。使用这些功能的地图会使原版游戏崩溃，需要 NoX Core 服务器。
+another_editor = 另一个编辑器
+decompile_not_identical = 反编译的源代码无法编译回与地图完全一致的字节
+handler_undefined = {where}指定了函数{name}，但脚本中没有定义它
+handler_undefined_more = {where}指定了函数{name}，但脚本中没有定义它（另有{n}个处理程序）
+object_vars_banner = 脚本使用了对象变量，这是 NoX Core 独有的功能：原版游戏遇到它会崩溃，使用它的地图需要 NoX Core 服务器。编辑器设置中已关闭此功能，因此编译器拒绝它们（见“问题”）。
+read_only_memory_tricks = 此地图的脚本使用了原版游戏的内存技巧，NoX Core 不会运行它们（它调用了内置函数 {id}）。源码以只读方式显示，地图的脚本保持原样。
+read_only_object_vars = 此地图的脚本使用了对象变量，这是 NoX Core 独有的功能：原版游戏遇到它会崩溃，此地图需要 NoX Core 服务器。编辑器设置中已关闭此功能，因此源码以只读方式显示，地图的脚本保持原样。打开“允许 NoX Core 独有的脚本功能（对象变量）”即可编辑和编译。
+unreadable = 无法读取地图的脚本：{error}
+
+[editor.script.args]
+class_bit = 类别位{bit}
+class_bit_types[other] = 类别位{bit}，{n}种物体类型
+did_you_mean = ；你是否想用{list}？
+effect_burst = 在 (x1, y1) 处爆发；x2 为其大小
+effect_leftover = 原版从残留坐标发送它（OB-055）；NoX Core 不发送任何内容
+effect_not_sent = 它在游戏的效果列表中，但 Effect 不会发送它
+effect_point = 位于 (x1, y1) 的点
+effect_quake = 围绕 (x1, y1) 的屏幕震动；x2 为其强度
+effect_ray = 从 (x1, y1) 到 (x2, y2) 的射线
+empty_name = 空的{kind}名称不匹配任何内容
+empty_slot = 空槽位
+empty_text = （空文本）
+enchant_from = 来自{spell}
+enchant_no_spell = 没有法术给予它
+list_or = \s或\s
+portrait = 头像
+portrait_animated = 动态头像
+problem_class = 没有名为{name}的类别（区分大小写）：HasClass 此时什么也不返回（原版漏洞）
+problem_dialog = 没有名为{name}的对话类型（区分大小写）：按 NORMAL 处理
+problem_effect = 没有名为{name}的效果，因此不会显示任何内容
+problem_effect_inert = Effect 不发送{name}，因此不会显示任何内容（{why}）
+problem_enchant = 没有名为{name}的附魔（区分大小写），因此不会发生任何事
+problem_journal = 字符串表（nox.csf）中没有日志文本 Journal:{name}：该条目会显示为缺失文本
+problem_object = 地图上没有名为{name}的物体
+problem_object_group = 地图上没有名为{name}的物体组
+problem_portrait = 没有名为{name}的头像图像（区分大小写）：对话不会显示图片
+problem_sound = 没有名为{name}的音效，因此不会播放任何声音
+problem_spell = 没有名为{name}的法术（区分大小写），因此不会发生任何事
+problem_subclass = 没有名为{name}的子类（区分大小写）：HasSubclass 此时什么也不返回（原版漏洞）
+problem_text = 字符串表（nox.csf）中没有名为{name}的文本：游戏会改为显示 MISSING:'{name}'
+problem_thing = 没有名为{name}的物体类型（区分大小写），因此不会创建任何东西
+problem_trap_spell = 没有名为{name}的法术（区分大小写）：该槽位保持为空
+problem_unknown = 不是已知的值
+problem_wall_group = 地图上没有名为{name}的墙组
+problem_waypoint = 地图上没有名为{name}的路径点
+problem_waypoint_group = 地图上没有名为{name}的路径点组
+sound = 音效{id}
+sound_range = 音效{id}，可听范围{range}单位
+sound_silent = 音效{id}，没有音效文件：不播放任何声音
+subclass_bit = {what}子类，位{bit}
+variants = （{n}个变体）
+
+[editor.script.args.set_name]
+class = 类别
+dialog_type = 对话类型
+effect = 效果
+enchant = 附魔
+journal_entry = 日志条目
+object = 物体
+object_group = 物体组
+portrait = 头像
+sound = 音效
+spell = 法术
+subclass = 子类
+text_key = 文本键
+thing_type = 物体类型
+trap_spell = 法术
+value = 值
+wall_group = 墙组
+waypoint = 路径点
+waypoint_group = 路径点组
+
+[editor.script.args.set_title]
+class = 类别名称（HasClass 的表）
+dialog_type = 对话类型
+effect = 效果名称（Effect 发送的那些）
+enchant = 附魔名称
+journal_entry = 日志条目（nox.csf 中的 Journal: 文本）
+object = 此地图上的物体（其脚本名称）
+object_group = 此地图上的物体组
+portrait = 头像（thing.bin 中的已命名图像）
+sound = 音效名称（游戏的音效表）
+spell = 法术名称
+subclass = 子类名称（HasSubclass 的表）
+text_key = 文本键（字符串表 nox.csf）
+thing_type = 物体类型（thing.bin）
+trap_spell = 法术名称，或用 NULL 表示空槽位
+values = 值
+wall_group = 此地图上的墙组
+waypoint = 此地图上的路径点
+waypoint_group = 此地图上的路径点组
+
+[editor.script.bar]
+back_to_game = 返回游戏
+compile = 编译
+compiles = 编译通过
+compiles_warnings = 编译通过（{warnings}个警告）
+errors[other] = {n}个错误，{warnings}个警告
+focus_game = 聚焦游戏
+goto_function = 转到函数...
+held = {name}正在编辑脚本：在其暂停前为只读。
+not_compiled = 尚未编译
+play = 试玩
+playing = 游玩中
+running = 试玩运行中：Ctrl+S 或 Ctrl+R 会热重载到其中。
+running_last = 试玩运行中：Ctrl+S 或 Ctrl+R 会热重载到其中。  上次：{summary}
+stop = 停止
+take_over = 接管
+take_over_help = 立即从对方手中接管脚本（对方已输入但尚未发送的内容会被丢弃）。
+tests = 测试
+
+[editor.script.builtin]
+copy_name = 复制名称
+favourite = 添加到收藏
+info_help = 完整说明：参数、返回值、边界情况、相关内置函数和示例。
+insert = 插入
+priority = 优先级
+priority_hint = 按优先级排序列表：收藏在前，低优先级在后。
+tip_click = 单击：在光标处插入。右键：函数信息、优先级。
+tip_facts = {category}，内置函数{id}。{usage}
+unfavourite = 从收藏中移除
+
+[editor.script.builtins]
+favourites_only = 仅显示收藏
+no_favourites = 此处没有收藏：右键点击内置函数，选择“添加到收藏”。
+no_match = 没有匹配的内置函数。
+sort = 排序
+sort_help = 优先级：收藏在前，然后依次为高、普通、低，各自按名称排序（右键点击内置函数可设置其优先级）。原版地图中的使用次数：调用最多的在前。
+
+[editor.script.class]
+conjurer = 召唤师
+warrior = 战士
+wizard = 巫师
+
+[editor.script.compile]
+arg_count[other] = {name}需要{n}个参数，而不是{got}个
+arg_count_range = {name}需要{min}到{n}个参数，而不是{got}个
+arg_type = {name}的第{n}个参数是{type}，而不是{other}
+arg_type_function = {name}的第{n}个参数是{type}（函数名），而不是{other}
+array_init = 数组不能有初始值
+array_length_min = 数组的长度必须大于 1
+array_length_number = 数组的长度必须是数字
+array_unindexed = 数组{name}必须带索引
+assert_args = assert 接受一个条件以及可选的消息（字符串字面量）
+assert_message = assert 的消息必须是字符串字面量
+assert_value = assert 是语句，不是值
+assign_read_only = 无法给{name}赋值
+assign_target = 只能给变量或数组元素赋值
+assign_type = 无法将{other}赋给{type}类型的{name}
+break_outside = break 位于循环或 switch 之外
+built_string_global = 在{what}中保存了构造的字符串：游戏会在下一个处理程序结束时丢弃它，并将其 ID 交给下一个创建的字符串，因此{name}之后会读到另一个字符串（OB-201）
+built_string_local = {function}中的局部变量{name}被赋予构造的字符串，且可能在本次调用为其赋值之前被读取：局部变量在调用之间保留其值，而游戏会在下一个处理程序结束时丢弃构造的字符串，并将其 ID 交给下一个创建的字符串，因此{name}之后会读到另一个字符串（OB-201）
+built_string_local_wait = {function}中的局部变量{name}被赋予构造的字符串，且可能在本次调用为其赋值之前被读取（Wait 会结束本次调用）：局部变量在调用之间保留其值，而游戏会在下一个处理程序结束时丢弃构造的字符串，并将其 ID 交给下一个创建的字符串，因此{name}之后会读到另一个字符串（OB-201）
+builtin_needs_call = 内置函数{name}需要加 ( ) 才能调用
+callback_returns = 函数{name}返回一个值：游戏调用计时器或对话的函数时不取该值，在原版服务器上它会留在栈上并阻塞其后的每个处理程序（OB-204；NoX Core 会丢弃它）；请将其声明为 void
+caller_builtin = {builtin}调用{name}
+caller_entry_point = 游戏调用入口点{name}
+case_outside_switch = {label}位于 switch 自身的代码块之外
+case_type = case 是{type}，而 switch 的值是{other}
+condition_type = {what}的条件必须是 int，而不是{type}
+continue_outside = continue 位于循环之外
+declared_not_defined = 函数{name}已声明但从未定义
+do_while = do ... while 不属于该语言（请使用 while）
+else_without_if = 'else' 缺少对应的 'if'
+entry_returns = 入口点{name}返回一个值：游戏调用它时不取该值，在原版服务器上它会留在栈上并阻塞其后的每个处理程序（OB-204；NoX Core 会丢弃它）；请将其声明为 void
+escape_octal_range = 八进制转义超出范围
+escape_unknown = 未知的转义 \\{c}
+escape_x_digits = \\x 需要十六进制数字
+expected_body = 函数参数之后应为 '{' 或 ';'，但遇到了{found}
+expected_declaration = 应为声明（类型：int、float、string、object 或 void），但遇到了{found}
+expected_expression = 应为表达式，但遇到了{found}
+expected_name = 应为名称，但遇到了{found}
+expected_param_type = 应为参数类型，但遇到了{found}
+expected_punct = 应为 '{what}'，但遇到了{found}
+float_range = 浮点数{text}超出范围
+for_declaration = for 的第一部分不能有声明（请在循环之前声明变量）
+found_end = 文件末尾
+found_number = 数字{text}
+found_string = 字符串
+function_as_value = 函数{name}被当作值使用（只有内置函数的函数参数才接受函数）
+function_global = GLOBAL 是脚本自身前两个函数的名称
+function_mismatch = 函数{name}与其先前的声明不一致
+function_name_length = 函数名称必须为 1 到 1023 字节
+function_object_name = 函数不能命名为 object.{name}
+function_twice = 函数{name}被定义了两次
+function_unused = 函数{name}从未被调用、传给内置函数或被地图引用
+global_redeclared = 全局变量{name}以另一种类型再次声明
+global_two_inits = 全局变量{name}有两个初始值
+global_unread = 全局变量{name}从未被读取
+hex_no_digits = 十六进制数在 0x 之后需要数字
+hex_too_big = 该数字超出 32 位范围
+index_non_array = 只有数组变量可以带索引
+index_type = 数组索引必须是 int，而不是{type}
+init_type = 无法用{other}初始化{type}类型的{name}
+internal_check = 内部错误：生成的代码未通过检查：{why}
+label_twice = 标签{label}被定义了两次
+label_unused = 标签{label}从未被使用
+local_unread = {function}中的局部变量{name}从未被读取
+many_strings = {n}个字符串常量使游戏的 1024 个字符串所剩无几，难以容纳运行时创建的字符串
+must_return = 函数{name}必须返回{type}
+name_builtin = '{name}' 是内置函数的名称
+name_function = '{name}' 是函数的名称
+name_global = '{name}' 已是全局变量
+name_keyword = '{name}' 是关键字
+name_language = '{name}' 是语言自身的名称
+name_local = '{name}' 已在此函数中声明
+negate_type = 无法对{type}取负
+never_returns = 函数{name}从不返回值
+no_function = 没有名为{name}的函数
+no_function_quoted = 没有名为“{name}”的函数
+no_label = {function}中没有标签{label}
+no_object = {function}使用了 object.{used}，但{caller}时未提供物体（self）：此时物体变量读为 0，写入也会丢失，且 GAME.EXE 会崩溃
+no_object_var = 没有物体变量 object.{name}（请在顶层声明：int object.{name};）
+no_value = {name}不返回值
+no_variable = 没有名为{name}的变量
+no_variable_or_function = 没有名为{name}的变量或函数
+not_array = {name}不是数组
+nox_builtin = {name}是 NoX Core 内置函数：它调用承载游戏的 Luau 模组（nox.onMapCall），用于为 NoX Core 模组制作的地图；原版游戏遇到它会崩溃
+number_suffix = 数字{text}的后缀无效
+number_too_big = 数字{text}超出 32 位范围
+object_offset_zero = 对{name}的写入会进入函数自身的第一个局部变量，而不是物体：它位于物体变量的偏移 0 处，而 VM 将该偏移取负后仍为 0（请在其他变量之后声明它，或去掉 //@raw_object_vars）
+object_use_in = {name}（在{function}中）
+object_var_in_function = 物体变量须在顶层、函数之外声明
+object_var_in_global = 全局变量的初始值中出现 object.{name}：GLOBAL 运行时没有物体
+object_var_init = 物体变量不能有初始值：每个物体的物体变量都从 0 开始
+object_var_twice = object.{name}被声明了两次
+object_var_unread = 物体变量 object.{name}从未被读取
+object_vars_core_only = 物体变量只在 NoX Core 中有效：GAME.EXE 从不为物体分配其存储空间，因此在那里读写物体变量的脚本会使游戏崩溃（docs/original_bugs.md）
+object_vars_how = 在地图编辑器中：编辑器设置 >“允许 NoX Core 专属脚本功能（物体变量）”；使用 noxscript 时：--allow-object-vars
+object_vars_off = object.{name}：物体变量已关闭（NoX Core 专属功能；第一条错误说明了如何开启）
+object_vars_off_first = object.{name}：物体变量是 NoX Core 专属功能，目前已关闭。原版游戏从不为物体分配其存储空间，遇到使用它们的脚本会崩溃，因此使用它们的地图需要 NoX Core 服务器。开启方法：{how}
+octal_digit = 八进制数{text}中有无效数字
+operand_types = '{op}' 的操作数是{left}和{right}
+operator_type = '{op}' 不能用于{type}
+param_array = 参数不能是数组
+raw_object_index = 在 //@raw_object_vars 下读取{name}的元素：此时 VM 的 IndexInt 会读取物体变量下方的位置，因此读到 0（去掉该标志才能读取）
+return_type = 函数{name}返回{type}，而不是{other}
+switch_block = switch 需要 { } 代码块
+switch_two_defaults = switch 有两个 default
+switch_type = switch 的值必须是 int，而不是{type}
+timer_arg_lost = {builtin}给{name}传了一个参数，但{name}不接受参数：游戏只会把计时器的参数传给带参数的函数，因此该值会丢失（请使用{plain}，或给{name}加一个参数）
+timer_no_arg_many = {name}需要{n}个参数，但{builtin}一个也不传：{param}读为 0，其余读到栈上的任意值（请使用{builtin}WithArg）
+timer_no_arg_one = {name}需要一个参数，但{builtin}不传参数：{param}读为 0（请使用{builtin}WithArg）
+timer_one_arg = {name}需要{n}个参数，但{builtin}只传一个：其余读到栈上的任意值
+too_deep = 嵌套过深（语句和表达式超过{n}层）
+too_many_strings = {n}个字符串常量：游戏的字符串表只能容纳 1024 个
+unary_plus = 一元 + 需要 int 或 float
+unary_type = '{op}' 需要 int，而不是{type}
+unexpected_char = 意外的字符 '{c}'
+unknown_flag = 未知的编译标志 //@{name}
+unterminated_comment = 未结束的 /* 注释
+unterminated_string = 未结束的字符串
+variable_not_function = {name}是变量，不是函数
+void_returns = void 函数{name}不能返回值
+void_variable = 变量不能是 void
+wait_args = Wait 接受一个参数：要等待的帧数（int）
+wait_not_test = Wait(frames) 只能在测试中使用：一个名为{prefix}*、无参数的 void 函数（测试运行器会在这些帧之后再次调用它）
+wait_type = Wait 的帧数必须是 int，而不是{type}
+wait_value = Wait 是语句，不是值
+what_global = 全局变量{name}
+what_object_var = 物体变量{name}
+
+[editor.script.complete]
+header = {title}  {n}{more}  （Enter/Tab 插入，Esc 关闭）
+no_match = 没有以“{typed}”开头或包含它的{kind}。
+none_on_map = 此地图上没有。
+
+[editor.script.decompile]
+count_differs = 函数数量不同
+no_compile = 无法编译：{error}
+strings_differ = 字符串常量不同
+
+[editor.script.err]
+cant_write = 无法写入{path}
+import = 无法导入{path}：\n{error}
+map_write = 无法写入试玩的地图：\n{error}
+playtest_compile = 脚本无法编译：请在试玩前修正其错误（问题）。
+playtest_start = 试玩未能启动：\n{error}
+private_compile = 脚本无法编译：请在私人测试前修正其错误（问题）。
+private_start = 私人测试未能启动：\n{error}
+
+[editor.script.filter]
+all = 所有文件
+obj = 已编译的 NoxScript
+
+[editor.script.find]
+hint = 查找（Enter：下一个，Shift+Enter：上一个）
+match_case = 区分大小写
+matches = {n}处匹配
+next = 下一个匹配（F3）
+not_found = 未找到：{text}
+previous = 上一个匹配（Shift+F3）
+
+[editor.script.fn]
+create = 创建
+help = 此处理程序调用的脚本函数（来自已编译的脚本）。右键：转到该函数。
+new = 新建函数...
+new_text = 在脚本中为此处理程序新建一个 void 函数：
+new_title = 新建函数
+none = （无）
+not_in_script = {name}  （不在脚本中）
+
+[editor.script.goto_line]
+line = 行
+title = 转到行
+
+[editor.script.handler]
+change_focus = 焦点改变
+collide = 碰撞
+collided = 被碰撞
+collision = 碰撞时
+death = 死亡
+die = 消亡
+end_of_waypoint = 路径点终点
+enemy_sighted = 发现敌人
+enter = 进入
+hear_enemy = 听到敌人
+hurt = 受伤
+is_hit = 被击中
+leave = 离开
+looking_for_enemy = 搜寻敌人
+lost_enemy = 丢失敌人
+pickup = 拾取
+pressed = 按下
+released = 松开
+retreat = 撤退
+spawn = 生成
+stepped_on = 被踩上
+
+[editor.script.hover]
+builtin = （内置函数{id}；右键点击查看函数信息）
+function = {type} {name}  第{line}行（F12 / Ctrl+点击跳转）
+global = 全局 {type} {name}  第{line}行
+object_var = 物体变量 {type} object.{name}  第{line}行（每个物体各自拥有；仅限 NoX Core）
+
+[editor.script.info]
+alias = {facts}（社区工具中的{alias}）
+back_help = 返回之前显示的内置函数。
+copy = 复制
+copy_example = 复制示例
+copy_help = 复制函数原型。
+description = 说明
+edge = 边界情况
+example = 示例
+facts = {category}，内置函数{id}
+facts_bare = 内置函数{id}
+insert_example = 在光标处插入
+insert_example_help = 将示例输入到脚本面板的光标处。
+no_doc = 此内置函数暂无说明。
+no_params = 无。
+parameters = 参数
+priority_help = 它的优先级：在脚本参考中将内置函数按优先级排序，可让收藏排在最前。
+related = 相关
+returns = 返回值
+star_help = 添加到收藏。
+stock_maps = 原版地图中
+unstar_help = 已收藏：点击将其移出收藏。
+values = 值
+values_heading = 值
+values_help = 转到其参数接受的所有值的列表（输入参数时或按 Ctrl+Space 也会提示）。
+
+[editor.script.migrated]
+bad_mark = 附属文件中记录源代码保存时语言版本的标记（{mark}）不是数字：源代码按保存原样显示，未针对旧的参数顺序（调用的第一个参数对应函数的最后一个形参）进行调换；如果它是按该顺序编写的，那么它对脚本自身函数的两个及以上参数的调用现在会按相反方向绑定，请在编译前检查这些调用
+failed = 保存的源代码是按旧的参数顺序编写的（调用的第一个参数对应函数的最后一个形参），且无法调换为可生成相同编译结果的形式：它按保存原样显示，因此它对脚本自身函数的两个及以上参数的调用现在会按相反方向绑定；请在编译前检查这些调用
+same[other] = 保存的源码是按旧的参数顺序编写的（调用的第一个参数传给函数的最后一个形参）：脚本自身函数的 {n} 处调用的参数现已调换，按形参顺序排列；编译结果的字节完全相同
+skipped[other] = 在无法解析的代码中，有 {n} 处带两个或以上参数的脚本自身函数调用保持保存时的样子（旧的参数顺序）：它们现在会反向绑定
+type_errors[other] = 保存的源码是按旧的参数顺序编写的（调用的第一个参数传给函数的最后一个形参）：脚本自身函数的 {n} 处调用的参数现已调换，按地图实际运行的方式排列，其中一些无法编译：旧顺序把某个值传给了另一类型的形参。请修正它们（见错误）；在此之前地图的脚本保持原样
+unchecked[other] = 保存的源码是按旧的参数顺序编写的（调用的第一个参数传给函数的最后一个形参），且无法编译，因此无法检查此更改：脚本自身函数的 {n} 处调用的参数现已调换，按形参顺序排列；请逐一检查
+unparsed = 保存的源码是按旧的参数顺序编写的（调用的第一个参数传给函数的最后一个形参），且有语法错误：解析器在每个错误之后跳过的代码不会被读取，因此其中带两个或以上参数的脚本自身函数调用保持保存时的样子，现在会反向绑定；请检查每个语法错误附近的代码
+
+[editor.script.mode]
+arena = 竞技场
+ctf = 夺旗
+elimination = 淘汰赛
+flagball = 旗球
+kotr = 王国之王
+quest = 探险
+solo = 单人
+
+[editor.script.op]
+add_function = 添加函数 {name}
+changed_on_disk = 脚本已在磁盘上更改
+decompile = 反编译脚本
+edit = 编辑脚本
+import = 导入脚本
+
+[editor.script.play]
+class = 角色职业
+game_mode = 游戏模式
+map_class = 地图的（{class}）
+map_own_mode = 地图自身的（{mode}）
+maps = 地图的
+player_class = 玩家自己的
+quest_help = 按单人探险的方式进行一次探险：先进入聊天地图，然后由 OTQuest.rul 开始探险，探险中唯一的地图就是这张（存档位于试玩的文件夹中）。
+solo_help = 战役的单人游戏：像主菜单的“单人”那样创建此地图的主机，使用下方所选职业的新角色，存档位于试玩的文件夹中。
+
+[editor.script.problems]
+at = 脚本 {line}:{col}
+decompiler = 反编译器
+error = 错误
+heading = 脚本
+hot_reload = 热重载
+info = 信息
+map = 脚本（地图）
+pass = 阶段
+passed = 通过
+problem = 问题
+saved_source = 保存的源码
+stopped = 已停止：运行时间过长（死循环？）
+test = 测试 {name}
+tests = 测试
+tests_start = 测试：地图开始
+warning = 警告
+where = 位置
+
+[editor.script.ref]
+builtins = 内置函数
+compile_for_functions = 编译脚本以查看其函数。
+compile_for_globals = 编译脚本以查看其全局变量。
+disassembly = 反汇编
+disassembly_hint = 编译脚本，并把光标放在某个函数中。
+disassembly_of = {name}（函数 {index}）
+function_tip = 第 {line} 行，函数 {index}
+functions = 函数
+globals = 全局变量
+
+[editor.script.reload]
+hot = 热重载：{summary}
+not = 未重载：{why}
+restart = 重启脚本：{summary}
+
+[editor.script.status]
+cant_write = 无法写入 {path}
+compiled = 脚本已编译
+compiled_warnings = 脚本已编译（{n} 个警告）
+decompiled = 已反编译地图的脚本
+decompiled_identical = 已反编译地图的脚本（重新编译后字节完全相同）
+export_errors = 脚本有错误：未导出
+exported = 已导出 {path}
+favourite = {name}：已收藏
+imported = 已导入 {path}（{n} 个函数）
+is_builtin = {prototype} 是内置函数
+lock_lost = {name} 正在使用脚本：你最后一段未发送的输入已被丢弃
+mouse_on_game = 把鼠标放在“地图”面板中的游戏上即可跳转到那里
+no_definition = 没有 {name} 的定义（编译脚本以获取其名称）
+no_obj = 尚未导入 .obj
+no_playtest = 此处无法试玩
+no_private_test = 此处无法进行私人测试
+no_source = 没有可编译的脚本源码
+no_test_running = 没有正在运行的试玩
+no_values = 此处没有值列表：光标不在接受已知集合中名称的参数里（效果、音效、物体类型……）
+not_compiled[other] = 脚本有 {n} 个错误：未编译（见“问题”）
+nothing_to_decompile = 地图没有可反编译的已编译脚本
+noxcore_allowed = 已允许 NoX Core 独有的脚本功能（编辑器设置）：使用它们的地图需要 NoX Core 服务器
+object_vars_refused = 未编译：脚本使用了对象变量（NoX Core 独有），编辑器设置不允许
+player_put = 试玩：玩家已放置在 {where}
+playing = 试玩：{mode}
+playing_cant_die = {status}，玩家不会死亡
+playing_class = {status}，{class}
+playing_from = {status}，从 {x}, {y} 开始
+playing_full = {status}（在游戏中按 F2 返回）
+playing_panel = {status}（按 {keys} 释放鼠标）
+playtest_ended = 试玩已结束
+priority = {name}：优先级 {priority}
+private_test = 工作副本的私人测试：{mode}，在独立窗口中（会话在此继续）
+read_only = 脚本为只读：它使用了对象变量，编辑器设置不允许
+session_restart = 在会话中，发布后地图会重新开始
+tests = 脚本测试：{passed} 个通过，{failed} 个失败
+tests_errors = 脚本有错误：未运行测试
+tests_failed = 脚本测试未能运行：{error}
+watching = 正在监视 {path}
+
+[editor.script.usage]
+examples = {usage}，例如 {maps}
+none = 没有原版地图使用。
+used[other] = 在 {scripts} 个原版地图脚本中的 {maps} 个里使用（{n} 处调用）
+
+[editor.script.values]
+about = 它接受的所有值（游戏自身的数据）。双击某个值，或选中后点“插入到光标处”。
+about_map = 它接受的所有值（游戏自身的数据和此地图的名称）。双击某个值，或选中后点“插入到光标处”。
+argument = 参数 {n}
+copy = 复制##value
+copy_help = 复制所选的值。
+count = \s{n} 个（共 {total} 个）
+groups[other] = {n} 个组
+groups_share_name = {n} 个组使用此名称
+insert_help = 把所选的值输入到“脚本”面板的光标处：若光标所在的字符串接受这些值，则输入到该字符串中，否则加上引号输入。
+none_on_map = 此地图上还没有。
+objects[other] = {n} 个物体
+objects_share_name = {n} 个物体使用此名称
+search_hint = 搜索值和说明
+unavailable = 不可用：游戏数据未载入。
+walls[other] = {n} 面墙
+waypoint_at = 路径点 {id}，位于 {x}, {y}
+waypoints[other] = {n} 个路径点
+waypoints_share_name = {n} 个路径点使用此名称
+
+[editor.script.where]
+object = {type}（extent {extent}）：{field}
+object_gone = 物体：{field}
+polygon = 多边形 {n}：{field}
+polygon_named = 多边形 {n}（{name}）：{field}
+
+[editor.select_tool]
+box45 = 45° 框选
+copy_area = 复制区域
+copy_area_button = 复制区域
+copy_area_help = 复制内容也会放入系统剪贴板，因此可以粘贴到另一张地图中（Ctrl+V）。
+copy_area_note = 框选拖出的区域内所选图层的全部内容：
+copy_floor = 地板##ca
+copy_objects = 物体##ca
+copy_walls = 墙##ca
+copy_waypoints = 路径点##ca
+drag_box = 在地图上拖出一个框……
+gizmos = 移动和旋转控制柄随属性面板提供（P2d）。
+help = 单击选择；Shift+单击添加或切换，Ctrl+单击移除。在地图空白处拖动可框选区域，拖动已选项可移动所选内容。中键或右键拖动平移，滚轮缩放。
+move = 移动
+move_help = 方向键微移一个单位，Shift+方向键移动一格。物体和路径点按工具栏的“吸附”设置吸附；墙和地板图块按整格移动，保持其网格。
+
+[editor.selinfo]
+counts = {walls} 面墙，{tiles} 块地板图块，{objects} 个物体，{waypoints} 个路径点，{polygons} 个多边形，{groups} 个组
+edge_over = {edge} 覆盖于 {floor} 上，方向 {direction}
+edges = 边缘
+floor = 地板
+groups = 组...
+keep_objects = 只保留物体
+map = 地图：{title}
+map_info = 地图信息...
+n_objects = {n} 个物体
+n_polygons = {n} 个多边形
+n_tiles = {n} 块地板图块
+n_walls = {n} 面墙
+n_waypoints = {n} 个路径点
+nothing = 未选择任何内容。
+one_kind = 属性一次只能编辑一类：请只选择物体、墙、路径点或多边形。
+tile = 图块
+variant = 变体
+
+[editor.session]
+always = 始终
+always_tip = 批准，并让此玩家每次加入时都可以编辑。
+an_edit = 一次编辑
+and_creatures = ……以及生物
+approve = 批准
+approve_always = 对此玩家始终允许
+approve_once = 仅本次会话
+asked_edit_rights = 已向房主请求编辑权限
+asked_hot_reload = 已请求房主为游戏中的所有人热重载脚本
+asked_restart = 已请求房主为游戏中的所有人重启脚本
+asking_to_edit = 正在请求编辑
+asks_to_edit = 请求编辑
+asks_to_edit_status = {name} 请求编辑
+auto_publish = 自动发布物体
+auto_publish_changes = 自动发布物体更改
+auto_publish_mark = \s |  物体更改自动发布
+auto_publish_tip = 物体更改会写给之后加入的玩家；墙、地板和脚本需等待完整发布。
+cancel = 取消
+cant_die_sandbox = 玩家不会死亡（沙盒）
+cant_die_tip = 编辑期间，所有人都在沙盒中游玩地图；试玩回合可以让他们死亡。
+cant_host = 无法创建“{name}”的主机：{why}
+cant_host_stock = 无法创建“{name}”的主机：这是游戏自带的地图
+cant_prepare = 无法准备会话的地图 {name}：\n{error}
+catching_up = 正在与会话同步……
+choose_map = 选择一张起始地图。
+client_stock = 原版
+col_client = 客户端
+col_doing = 活动
+col_name = 名称
+col_role = 身份
+creatures_too = 包括生物
+deny = 拒绝
+diag_line = 第 {line} 行：{text}
+edit_rights = 编辑权限
+editing_tip = 正在编辑地图（铅笔标记其在游戏中的角色）
+edits_itself = 直接编辑 {name} 本身：发布会覆盖它。
+end_round = 结束试玩
+ended = 会话已结束：地图作为未保存的副本留在这里（“另存为”可保留它）
+floor_cells = {n} x {n} 格
+floored_area = 铺地板区域
+floored_area_tip = 地图中央的一块方形地板（整张地图为 256 x 256 个墙格），带有一个玩家出生点。
+follow = 跟随
+follow_tip = 镜头在游戏中跟随此玩家（平移或按 Escape 停止）。
+followed_left = 你跟随的玩家已离开游戏
+following = 正在跟随 {name}（平移或按 Escape 停止）
+following_click = 正在跟随 {name}（平移或按 Escape 停止；右键：在此加入）
+force_release = 强制释放
+game_list = 游戏列表
+host = 房主
+host_role_text = 房主：{text}
+host_says = 会话：{text}
+idle_mark = \s（空闲）
+in_session = 在会话中：{map}
+in_step = 已与会话同步：{map}
+joined_notice = 此游戏是地图编辑器会话：按 F2 打开编辑器（/edit 向房主请求编辑权限）。
+joining = 正在加入会话……
+jump_in = 加入游戏
+jump_in_help = 让你的角色进入游戏，出现在此玩家身边并开始游玩（按 F2 返回）。
+jump_in_here = 在此加入
+jump_in_tip = 让你的角色进入游戏，出现在此玩家身边并开始游玩（按 F2 返回）
+jumping_in = 正在加入到 {name} 身边
+let_edit = 允许编辑
+let_go[other] = 已放弃 {n} 项：正被其他人编辑
+live_view = 实时视图
+locks = 锁定
+log = 会话日志
+map_name = 会话地图名称
+map_name_tip = 会话发布的地图，位于你的地图文件夹中。原版地图会以此名称复制。
+map_version = 地图：{map}   版本 {version}
+mode_arena = 竞技场
+mode_ctf = 夺旗
+mode_elimination = 淘汰赛
+mode_flagball = 旗球
+mode_kotr = 王国之王
+more_requests = （还有 {n} 个：见会话面板）
+n_more = 还有 {n} 个
+name_clash = 已有同名地图：创建主机将替换它。
+new_blank_map = 新建空白地图
+no_floor = 无地板
+no_map_chosen = 未选择起始地图。
+no_map_in = {folder} 中没有地图 {map}
+no_map_in_either = {folder} 和 {game_folder} 中都没有地图 {map}
+no_maps = 未找到地图。
+no_match = 没有匹配的地图。
+not_hosted = 编辑会话未能创建：{error}
+only_editors_reload = 只有编辑者可以重载会话的脚本
+only_host_publishes = 只有会话的房主可以发布
+only_me = 仅我自己
+others_approve = 经我批准的其他人
+password = 游戏密码
+password_tip = 每位加入者都需输入（原版客户端使用游戏自身的提示）。留空：无密码。
+people = 人员
+play_test_mode = 试玩模式
+play_test_mode_tip = 试玩回合运行的模式（地图必须允许该模式）。
+player_limit = 玩家上限
+players_can_die = 玩家可以死亡
+players_can_die_state = 玩家可以死亡
+players_cant_die = 玩家不会死亡
+playing_from = 正在会话中从 {where} 开始游玩
+problem = 会话问题：{text}
+publish_heading = 发布
+publish_map = 发布（切换地图）
+publish_objects = 仅物体
+publish_objects_tip = 为之后加入的玩家写入当前的物体，不切换地图（游戏中已经有它们）。
+published = 已发布版本 {version}：所有人的地图都已更换
+published_auto = 已（自动）为之后加入的玩家发布物体
+publishing = 正在发布：所有人的地图都将更换（原版客户端会下载它）
+reason_hint = 原因（可选）
+refused = 被房主拒绝：{why}
+renamed_copy = {name} 无法以其原名发布（{why}）：会话将以新名称复制它。
+request_edit = 请求编辑
+revoke = 撤销权限
+round_heading = 试玩回合
+round_mode = 模式
+round_running = 试玩回合进行中：编辑需等待
+sandbox_cant_die = 沙盒：玩家不会死亡
+script = 脚本
+script_status = 脚本：{summary}
+search_maps = 搜索地图
+settings = 设置
+setup_map = 地图
+setup_title = 主持地图编辑器会话
+show_live_players = 在编辑器中显示实时玩家
+start_round = 开始试玩
+start_round_tip = 先发布待发布的内容，然后为所有人以地图的真实模式开始；编辑需等待试玩结束。
+stock_copied = \s  （原版：已以新名称复制）
+stock_mark = \s [原版]
+stock_name = {name} 是游戏自带的地图：请选择新名称
+stop_following = 停止跟随
+stopped_following = 已停止跟随 {name}
+thats_you = 这是你
+the_game = 游戏
+undone = 已撤销（他人的编辑在先）：{why}
+unfollow = 取消跟随
+who_may_edit = 谁可以编辑
+who_may_edit_tip = NoX Core 玩家请求编辑；由你逐一批准（一次，或对该玩家始终允许）。
+writes = 写入 {name}\\{name}.map
+you_editor = 你：{name}（编辑者）
+you_host = 你：{name}（房主）
+you_viewer = 你：{name}（观看者：可请求编辑）
+
+[editor.session.activity]
+editing = 编辑中
+idle = 空闲
+playing = 游戏中
+
+[editor.session.role]
+editor = 编辑者
+host = 房主
+player = 玩家
+viewer = 观看者
+
+[editor.settings]
+autosave = 自动保存（分钟）
+autosave_help = 在你的设置文件夹中保存一份恢复副本（文件 > 打开自动保存）；设为 0 则关闭。
+floating = 允许浮动面板
+floating_help = 把面板的标签页或标题栏拖出窗口，它就会成为独立窗口，可放到另一台显示器上。浮动面板会随布局保存位置。“地图”面板始终留在主窗口中。关闭：面板都留在主窗口内。
+floating_unsupported = （此系统不支持：例如 Wayland 无法放置我们的窗口）
+folder = 设置：{folder}
+noxcore_script = 允许 NoX Core 独有的脚本功能（对象变量）
+noxcore_script_help = 允许脚本声明和使用对象变量（int object.hp;）。使用它们的地图会让原版游戏崩溃，并需要 NoX Core 服务器。关闭：编译器拒绝它们，脚本中已有它们的地图以只读方式显示。
+noxcore_script_note = 使用它们的地图会让原版游戏崩溃，并需要 NoX Core 服务器。
+scripting = 脚本编写
+theme = 主题##settings
+theme_help = 浅色、中等（NoX Core 的石灰色与金色）或深色（近黑底色配蓝色点缀）。也可在菜单栏最右端切换。
+ui_scale = 界面缩放
+ui_scale_help = 在显示器自身缩放的基础上叠加。
+
+[editor.status]
+autosave_failed = 自动保存失败：{error}
+autosaved = 已自动保存一份恢复副本
+cant_draw = 无法绘制地图：{error}
+cant_redo = 无法重做：{why}
+cant_redo_held = 无法重做：{element} 正被 {who} 编辑
+cant_undo = 无法撤销：{why}
+cant_undo_held = 无法撤销：{element} 正被 {who} 编辑
+copied_area = 已复制区域：{walls} 面墙，{tiles} 块图块，{objects} 个物体，{waypoints} 个路径点
+copied_area_skipped = （跳过 {n} 项：正被其他人编辑）
+copied_extents = 已复制 extent：{list}
+copied_items[other] = 已复制 {n} 项
+copied_text = 已复制 {text}
+copied_waypoints = 已复制路径点 ID：{list}
+copy_area = （复制区域）
+copy_area_armed = 复制区域：在地图上拖出一个框（Escape 取消）
+copy_area_cancelled = 已取消复制区域
+copy_area_empty = 复制区域：框内没有所选图层的内容
+cut_items[other] = 已剪切 {n} 项
+drag_cancelled = 已取消拖动
+edges_unchanged = 边缘：无需更改
+editor_n = 编辑者 {n}
+failed = {action} 失败：{error}
+held_by = {element} 正被 {who} 编辑
+held_other = 正被另一位编辑者编辑
+layout_loaded = 布局 {name}
+layout_saved = 布局已保存为 {name}
+layout_unreadable = 无法读取布局 {name}
+new_map = 新地图
+new_map_floor = 已新建地图（{n} x {n} 格地板）
+new_map_no_floor = 已新建地图（无地板）
+no_autosave = 没有可恢复的自动保存
+no_unsaved = 没有未保存的更改
+nothing_to_copy = 未选择要复制的内容
+nothing_to_duplicate = 未选择要复制一份的内容
+nothing_to_paste = 没有可粘贴的内容
+nothing_to_redo = {action} 中已没有可重做的内容：{note}
+nothing_to_show = {where}：地图上没有可显示的内容
+nothing_to_undo = {action} 中已没有可撤销的内容：{note}
+open_failed = 打开失败：{error}
+opened = 已打开 {path}
+opened_rename = 已打开 {path}（其名称不符合游戏的 8 个字符限制：保存时会要求输入新名称）
+opened_stock = 已打开 {path}（原版地图：保存时会要求输入新名称）
+pick_cancelled = 已取消拾取
+pick_nothing = 那里没有该类内容：{prompt}
+pick_prompt = {prompt}（右键或 Escape 取消）
+recovered = 已恢复 {path}：保存时会要求输入名称
+redid = 已重做 {action}
+redid_note = 已重做 {action}（{note}）
+redo_failed = 重做失败：{error}
+refused = {action} 被拒绝：{why}
+refused_held = {action} 被拒绝：{element} 正被 {who} 编辑
+save_cleanup = 已保存 {path}。残留的保存文件位于 {folder}。
+save_failed = 保存失败
+saved = 已保存 {path}
+sending = （{n} 项发送中）
+session = 会话 {name}
+session_map = 在会话中，地图属于会话（离开游戏才能打开其他地图）
+showing_published = 正在显示已发布的地图（G：工作副本）
+showing_working = 正在显示工作副本（G：已发布的地图）
+sidecar_ignored = 已忽略附属文件：{error}
+skipped[other] = 已跳过 {n} 项：正被其他人编辑
+the_host = 房主
+tile_cell = 图块 {x},{y}
+took_over = 已接管 {element}
+took_over_from = 已从 {who} 手中接管 {element}
+under_breakable = 可破坏
+under_edges = 边缘：
+under_floor = 地板 {name} 变体 {variant}
+under_links = {n} 个连接
+under_off = （关）
+under_secret = 暗门
+under_wall = 墙 {material} 方向 {direction} 变体 {variant}
+under_waypoint = 路径点 {id}
+under_window = 窗户
+undid = 已撤销 {action}
+undid_note = 已撤销 {action}（{note}）
+undo_failed = 撤销失败：{error}
+unsaved = 未保存的更改
+validating = 正在验证...
+wall_cell = 墙 {x},{y}
+
+[editor.summary]
+action = 动作
+aggression = 攻击性
+amount = 数量
+beam = 光束
+beam_value = {position} rad，速度 {speed}
+direction = 方向
+durability = 耐久度
+facing = 朝向
+facing_value = {n} 度（Q / E 旋转）
+folder = 文件夹
+health = 生命
+intensity = 强度
+intensity_value = {intensity}，颜色 {r} {g} {b}
+kinds = 种类
+links_to = 连接到
+lock = 锁
+lock_gold = 金
+lock_mechanism = 机关
+lock_none = 无
+lock_ruby = 红宝石
+lock_sapphire = 蓝宝石
+lock_silver = 银
+mana = 法力
+map = 地图
+modifiers = 修饰
+pressed = 已按下
+radius = 半径
+shop = 商店
+shop_items = {n} 件物品
+sight = 视野
+size = 大小
+spells = 法术
+spells_type = （其类型的）
+templates = 模板
+text = 文本
+type = 类型
+voice = 语音
+xfer = Xfer
+
+[editor.theme]
+dark = 深色
+light = 浅色
+medium = 中等
+
+[editor.title]
+copy = {name}（副本）
+map = {name} - NoX Core 地图编辑器
+session = [编辑] {name}（会话）- NoX Core 地图编辑器
+untitled = 未命名
+
+[editor.tool]
+edge = 边缘
+floor = 地板
+object = 物体
+polygon = 多边形
+select = 选择
+wall = 墙
+waypoint = 路径点
+
+[editor.toolbar]
+box = 框选
+box45 = 45° 框选
+lasso = 套索
+new = 新建
+pick = 拾取：
+pick_objects = 物体
+pick_tiles = 图块
+pick_walls = 墙
+pick_waypoints = 路径点
+play_f2 = 游玩 (F2)
+play_f2_help = 返回正在运行的游戏（编辑器等待；按 F2 返回）。
+publish = 发布
+publish_help = 把工作副本写为会话地图的新版本，并切换到该地图（墙、地板和脚本字节码都会进入游戏；原版客户端会下载它）。
+request_edit = 请求编辑
+request_edit_help = 向房主请求编辑权限（或在游戏聊天中输入 /edit <reason>）。
+role_editor = 编辑者
+role_host = 房主
+role_viewer = 观看者
+snap = 吸附：
+snap_custom = 自定义
+snap_grid = 网格 (23)
+snap_half = 半格
+snap_help = 拖动的物体和路径点的落点。墙和地板图块始终按整格移动。
+validate = 验证
+
+[editor.tools]
+browse_edges_help = 从内容浏览器的 Edges 文件夹中挑选，带缩略图。
+browse_floors_help = 从内容浏览器的 Floors 文件夹中挑选，带缩略图。
+browse_walls_help = 从内容浏览器的 Walls 文件夹中挑选，带缩略图。
+edge_item = {name}  （{n} 种形状）
+edge_rules_button = 边缘规则...
+edge_rules_help = 哪种地板覆盖哪种地板，以及使用哪种边缘（默认值来自原版地图）。
+filter_hint = 筛选
+floor_item = {name}  （{cols}x{rows}）
+floor_item_animated = {name}  （{cols}x{rows}，动画）
+none = （无）
+
+[editor.tools.edges]
+add = 添加
+add_help = 单击图块：下方的边缘叠加到其现有边缘之上。
+auto = 自动
+auto_help = 单击或拖动：图块重新获得自动边缘（使用地板工具的边缘选项）。
+custom_count = {n} 块手动编辑的图块
+direction = 方向（{n} 种形状，{rows}x{cols}）：
+floor = 混合的地板：
+forget = 忘记它们
+heading = 边缘
+mark_custom = 标记手动编辑的图块
+mark_custom_help = 你手动更改过边缘的图块不受画笔自动边缘的影响（保存在地图的 .nxe 中）。
+mouse_hint = 右键移除最后一条边缘（Shift：该组的全部边缘）；Alt+单击拾取一条。
+remove = 移除
+remove_help = 单击图块：移除其最后一条边缘（Shift：下方该组的所有边缘）。
+set = 边缘组：
+whole_tile = \s（整块图块的图像：自动边缘从不使用它）
+
+[editor.tools.eyedropper]
+edge = 吸管：{name} 方向 {direction}
+floor_variant = 吸管：{name} 变体 {variant}
+no_edge = 吸管：那里没有边缘
+no_floor = 吸管：那里没有地板
+no_wall = 吸管：那里没有墙
+picked = 吸管：{name}
+wall_full = 吸管：{name}（包括朝向、变体和种类）
+wrong_tool = 吸管仅适用于墙、地板和边缘工具
+
+[editor.tools.facing]
+0 = 0  西南-东北
+1 = 1  西北-东南
+10 = 10 拐角 西北 西南
+11 = 11 窗户 西南-东北
+12 = 12 窗户 西北-东南
+2 = 2  十字
+3 = 3  T 形（西北 东北 西南）
+4 = 4  T 形（西北 东北 东南）
+5 = 5  T 形（东北 东南 西南）
+6 = 6  T 形（西北 西南 东南）
+7 = 7  拐角 西北 东北
+8 = 8  拐角 东北 东南
+9 = 9  拐角 东南 西南
+
+[editor.tools.floor]
+add_hole_trim = 添加空洞修边
+aligned = 对齐
+aligned_help = 纹理块沿对角线平铺，与地图上该地板自身的图块对齐（与原版地图相同）。
+auto_edge = 自动边缘
+auto_edge_help = 关闭：放置和移除图块时不改动边缘（旧编辑器的“放置/移除”）。
+cover = 用地板覆盖（覆盖处可见）：
+diamond = 菱形
+diamond_help = 菱形：沿地板对角线的 N x N 块图块（旧编辑器的画笔）。
+edges_only = 仅边缘
+edges_only_help = 重新计算画笔下的边缘，地板不变。
+erase = 擦除
+erase_help = 移除图块（黑色空洞，如原版地图中的虚空）。
+exclude = 排除地板（其图块保留边缘）：
+fill = 填充
+fill_help = 填充所单击图块所在的地板（或空洞）区域，以墙为边界。
+fixed = 固定
+hardness_format = 硬度 %.2f
+hardness_help = 1：清晰的形状。更低：柔和的边缘，噪声会让它参差不齐。
+heading = 地板画笔
+hole_trim = 空洞旁的修边：
+laps_back = {b} 将覆盖你绘制的内容
+laps_over = {a} 覆盖 {b}
+mouse_hint = 右键擦除画笔下的图块；Alt+单击拾取地板（Shift：其变体）。[ 和 ] 调整画笔大小。
+no_hole_trim = 无空洞修边
+no_lap = {a} 和 {b} 互不覆盖
+noise_format = 噪声 %.2f
+noise_help = 柔和边缘的参差程度（每一笔使用各自的种子：同样的一笔画出同样的结果）。
+on_top = 绘制的地板在上
+on_top_help = 这一笔的地板覆盖相邻地板，无视优先级设置（旧画笔的规则）。
+only = 仅覆盖地板（其他边缘保留）：
+paint = 绘制
+paint_help = 绘制地板；周围的边缘随之更新（自动边缘）。
+random = 随机
+replace = 替换
+replace_help = 只在所选地板的图块上绘制。
+replacing = 替换：
+round = 圆形
+shape = 形状
+size_format = 大小 %d 块
+smooth = 平滑
+smooth_help = 每块图块取其 3 x 3 范围内最多的地板：零星杂点会消失。
+square = 方形
+variants = 变体
+wall_block = 墙阻隔
+wall_block_help = 有墙的边界两侧不互相覆盖。
+
+[editor.tools.op]
+add_edge = 添加 {name} 边缘
+make_breakable = 设为可破坏
+make_secret = 设为暗门
+make_window = 设为窗户
+no_window = 取消窗户
+not_breakable = 设为不可破坏
+not_secret = 取消暗门
+remove_edge = 移除一条边缘
+remove_edges = 移除 {name} 边缘
+secret_flags = 暗门标志
+secret_opening = 暗门开口
+secret_state = 暗门状态
+secret_timer = 暗门计时器
+secret_wait = 暗门等待
+wall_facing = 墙的朝向
+wall_group = 墙的小地图组
+wall_group_polygons = 根据多边形设置墙的小地图组
+wall_material = 墙的材质 {name}
+wall_outline = 墙的轮廓（{n} 面墙）
+wall_variant = 墙的变体
+
+[editor.tools.props]
+cell = 格子
+from_polygons = 根据多边形
+from_polygons_help = 每面墙所在的多边形决定其组（与游戏存档的做法相同），否则为 100。
+n_walls = {n} 面墙
+variant = 变体
+wall = 墙
+
+[editor.tools.rules]
+about = 列表中位置越高的地板会覆盖其下方的地板。默认值来自原版地图（哪种地板覆盖哪种，以及每对地板最常用的边缘）；更改保存在地图的 .nxe 中。
+add_floor = 添加列表中没有的地板（放在底部）：
+blend = 用边缘混合
+down = 下移
+floor_lapping = 地板覆盖：
+never = 从不覆盖
+never_short = 从不
+now_laps = 当前：覆盖，{edge}
+now_no_lap = 当前：不覆盖，{edge}
+over_floor = 覆盖于地板：
+overrides = 成对覆盖设置
+priority = 优先级（从高到低）
+reset = 重置为原版规则
+seed = 侧边种子
+seed_help = 用于挑选侧边变体的种子（相同的种子：相同的边缘）。
+set_override = 设置覆盖
+top = 置顶
+trim = 用边缘修边
+up = 上移
+
+[editor.tools.secret]
+advanced = 高级
+heading = 暗门
+how_far = 打开程度
+moves = 自行移动
+moves_help = 等待时间过后会再次关闭（或在下一个标志下再次打开）。
+scripted = 由脚本控制
+scripted_help = 为脚本标记（对引擎无影响）。
+seen_by = 已被看到
+seen_by_help = 哪些玩家已看到它打开（每位玩家一位）；初始为打开的暗门填 0xFFFFFFFF。
+state = 状态
+state0 = 0（旧地图：由标志 8 决定）
+state1 = 1 关闭
+state2 = 2 正在关闭
+state3 = 3 打开
+state4 = 4 正在打开
+state_help = 初始状态：关闭，或打开（完全打开且所有人都已看到，原版地图就是这样存储打开的暗门）。
+timer = 计时器打开
+timer_frames = 计时器（帧）
+timer_help = 配合“自行移动”：关闭时由计时器打开它。另外：旧地图中没有状态的墙初始为打开。
+timer_tool_help = 配合“自行移动”：关闭时由计时器打开它，而不是打开时将它关闭。
+touched = 触碰时打开
+touched_help = 玩家或怪物走进它时会打开（路径也会穿过它）。
+wait = 等待（秒）
+
+[editor.tools.shape]
+e_point = 东角
+n_point = 北角
+ne_nw = 东北+西北
+ne_se = 东北+东南
+ne_side = 东北边
+nw_side = 西北边
+s_point = 南角
+se_side = 东南边
+se_sw = 东南+西南
+sw_nw = 西南+西北
+sw_side = 西南边
+w_point = 西角
+
+[editor.tools.status]
+edge_there = 图块上已有该边缘
+layer_locked = 该图层已锁定（图层面板）
+no_direction = {name} 没有方向 {n}
+no_tile = 那里没有可放置边缘的图块
+not_yet = 此工具将在 P2d 中提供（选择工具在 1 中）
+objects_not_drawn = 无法绘制物体：{error}
+outline_open = 轮廓：请在由空洞或墙围成的地板区域内单击（开放的地图没有轮廓）
+variant_cancelled = 已取消墙的变体
+walls_error = 墙：{error}
+
+[editor.tools.wall]
+auto_facing = 自动朝向
+auto_facing_help = 用绘制、直线、矩形和轮廓放置的墙会根据相邻墙获得形状，相邻的墙也会重新调整朝向以与之相连。
+auto_variation = 自动变化
+auto_variation_help = 直墙段在范围内随机选择变体（每一笔使用各自的种子）；拐角和接头取 0。
+breakable = 可破坏
+draw = 绘制
+draw_help = 拖动以绘制墙；每面墙根据相邻墙确定朝向（自动朝向）。Shift：智能绘制。
+edges = 在墙处重新计算地板边缘
+edges_help = 放置或移除墙时，重新计算墙所接触的地板图块的自动边缘（墙阻隔：边缘不会越过墙覆盖）。手动编辑的图块保持不变。
+erase = 擦除
+erase_help = 拖动以移除墙；相邻的墙会重新调整朝向。
+facing = 朝向
+facing_now = 朝向 {facing}
+facing_now_lone = 朝向 {facing}（用于单独的墙）
+group = 小地图组
+group_auto = 根据多边形设置小地图组
+group_auto_help = 墙所在的多边形决定其小地图组（与游戏存档的做法相同），否则为 100。
+heading = 墙
+kind = 种类
+line = 直线
+line_help = 拖出一条笔直的墙线（沿对角线）。
+material = 材质
+mouse_hint = 右键移除一面墙；Alt+单击拾取（Shift：其所有属性）。
+outline = 轮廓
+outline_help = 在地板区域内单击：沿其边缘一圈放置墙（类似油漆桶）。
+place = 放置
+place_help = 单击放置一面墙，使用下方所选的确切朝向；相邻的墙保持不变。
+placing = 放置
+properties = 属性
+properties_help = 单击墙以在“属性”中编辑（Shift 添加）。在所有模式下，Alt+单击都是吸管。
+rect = 45° 矩形
+rect_help = 拖出一个各边沿对角线的矩形。
+reface = 擦除时重新调整相邻墙的朝向
+reface_help = 被移除的墙的相邻墙会按仍相连的部分调整形状（旧编辑器会让它们保持原样）。
+replace = 替换已有的墙
+secret = 暗门
+smart_draw = 智能绘制
+smart_draw_help = 只有这一笔绘制的墙算作相邻墙：已有的墙既不影响它的形状，自身也不改变（也可按住 Shift）。
+starts_open = 初始为打开
+use_it = 使用它
+use_it_help = 该材质在 thing.bin 中的变化数：魔法墙法术的直墙段取 x mod 该值。
+variant_from = 从 %d
+variant_to = 到 %d
+variants = 此朝向有 {n} 种变体；游戏自身的范围为 {game}
+variation = 变化
+window = 窗户
+window_help = 视线可以穿过。直墙段（朝向 0 或 1）显示窗户图案；其他墙看起来是普通的墙。
+
+[editor.undo_note]
+left[other] = {n} 项保持原样：{list}
+more = {list} 及其他 {n} 项
+skip = {what}（{why}）
+skip_by = {what}（{why}，由 {who}）
+
+[editor.undo_skip]
+changed = 之后已被更改
+deleted = 之后已被删除
+extent_taken = 它的 extent 现在属于另一个物体
+in_group = 之后已加入组 {name}
+items_added = 之后已有物品放入其中
+link_target_deleted = 它连接的某个路径点之后已被删除
+linked = 之后路径点 {id} 已连接到它
+made_again = 之后已被重新创建
+moved = 之后已被移动
+owner_deleted = 它的所有者之后已被删除
+
+[editor.validate]
+cant_write = 无法写入：{error}
+debug_key = 键长度超过 79 字节
+debug_value = 值长度超过 255 字节
+edge = 边缘 {n} 不在 thing.bin 中
+edge_direction_images = 边缘方向 {n} 超出了 {name} 的 {images} 张图像（游戏会越界读取）
+edge_direction_shapes = 边缘方向 {n} 超出了 {name} 的 {shapes} 种形状（会绘制另一帧的图像）
+edge_floor = 边缘地板 {n} 不在 thing.bin 中
+empty_floor_records = {n} 条地板记录中没有图块；游戏会跳过它们；在编辑这对地板之前按原样保留
+exit_map_name = 地图名称超过游戏的 79 字节限制（会越过出口的位置：OB-207）
+extent_shared = {n} 个物体共用它（连接和组按 extent 引用）
+generator_item = {type}（它生成的怪物）携带的物品类型 id {id} 不对应任何类型
+glyph_spells = 符文法术超过 5 个：游戏的符文陷阱只能容纳 5 个，其余的会越界写入其数据（OB-024）
+group_empty = 空的组的组：游戏对它执行 for-each 时会崩溃
+group_member_extent = 成员 extent {n} 不是物体
+group_member_group = 成员组 id {id} 不是组
+group_member_wall = 成员墙 {x},{y} 处没有墙
+group_member_waypoint = 成员 {n} 不是路径点
+group_name_long = 名称超过 75 字节
+group_name_unterminated = 名称存储时没有结尾的 NUL（旧编辑器创建的组）：游戏会读取缓冲区中其后的任意内容；重命名该组即可正确存储
+group_same_id = 它的 id {id} 也属于另一个组：脚本只能访问其中一个
+list_no_wall = {x},{y} 处的条目没有墙
+map_name_ascii = 地图名称只能使用可打印的 ASCII 字符，且不能有空格
+map_name_chars = 地图名称不能包含 \\ / : * ? " < > |
+map_name_device = {name} 是 Windows 保留给设备的名称
+map_name_dot = 地图名称不能以“.”开头或结尾
+map_name_empty = 地图需要名称
+map_name_long = 地图名称最多 8 个字符，与游戏相同：游戏的地图列表会截断较长的名称，从而找不到该地图
+map_name_solo = wiz、war 或 con 后跟数字表示单人地图：游戏的地图列表会将其排除
+map_name_stock = {name} 是游戏自带的地图：请以新名称保存你的编辑
+no_player_start = 没有 PlayerStart：没有人能加入
+object_header_version = 头部版本 {n}
+object_owner_gone = 物品栏的所有者已不存在
+object_script_name = 脚本名称超过 255 字节
+polygon_corner = 角点 {id} 不是点
+quest_picture = 探险开场的图片超过 31 字节
+quest_title = 探险开场的标题超过 31 字节
+script_memory_tricks = NoX Core 不会运行此地图：其脚本使用了原版游戏的内存技巧（它调用了内置函数 {id}）
+script_object_vars = 此地图需要 NoX Core 服务器：其脚本使用了对象变量，这是 NoX Core 独有的功能，原版游戏遇到它会崩溃（OB-210）
+script_unparsed = 游戏无法解析它：{error}
+spawn_mode = 其生成模式为 0：永远不会生成
+spawn_rate = 生成速率超过 4：游戏会把一个地址当作间隔，永远不会生成（OB-206）
+tile_edges = 边缘超过 255 条
+tile_floor = 地板 {n} 不在 thing.bin 中
+tile_pair_differ = 同一对图块有两条地板记录，且图块不同；游戏使用后一条（每块图块取自最后一条包含它的记录），编辑器显示的也是如此；编辑这对图块后会只存储一次
+tile_pairs_agree = {n} 对图块各有两条地板记录（图块相同：旧编辑器的输出）；游戏使用后一条；在编辑这对图块之前按原样保留
+trigger_size = 大小超过 60（服务器按 60 处理；客户端按存储值绘制）或小于 0
+type_data_differs = 类型数据读回后不一致
+type_data_error = 类型数据：{error}
+version_0 = 版本 0（游戏读取 1 及以上）
+version_past = 版本 {v}（游戏最多读取到 {limit}）
+wall_direction = 方向 {n} 在 {name} 中没有图像
+wall_material = 材质 {n} 不在 thing.bin 中
+wall_odd = x + y 为奇数：游戏查找墙时永远找不到它
+wall_x_255 = x 为 255 会结束墙列表
+waypoint_bit1 = 设置了标志位 1：游戏永远不会把它登记到地图网格中（搜索会漏掉它）
+waypoint_link_missing = 连接到不存在的路径点 {id}
+waypoint_links = 连接超过 255 条
+waypoint_same_id = 两个路径点共用此 id
+
+[editor.view]
+client_noxcore = [NoX Core]
+client_stock = [原版]
+copy_area_hint = 复制区域：拖出一个框（Escape 取消）
+copy_coords_here = 复制此处坐标
+following = 正在跟随 {name}  （平移或按 Escape 停止）
+held_tip = 正被 {who} 编辑
+observing = （观战中）
+paste_here = 粘贴到此处
+pick_hint = {prompt}  （右键或 Escape 取消）
+play_from_here = 从此处开始游玩
+
+[editor.waypoints]
+add_link = 添加连接...
+add_link_help = 在地图上拾取路径点。新连接使用路径点工具的连接类别。
+add_link_prompt = 单击路径点 {id} 要连接到的路径点（Shift：双向）
+all_disabled = 所有路径点都已禁用
+all_enabled = 所有路径点都已启用
+already_linked = 已用这些标志连接
+both_ways = 双向
+both_ways_help = 连接（和断开）都是双向的：每个路径点都连接到另一个。
+both_ways_note = （双向）
+chain = 按链条连接
+chain_help = 每个路径点按 id 顺序连接到下一个（工具的“双向”打开时为双向），使用工具的连接类别。
+clear_flag2 = 清除 0x2
+col_classes = 类别
+col_id = Id
+col_links = 连接
+col_name = 名称
+col_on = 启用
+col_to = 目标
+connect_hint = 连接：单击一个路径点（Shift+单击断开）
+counts = {n} 个路径点，{enabled} 个已启用，{links} 条连接
+default_classes = 默认
+default_classes_help = 0x80：游荡的怪物和闪现使用的类别（所有原版连接都有它）。
+delete_listed = 删除列出的
+delete_listed_help = 删除所有列出的路径点及连向它们的连接（可撤销）。
+disable_all = 全部禁用
+disable_listed_help = 关闭所有列出的路径点。
+enable_all = 全部启用
+enable_all_help = 打开所有路径点。
+enable_listed_help = 打开所有列出的路径点（未搜索时：所有路径点）。旧编辑器中同名的按钮会把它们全部删除。
+enabled = 已启用
+enabled_help = 生物、移动机关和脚本的路径点搜索只使用已启用的路径点。
+flag2_warning = 标志 0x2 是游戏运行时的标记：若被存储，会让该路径点被排除在搜索之外。
+flags_all = 标志（应用于全部）
+go_to = 转到
+go_to_help = 选中它通向的路径点并显示。
+incoming_help = 来自路径点 {id} 的连接（类别 {classes}）：单击转到该路径点。
+link_classes = 此连接的路线类别
+link_classes_help = 连接的路线类别：单击可更改。
+linked_from = 连接来源：
+links = 连接
+links_from = 连接从路径点 {id} 开始。
+links_from_these = 从这些路径点出发的 {n} 条连接
+links_n = 连接（{n}）
+links_start = 连接从路径点 {id} 开始：单击下一个
+mode_connect = 连接
+mode_connect_help = 单击一个路径点：所选路径点连接到它，并且它成为新的所选路径点，因此可以连续单击成链。Shift+单击移除从所选路径点到所单击路径点的连接。
+mode_place = 放置 / 选择
+mode_place_help = 在地图空白处单击放置路径点（已启用，取最小的空闲编号）；单击路径点将其选中，拖动移动所选内容。Shift+单击添加或移除一个，Ctrl+单击移除。
+n_waypoints = {n} 个路径点
+name = 名称
+name_help = 脚本按名称查找路径点（Waypoint("name")）。地图以 8 位文本存储名称。
+new_link_classes = 新连接的类别
+no_link = 没有从 {from} 到 {to} 的连接
+on = 开
+open_list = 路径点...
+place_linked = 放置并连接
+place_linked_help = 每个放置的路径点都从所选路径点连接过来（逐次单击铺出一条路径）。
+position = 位置
+remove_link = 移除
+remove_link_help = 移除此连接（单向：反向的连接若存在则保留）。
+right_deletes = 右键删除
+right_deletes_help = 右键单击路径点将其删除（否则右键打开地图菜单）。
+route_classes = 它提供的路线类别（其连接及连向它的连接）：{classes}
+route_classes_help = 游戏赋予每个路径点其自身连接和指向它的连接的类别；当路径点的类别与所需类别相符时，搜索才会选用它（游荡的怪物和闪现需要 0x80）。
+row_help = 双击转到该路径点；按住 Ctrl / Shift 可多选。
+search_hint = 按编号或名称搜索
+select_listed = 选中列出的
+title = 路径点 {id}
+tool_note = 吸附：使用工具栏的设置。Delete 删除所选路径点（及连向它们的连接）。
+
+[editor.window]
+content_browser = 内容浏览器
+edge_rules = 边缘规则
+editor_settings = 编辑器设置
+function_info = 函数信息
+game_texts = 游戏文本
+groups = 组
+history = 历史记录
+keyboard_shortcuts = 键盘快捷键
+layers = 图层
+map = 地图
+map_info = 地图信息
+minimap = 小地图
+mod = 模组
+mod_code = 模组代码
+mod_files = 模组文件
+mod_preview = 模组预览
+mod_reference = 模组参考
+object_list = 物体列表
+polygons = 多边形
+problems = 问题
+properties = 属性
+quest_pictures = 探险图片
+script = 脚本
+script_reference = 脚本参考
+session = 会话
+tool_options = 工具选项
+waypoints = 路径点
+
+[game.chat]
+team = 队伍
+
+[game.cursor]
+grab = 抓取
+identify = 鉴定
+pickup = 拾取
+repair = 修理
+shopkeeper = 店主
+talk = 交谈
+use = 使用
+
+[game.data]
+hosting_other = 此处已在主持另一个游戏
+
+[game.edit_session]
+asked_rights = 已向房主请求编辑权限。
+
+[game.join]
+couldnt_join = 无法加入 {host}
+couldnt_join_log = 无法加入 {host}（见 noxcore-log.txt）
+couldnt_join_why = 无法加入 {host}：{why}
+left = 已离开 {host}
+needs_password = 无法加入 {host}：需要密码
+packs_differ = 无法加入 {host}：它的内容包（{packs}）添加了物体类型，而你的内容包添加了其他类型。请在模组文件夹中安装相同的内容包后再加入。
+packs_missing = 无法加入 {host}：它的内容包（{packs}）添加了物体类型。请在模组文件夹中安装相同的内容包后再加入。
+wrong_password = 无法加入 {host}：密码错误
+
+[game.leaving]
+notice[other] = 正在离开游戏：服务器没有响应。\n\n最多等待 20 秒让它确认……\n\n还剩 {n} 秒
+
+[game.load_failed]
+error_other = {error}\n\n游戏文件夹：{folder}\n在通常的安装位置未找到 Nox。请用 --game-dir（或设置 NOX_DATA）指定包含 GAME.EXE 和 thing.bin 的文件夹。
+error_windows = {error}\n\n游戏文件夹：{folder}\n请把 noxcore.exe（连同其文件）放进你的 Nox 文件夹，即包含 GAME.EXE 和 thing.bin 的文件夹，或用 --game-dir（或设置 NOX_DATA）指定该文件夹。
+no_game = 未找到 Nox。\n\n请把 noxcore.exe（连同其文件）放进你的 Nox 文件夹，即包含 GAME.EXE 和 thing.bin 的文件夹，或用 --game-dir（或设置 NOX_DATA）指定该文件夹。
+title = NoX Core：载入失败
+
+[game.map_vote]
+drawing = 正在绘制……
+failed = 投票失败
+next_map = 下一张地图：{map}
+no_votes = 没有投票：地图轮换继续
+not_here = 不在这台电脑上
+time_left = 还剩 {n} s - 单击一张地图，或在聊天中输入其编号
+title_called = 地图投票：多数同意则立即更换地图
+title_next = 投票选择下一张地图
+votes[other] = {n} 票
+
+[game.pad.button]
+bottom = 下方按键
+circle = 圆圈
+cross = 叉
+dpad_down = 方向键下
+dpad_left = 方向键左
+dpad_right = 方向键右
+dpad_up = 方向键上
+left = 左侧按键
+right = 右侧按键
+square = 方块
+top = 上方按键
+triangle = 三角
+
+[game.pad.prompt]
+cancel = 取消
+move = 移动
+pickup = 拾取
+place = 放置
+remove = 移除
+talk = 交谈
+trade = 交易
+use = 使用
+
+[game.quit_menu]
+vote_map = 投票换图
+
+[game.save]
+failed = 无法保存游戏。
+
+[game.screenshot]
+failed = 截图：无法写入 {path}
+saved = 截图：{path}
+
+[hud.quickbar]
+spell_set = 法术组 {n}
+trap_set = 陷阱组 {n}
+
+[input]
+noxcore_section = NoX Core
+replay_keep = 保留本局录像
+
+[input_mode]
+controller = 手柄
+later = 已连接游戏手柄：打开游戏菜单即可选择它。
+mouse = 鼠标和键盘
+text = 已连接游戏手柄。你想用哪种方式游玩？
+title = 游戏手柄
+
+[item.name]
+book = {book_of}{title}
+lore_scroll = {creature}{lore_scroll}
+order = [{material}][{quality}][{enchant}[与{enchant2}]之]{item}
+
+[lobby.browser]
+ping_failed = 无法 ping {to}：{error}
+udp_error = UDP：{error}
+xwis_closed_early = XWIS：连接过早关闭
+xwis_error = XWIS：{error}
+xwis_games = XWIS：{n} 个游戏
+xwis_logging_in = XWIS：正在以 {nick} 登录
+xwis_timed_out = XWIS：超时
+
+[lobby.login]
+go_tip = 登录 XWIS（新名称会用此密码创建新账号）
+help = 用你的 XWIS 账号登录。新名称会成为你的账号，密码就是你输入的密码；在 xwis.net 注册过的名称，请使用 xwis.net/ga 上的游戏密码。“跳过登录”则不使用名称游玩（你主持的游戏会以自动生成的名称列出）。
+skip = 跳过登录
+skip_tip = 不使用登录名进入游戏列表（你主持的游戏会以自动生成的名称在 XWIS 上列出）
+
+[lobby.xwis]
+cant_connect = 无法连接到 {name}
+cant_connect_why = 无法连接到 {name}：{error}
+cant_reach = 无法访问 XWIS（{why}）
+cant_resolve = 无法解析 {name}
+chat_unresolved = {name}：它给出的聊天服务器 {chat} 无法解析
+closed_before_list_end = {name}：它在列表结束前关闭了连接
+connecting_straight = XWIS：正在直接连接到 {name}
+failed_all = XWIS：失败（{why}），已没有可尝试的服务器
+failed_asking = XWIS：失败（{why}），正在询问 servserv {name}
+gave_chat_server = XWIS：{name} 给出了聊天服务器 {chat}
+lost_connection = 与 {name} 的连接已断开
+no_answer_ms = {name}：{n} ms 内无响应
+no_answer_s = {name}：{n} s 内无响应
+no_chat_server = {name}：它没有列出聊天服务器
+no_chat_server_language = {name}：它没有列出适用于游戏语言的聊天服务器
+not_open = {name}：{n} s 内未打开
+servserv_failed = XWIS：servserv 失败（{why}），改用 {name}
+skipped = XWIS：已跳过 {name}（刚刚询问过该地址）
+
+[menus.browser]
+cannot_read_saved = 无法读取保存的服务器：{error}
+closed_mark = \s（已关闭）
+col_from = 来源
+col_map = 地图
+col_mode = 模式
+col_name = 名称
+col_ping = 延迟
+col_players = 玩家
+from_list = 列表
+from_saved = 已保存
+keys_hint = \s    Enter / 双击：加入     R：刷新     Esc：退出
+list_and = \s和\s
+list_comma = 、\s
+noxcore_only_mark = \s（仅限 NoX Core）
+ping_ms = {ms} ms
+place_lan = 局域网
+place_server_list = 你的服务器列表
+refresh_to_retry = {status}。刷新以重试。
+searching = 正在搜索……
+searching_places = 正在搜索{places}……
+server_count = {n} 个服务器
+status_checking = 正在检查……
+status_no_response = 无响应
+status_not_found = 未找到地址
+status_online = 在线
+title = Nox 游戏
+update_needed_mark = \s（需要更新）
+
+[menus.browser.mode]
+arena = 竞技场
+chat = 聊天
+coop = 合作
+ctf = 夺旗
+custom = 自定义
+elimination = 淘汰赛
+flagball = 旗球
+kotr = 王国之王
+quest = 探险
+
+[menus.characters]
+coop_own = 游戏自带的战役
+coop_place = 合作 · {campaign}
+last_played = 上次游玩：{places}
+only = 仅限{place}
+place_note = {place} · {note}
+show_all = 显示全部
+
+[menus.common]
+cancel = 取消
+close = 关闭
+wip_suffix = \s- 开发中
+
+[menus.dialog]
+client_too_old = 你的 NoX Core 版本太旧，无法加入此游戏。
+
+[menus.host_listing]
+note_lan_only = 只有你局域网中的玩家能看到此会话：它没有在线列出，因为{why}。要在线列出，请返回主菜单，选择“联机 > Westwood Online”并登录，然后重新主持。
+note_unlisted = 未列出：本地会话（通过地址加入）。
+note_xwis = 已在线（XWIS）列为 {nick} 的游戏，并在你的局域网中列出。你网络之外的玩家需要把 UDP 端口 18590 转发到这台电脑（UPnP 会尝试映射它）。
+why_no_xwis = 此处已关闭 XWIS（--no-xwis）
+why_not_logged_in = 你没有登录 XWIS（联机 > 网络），而 XWIS 按房主的登录名列出游戏
+
+[menus.main]
+game_modes = 游戏模式
+
+[menus.modes]
+built_in_name = {name}（内置）
+campaign_mark_row = {mode}：{description}
+campaign_own = 游戏自带
+campaign_row = {campaign}，与好友一起。
+campaign_settings_heading = {name} 设置：{campaign}
+col_description = 描述
+col_levels = 关卡
+col_mode = 模式
+col_players = 玩家
+col_stock_clients = 原版客户端
+didnt_load_heading = {name} 未能载入
+didnt_load_row = 未能载入：{why}
+editor_about_hosted = 地图编辑器：地图、可编辑的人员和沙盒在选择角色之后的会话对话框中设置。
+editor_about_local = 地图编辑器：你自己的地图，在这台电脑上。通过其“文件 > 主持会话”可与他人共享。
+editor_description_hosted = 与他人一起制作地图。
+editor_description_local = 制作和编辑你自己的地图。
+editor_name = 地图编辑器
+first_options = （前 {n} 个）
+host = 主持
+levels_generated = 生成
+levels_map_files = 地图文件
+no = 否
+no_settings = {name}：此处没有可选的设置。
+open_mods_folder = 打开模组文件夹
+option_off = 关
+option_on = 开
+quest_about = 探险：游戏自带的模式。其设置一如既往在游戏中选择。
+quest_description = 原版探险，一关接一关。
+quest_name = 探险
+refresh = 刷新
+settings_heading = {name} 设置
+start = 开始
+yes = 是
+
+[menus.replays]
+button = 录像
+confirm_delete = 删除这个录像吗？删除后无法恢复。
+delete = 删除
+keep = 保留
+kept_mark = 已保留
+more_maps[other] = +{n}张地图
+newer = 由更新版本的 NoX Core 录制
+none = 还没有录像：在选项（更多）中打开“录制游戏”。
+players[other] = {n}名玩家
+recorded_with = 录制版本：{build}
+source_build = 源码构建版
+title = 录像
+unkeep = 不再保留
+unreadable = 此版本无法读取的录像
+watch = 观看
+
+[menus.restore]
+button = 恢复备份...
+confirm = 用这份副本替换存档吗？当前的存档会先保存为一份副本。
+deleted = 已删除的角色
+failed = 无法恢复该副本。存档保持原样。
+label = 恢复备份
+level = {level} 级
+restore = 恢复
+slot = 存档 {slot}
+
+[menus.save_failed]
+body = 请检查你的存档文件夹是否可写且有剩余空间。详情见日志。
+title = 保存失败
+
+[menus.servers]
+add = 添加
+add_remove = 添加/移除
+add_remove_tip = 添加或移除保存的服务器地址
+added = 已添加服务器。
+address_not_found_refresh = 未找到地址。刷新以重试。
+address_tip = 主机名或 IPv4 地址，可选 :端口（默认 18590）
+address_too_long = 地址过长。请粘贴主机名或 IPv4 地址，可附带端口。
+already_saved = 已保存过。
+bad_address = 请输入主机名或 IPv4 地址；可选端口：1-65535。
+confirm_add = 添加此服务器？
+confirm_remove = 移除保存的地址？
+dialog_title = 添加/移除服务器
+host_custom = 自定义主持
+info_saved_server = 已保存的服务器
+info_server = 服务器
+no_saved = 没有保存的地址
+read_failed = 无法读取 servers.txt。请关闭后重试。
+remove = 移除
+removed = 已移除保存的地址。
+select_saved = 选择保存的地址
+write_failed = 无法修改 servers.txt。请检查它是否可写，然后重试。
+
+[menus.solo]
+campaign_line = 战役：{campaign}
+
+[mode_ui]
+hotkey_no_button = {button} 不是按钮
+hotkey_no_key = {key} 不是按键
+hotkey_other = 快捷键“{title}”
+hotkey_refused = {mod}：快捷键“{title}”未绑定：{why}。请在选项的输入设置中为它指定按键。
+hotkey_taken = {key} 已被{user}占用
+hotkey_user_game = 游戏
+hotkey_user_macro = 聊天宏
+hotkey_user_modifier = 修饰键
+hotkey_user_strip = 技能栏
+
+[modes.coop]
+campaign = 战役
+class_conjurer = 召唤师
+class_warrior = 战士
+class_wizard = 巫师
+description = 剧情战役，与好友一起。
+difficulty = 难度
+difficulty_easy = 简单
+difficulty_hard = 困难
+difficulty_nightmare = 噩梦
+difficulty_normal = 普通
+name = 合作战役
+
+[modes.coop.chapter]
+waiting = 正在等待 {of} 人中的 {n} 人看完章节画面。
+waiting_host = 正在等待 {of} 人中的 {n} 人看完章节画面（输入 ?skip 继续）
+
+[modes.coop.class]
+conjurer = 召唤师
+warrior = 战士
+wizard = 巫师
+
+[modes.coop.join]
+class_only = 此合作战役仅限{class}角色。
+class_refused = 此合作战役不接受你职业的角色。
+
+[modes.delve]
+description = 无尽的生成关卡，一路杀出重围。
+
+[modes.delve.blessing]
+held = 你已拥有：{n}
+subtitle = 选择一项祝福，在本次探险的剩余部分生效
+title = 祭坛的祝福
+
+[modes.delve.campfire]
+spell_number = 法术 {n}
+subtitle = 免费强化一个法术：此营火只能用一次
+title = 营火的温暖
+
+[modes.delve.map]
+act = 第 {n} 幕：{biome}
+act_left = 第 {n} 幕：{biome} - 左门
+act_right = 第 {n} 幕：{biome} - 右门
+biome_freezing = {biome}（严寒刺骨：减速）
+biome_scorching = {biome}（酷热灼人：灼烧）
+button = 地图
+left_gate = 左门 - 第 {n} 幕
+record = 纪录：深度 {depth}
+record_beaten = 纪录：深度 {depth} - 已打破！
+right_gate = 右门 - 第 {n} 幕
+title = 深渊探险 - 深度 {depth}
+
+[modes.delve.mystery]
+champion = 勇士
+obelisk = 方尖碑
+purse = 钱袋
+shrine = 神龛
+skirmish = 小规模战斗
+stash = 藏宝处
+
+[modes.delve.objective]
+done = 额外目标完成：{objective}
+lost = 额外目标失败：{objective}
+open = 额外目标：{objective}
+
+[modes.delve.records]
+button = 排行
+class_conjurer = 召唤师
+class_multiclass = 多职业
+class_warrior = 战士
+class_wizard = 巫师
+full_leaderboard = 完整排行榜见 noxhub.net
+member = {name}（{class}）
+row = {rank}.  深度 {depth}  （第 {act} 幕）
+title = 最深的探险
+
+[modes.delve.room]
+blessing = 祝福
+campfire = 营火
+elite = 精英
+fight = 战斗
+guardian = 守护者
+mystery = 神秘事件
+shop = 商店
+
+[modes.tide]
+description = 在无尽的亡灵狂潮中存活下来。
+
+[modes.tide.ask]
+cancel = 取消
+hint = 单击一项，或按 1-4（Enter：选择标记的那项）。这里的所有人都会一同前往。
+row = {n}.  {difficulty}
+row_set = {n}.  {difficulty}   （当前设置）
+title = 以哪种难度开始这一轮？
+
+[modes.tide.cards]
+hint = 单击一项，或按 1-{n}   （{s} s 后自动选择第一项）
+level_up = 等级 {from} > {to}
+new = 新！
+new_weapon = 新武器！
+nothing_left = 已无可学
+title = 升到 {n} 级！  选择一项
+
+[modes.tide.game_over]
+question = 你已退出这一轮。确定：观看其他人直到结束。退出：离开游戏。
+title = 狂潮吞没了你
+
+[modes.tide.pick]
+heal = 治疗
+heal_text = 恢复全部生命值。
+
+[modes.tide.results]
+dawn_breaks = 黎明破晓！
+elites[other] = 击杀 {n} 个精英
+fell = 在 {time} 倒下
+guardian_falls = 守护者倒下了！
+guardian_never_came = 夜之守护者始终没有出现
+guardian_slain = 夜之守护者已被击杀
+guardian_slain_named = 夜之守护者已被击杀（{name}）
+guardian_stands = 夜之守护者仍屹立不倒
+guardian_stands_named = 夜之守护者仍屹立不倒（{name}）
+level = 等级
+line = {lasted}   {elites}
+line_stage = 第 {stage} 阶段   {lasted}   {elites}
+ok = 确定
+player = 玩家
+slain = 击杀
+survived = 存活了 {time}
+tide_takes_all = 狂潮吞没了所有人
+weapons = 武器
+
+[modes.tide.strip]
+guardian_and_dawn = 守护者出现于 {time}   黎明于 {dawn}
+guardian_at_dawn = 夜之守护者将在黎明时分到来，{time}
+guardian_slain = 守护者已被击杀：前往新的土地
+guardian_walks_dawn = 夜之守护者出没了！   黎明于 {dawn}
+guardian_walks_slay = 夜之守护者出没了！击杀它才能继续前进。
+level = 等级 {n}
+slain = 击杀 {n}
+stage = 第 {n} 阶段
+
+[options]
+controller = 手柄
+interface_size = HUD x{size}
+language = 语言
+language_restart = 重启后生效
+mouse_speed = 鼠标 x{speed}
+mouse_speed_3d = 3D 鼠标 x{speed}
+text_size = 文字 x{size}
+
+[options.display]
+fullscreen = 全屏
+fullscreen_windowed = 全屏窗口
+windowed = 窗口化
+
+[options.label]
+display = 显示
+smoothing = 平滑
+weather = 天气效果
+
+[options.smoothing]
+match_server = 跟随服务器
+movement = 平滑移动
+network = 平滑网络
+off = 关
+
+[options.switch]
+bloom = 泛光
+colour_blind = 色盲配色
+exact_maths = 原版精确运算
+frame_rate = 帧率
+hd_images = 使用高清图像
+hd_spell_fx = 高清特效
+kill_feed = 击杀信息
+mouse_accel = Windows 鼠标加速
+original_fonts = 原版风格字体
+pixel_light = 逐像素光照
+record_games = 录制游戏
+smooth_fx = 平滑法术特效
+subtitles = 字幕
+update_check = 检查更新
+vsync = 垂直同步
+
+[options.tab]
+general = 常规
+more = 更多
+
+[options.tip]
+bloom = 明亮的特效和光源周围出现柔和的光晕。\n+ 法术和火焰看起来更明亮。\n- 显卡负担略有增加。
+colour_blind = 队伍颜色（名字、地图标记、旗帜和\n队伍生物头顶的圆点）以及地图上的友方和\n敌方圆点，改用红绿色盲和\n蓝黄色盲也能分辨的颜色。\n只影响你的屏幕：其他玩家看到他们自己的颜色。
+display = 游戏的显示方式：窗口、以无边框窗口\n填满屏幕，或全屏。
+display_fullscreen = 全屏：屏幕由游戏独占，使用你桌面的\n分辨率和刷新率。\n+ 延迟最低。\n- Alt+Tab 会切换屏幕的显示模式。
+display_fullscreen_windowed = 全屏窗口：与屏幕同样大小的无边框窗口。\n+ Alt+Tab 立即切换。\n- 桌面合成器保持开启。
+display_windowed = 窗口化：可以移动和调整大小的窗口。
+exact_maths = 完全按照原版游戏的方式对游戏的运算取整。\n关闭时，护甲减免后的伤害、药水治疗量、负重、\n经验和磨损偶尔会相差一点，\n移动、投射物路径和视野边缘也会有极细微的差别。\n+ 适合想要原版精确行为的\n  战役和地图脚本玩家。\n适用于你主持的游戏以及单人或战役游玩，不适用于你加入的游戏。\n从下一局游戏开始生效。
+frame_rate = 右上角显示帧率和帧时间\n（开启平滑移动时还显示其延迟）。
+hd_images = 在高清图像包（video_hd.nxp）提供的地方使用其中的图像。\n- 没有图像包时为灰色不可用。
+hd_spell_fx = 用重新绘制的法术代替原版的精灵图：\n毒云呈现为柔和翻涌的云雾，力场\n呈现为玻璃屏障，在你的屏幕分辨率下保持平滑。\n水面在原版的浑浊底色上呈现为流动的表面，\n有东西涉水时泛起涟漪，落水时溅起水花。\n+ 任何缩放下都有细致的法术效果和水面。\n- 关闭：使用原版的精灵图和水面。\n火花、射线和光晕属于“平滑法术特效”（在“常规”页）。
+interface_size = 放大游戏的 HUD 和窗口（状态条、物品栏、\n法术书、商店和对话框），以原版最小画面\n仍能放进你的窗口为限，不会被裁掉。\n菜单已经填满窗口。
+kill_feed = 谁用什么杀死了谁，像原版一样在屏幕顶部\n居中显示几秒钟。\n关闭：只在控制台中显示。
+language = NoX Core 和游戏文本的语言，\n下次启动时生效。
+mouse_accel = 对鼠标的原始移动应用 Windows 的指针速度和加速\n（提高指针精确度）。\n关闭：只使用原始移动，每个计数对应一个游戏像素，\n与原版的读取方式相同（鼠标 x1.00 时）。
+mouse_speed = 光标移动的速度：x0.25 到 x3。在 x1.00 时，鼠标每个计数\n让光标在游戏画面上移动一个像素，\n与原版相同。游戏获得焦点时，光标会\n留在窗口内，与原版相同。
+original_fonts = 用 Nox 风格的字体显示游戏文本：原版的字形，\n开启“使用高清图像”时平滑绘制。\n关闭：使用书籍字体 Caudex，缺少的字符由 Noto Sans 补充。
+pixel_light = 光照逐像素平滑着色。\n+ 光照平滑，没有块状边缘。\n- 关闭：使用原版较粗的光照网格。
+record_games = 把你玩的每局游戏（单人、主持或加入的）\n录制为录像，可在“多人”>“录像”中重看。\n录像文件夹保留最近 20 个；在那里标记“保留”\n（或在游戏中按 F8）即可永久保留。\n录像显示游戏发送给你的内容：包括聊天。
+smooth_fx = 火花、射线、光晕、线条和点在你的屏幕分辨率下\n平滑绘制，烟雾爆炸呈现为柔和的尘雾。\n+ 火花、射线和光晕更清晰。\n- 关闭：使用原版的像素形状。\n毒云和力场属于“高清特效”\n（在“更多”页）。
+smoothing = 服务器每秒 30 次更新之间的移动如何绘制。\n关闭：按服务器每秒 30 步绘制，帧率为你的帧率。\n平滑移动：每一步分摊到两次更新之间的各帧。\n平滑网络：所有内容都在更新之间插值绘制（增加延迟）。\n跟随服务器：跟随服务器更新；单人游戏中通常为 60 FPS。
+smoothing_match_server = 跟随服务器：单人游戏中通常锁定为 60 FPS。\n不插值。服务器更新到达时绘制，\n包括额外的移动更新（每秒 30-120 次）。\n菜单使用其正常帧率。
+smoothing_movement = 平滑移动：服务器移动某物时，它会在一次更新\n（约 33 ms）内平滑滑动过去，而不是瞬间跳过去。\n+ 任何帧率下都平滑，且从不超出服务器给出的位置。\n- 平均约落后 17 ms（最多一次更新）。
+smoothing_network = 平滑网络：你看到的一切都在服务器的\n两次更新之间平滑绘制。\n+ 画面最平滑：最适合角色扮演、视频录制\n  和娱乐服务器。\n- 所有内容约延迟 50 ms 显示（随你的\n连接调整），再加上你的网络延迟：攻击移动目标时要提前预判。
+smoothing_off = 关闭：一切都绘制在服务器最后给出的位置，\n按服务器每秒 30 步，不增加任何延迟。\n- 高于 30 FPS 时步进可能显得不均匀。
+subtitles = 剧情台词说出时显示在屏幕底部，\n前提是没有对话框或聊天气泡\n已经显示它们。使用你的语言。
+tab_general = 日常设置。
+tab_more = 很少更改的设置：视线的柔和边缘、\n物体淡出、HUD、帧率计数器、高清特效、\n你主持的游戏的原版精确运算、\n天气效果、原版风格字体，以及\n辅助功能：色盲配色、字幕\n以及界面和文字大小。
+text_size = 放大世界上方的文字：名字和聊天气泡、\n中间的消息、击杀信息、控制台、\n工具提示和字幕。窗口自身的文字\n随界面大小一起放大。
+update_check = 启动时向 NoX Core 网站询问是否有新版本\n（或更新的高清图像），并提供更新。\n除非你同意，否则不会下载任何内容。\n- 在没有正式版 updateloc.txt 的构建中显示为灰色。
+vsync = 每帧等待屏幕刷新。\n+ 没有画面撕裂。\n- 最多增加一次刷新的延迟。\n关闭：电脑能绘制多少帧就绘制多少帧。
+weather = 模组的游戏开启的雨、雪、风暴和风，\n绘制在世界之上（它们从不改变游戏）。\n- 没有 GPU 渲染器时为灰色不可用。
+weather_off = 关闭：不绘制天气。
+weather_on = 开启：按模组设置显示天气，风暴中\n有闪电闪光。
+weather_reduced = 减弱：雨滴和雪花更少，闪电柔和、\n不闪烁。\n+ 对低端显卡和眼睛更友好。
+
+[options.weather]
+off = 关
+on = 开
+reduced = 减弱
+
+[osk.hint]
+caps = 大写锁定
+close = 关闭
+delete = 删除
+enter = 确认
+quick = 快捷聊天
+shift = Shift
+space = 空格
+type = 输入
+
+[osk.key]
+close = 关闭
+delete = 删除
+enter = Enter
+quick = 快捷
+shift = Shift
+space = 空格
+
+[osk.quick]
+follow = 跟我来！
+gg = gg
+help = 救命！
+hi = 你好！
+laugh = （大笑）
+luck = 祝你好运！
+nice = 干得漂亮！
+ok = 好的
+point = （指向）
+sorry = 抱歉！
+taunt = （嘲讽）
+thanks = 谢谢！
+title = 快捷聊天
+wait = 等一下！
+
+[replay]
+chat_hidden = 聊天已隐藏
+chat_shown = 聊天已显示
+follow_camera = 镜头跟随玩家
+following = 正在跟随 {name}
+free_camera = 自由镜头：W A S D 或右键移动
+free_camera_short = 自由镜头
+kept = 本局录像将被保留。
+keys = 空格 暂停 - 左 / 右 5 秒（Shift 30 秒）- [ ] 速度 - C 聊天 - H HUD - B 进度条 - F 自由镜头 - Tab 玩家 - Esc 离开
+muted = （无声音）
+not_recording = 本局游戏没有在录制（选项，更多：录制游戏）。
+pad_leave = {button} 离开
+paused = 已暂停
+playing = 播放中
+speed = 速度 {speed}
+title = 录像：{player}，地图 {map}
+
+[replay.refused]
+empty = 这个录像是空的。
+map = 这个录像需要地图 {map}（CRC {crc}），但它没有安装。
+newer = 这个录像由更新版本的 NoX Core 录制。请更新 NoX Core 后观看。
+types = 这个录像录制时使用的内容包添加了与你不同的物体类型。请在模组文件夹中安装相同的内容包后观看。
+unreadable = 这个文件不是此版本能读取的录像。
+
+[script]
+memory_tricks = {map} 使用了原版游戏的内存技巧，NoX Core 不会运行它们。请寻找它的 NoX Core 版本。
+
+[server]
+stock_refusal = 本游戏使用 NoX Core 游戏模式。请到 noxhub.net 获取 NoX Core
+
+[server.bots]
+all_leave = 全部离开
+all_leave_tip = 所有机器人离开
+conjurers = 召唤师
+difficulty = 难度
+in_game = 游戏中：{in} / {wanted}（最多 {most}）
+one_fewer = 减少一个
+one_more = 增加一个
+state_dead = 已死亡
+state_downloading_map = 正在下载地图
+state_joining = 正在加入
+state_leaving = 正在离开
+state_playing = 游戏中
+state_waiting_map = 正在等待地图
+state_watching = 观战中
+tab = 机器人
+tab_tip = 由本游戏自行运行的机器人，可与之并肩作战或对战
+tier_easy = 简单
+tier_from_tip = 机器人的最低难度：单击切换到下一档
+tier_hard = 困难
+tier_medium = 中等
+tier_to = 至
+tier_to_tip = 机器人的最高难度：单击切换到下一档
+title = 本游戏运行的机器人：
+warriors = 战士
+wizards = 巫师
+
+[server.common]
+not_in_campaign = 不在{campaign}游戏中
+
+[server.game]
+coop_hint = 合作：设置名称和访问权限，然后单击“确定”
+
+[server.general]
+map_vote = 地图投票
+map_vote_tip = 比赛结束时，玩家投票选择下一张地图（NoX Core 玩家单击地图图片，其他玩家说出编号），任何人都可以发起投票（NoX Core 玩家使用游戏内菜单的“投票换图”，其他玩家说“?MapVote”），每 5 分钟一次（超过半数同意即更换地图）。
+update_rate = 更新频率
+update_rate_hz = {rate} Hz
+update_rate_tip = NoX Core 玩家获取角色和法术位置的频率：60-120 Hz 时更平滑。游戏本身以及使用原版游戏的玩家保持 30。
+
+[server.hosting]
+forward_port = 你网络之外的玩家可能无法加入：请在路由器上把 UDP 端口 {port} 转发到这台电脑（UPnP：{detail}）。
+port_moved = 端口 {asked} 在这台电脑上已被占用（其他游戏或服务器）：本游戏使用端口 {port}。
+
+[server.upnp]
+double_nat = 路由器位于另一层 NAT 之后（其地址 {address}）
+no_router = 未找到 UPnP 路由器
+not_connected = UPnP 路由器未连接
+refused = 路由器拒绝了映射（{why}）
+
+[update]
+checking = 正在检查更新
+download = 下载
+downloading = 正在下载 {name}：\n{done} / {total} MB（{percent}%）
+failed = 更新未能完成：{why}\n\nNoX Core 保持原样。
+hd = 有新的高清图像：{new}（{size} MB）。\n\n现在下载吗？它们将在下次启动时使用。
+hd_failed = 高清图像下载失败：{why}\n\n已保留你现有的图像。
+hd_ready = 新的高清图像已准备就绪，将在下次启动时使用。\n\n现在重新启动吗？
+installing = 正在放置新文件...
+later = 稍后
+no_space = 磁盘可用空间不足（需要 {size} MB）
+now = 立即更新
+program = 有更新版本的 NoX Core：{new}（当前为 {old}）。\n\n现在更新吗？下载并校验后 NoX Core 会重新启动。你的存档、设置、高清图像和你自己的模组都保持不变。
+restart = 立即重启
+restarting = 已更新。NoX Core 正在重新启动...
+skip = 跳过
+stopping = 正在停止...
+title = 更新
+title_available = 有可用更新
+title_hd = 高清图像
+unpacking = 正在解包 {name}：{done} MB
