@@ -1,0 +1,61 @@
+--- a/cmake/NoxDependencies.cmake
++++ b/cmake/NoxDependencies.cmake
+@@ -127,8 +127,13 @@
+ 
+ if(NOX_BUILD_SDL)
+     # Static SDL so noxcore.exe runs without a DLL next to it.
+-    set(SDL_SHARED OFF CACHE BOOL "" FORCE)
+-    set(SDL_STATIC ON CACHE BOOL "" FORCE)
++    if(ANDROID)
++        set(SDL_SHARED ON CACHE BOOL "" FORCE)
++        set(SDL_STATIC OFF CACHE BOOL "" FORCE)
++    else()
++        set(SDL_SHARED OFF CACHE BOOL "" FORCE)
++        set(SDL_STATIC ON CACHE BOOL "" FORCE)
++    endif()
+     set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
+     FetchContent_Declare(SDL3
+         URL https://github.com/libsdl-org/SDL/releases/download/release-3.4.16/SDL3-3.4.16.tar.gz
+--- a/noxsdl/CMakeLists.txt
++++ b/noxsdl/CMakeLists.txt
+@@ -35,7 +35,7 @@
+ 
+ # noxsdl: thin 2D front end on top of noxcore. A GUI program on Windows (WIN32: SDL_main.h gives
+ # it its WinMain), so no console window opens; -cmd gives the log one (src/log_output.hpp).
+-add_executable(noxsdl WIN32
++set(NOXSDL_SOURCES
+     src/app.cpp
+     src/app_settings.cpp
+     src/audio.cpp
+@@ -207,6 +207,11 @@
+     src/view3d_app.cpp
+     src/weather.cpp
+ )
++if(ANDROID)
++    add_library(noxsdl SHARED ${NOXSDL_SOURCES} src/android_save_info.cpp)
++else()
++    add_executable(noxsdl WIN32 ${NOXSDL_SOURCES})
++endif()
+ # The program is noxcore.exe (Linux: noxcore); the target keeps its name, noxsdl, for the build
+ # commands. No clash with the library target noxcore: its noxcore.lib / .a is built in noxcore/,
+ # not beside the exe, and its compile PDB stays in its own CMakeFiles folder.
+--- a/noxsdl/src/backend_hooks.hpp
++++ b/noxsdl/src/backend_hooks.hpp
+@@ -17,6 +17,17 @@
+ /// Positive content bounds in output pixels; nullopt keeps the full output.
+ /// Called on the window render target, with the default viewport and scale.
+ std::optional<SDL_Rect> usableRenderArea(SDL_Renderer* renderer);
++#elif defined(SDL_PLATFORM_ANDROID)
++inline const std::filesystem::path& settingsDirectory(const std::filesystem::path&) {
++    static const auto path = std::filesystem::path(SDL_GetAndroidInternalStoragePath()) / "user";
++    return path;
++}
++inline SDL_WindowFlags additionalWindowFlags() { return SDL_WINDOW_FULLSCREEN; }
++inline std::optional<SDL_Rect> usableRenderArea(SDL_Renderer* renderer) {
++    SDL_Rect bounds;
++    if (SDL_GetRenderSafeArea(renderer, &bounds)) return bounds;
++    return std::nullopt;
++}
+ #else
+ inline const std::filesystem::path& settingsDirectory(const std::filesystem::path& gameDir) { return gameDir; }
+ inline SDL_WindowFlags additionalWindowFlags() { return 0; }

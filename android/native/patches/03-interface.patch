@@ -1,0 +1,541 @@
+--- a/noxsdl/src/centred_messages.cpp
++++ b/noxsdl/src/centred_messages.cpp
+@@ -1,5 +1,8 @@
+ // The centred messages (centred_messages.hpp): three slots, the newest drawn lowest.
+ #include "centred_messages.hpp"
++#if defined(SDL_PLATFORM_ANDROID)
++#include "android_ui_zoom.hpp"
++#endif
+ 
+ #include <algorithm>
+ #include <cmath>
+@@ -53,6 +56,29 @@
+         if (s.until < frame) {
+             return;
+         }
++#if defined(SDL_PLATFORM_ANDROID)
++        float maxWidth = std::max(1.0f, std::min(view.w, static_cast<float>(screenWidth)) * 0.8f);
++        if (android::messageWidth > 0.0f) maxWidth = std::min(maxWidth, android::messageWidth);
++        const auto lines = font->wrap(s.text, size, maxWidth);
++        if (android::messageCeiling > 0.0f) {
++            y = std::min(y, android::messageCeiling - lineHeight - std::round(6 * scale));
++        }
++        y -= lineHeight * static_cast<float>(lines.empty() ? 0 : lines.size() - 1);
++        y = std::max(y, view.y);
++        const float bottom = std::min(view.y + view.h, y + lineHeight * static_cast<float>(lines.size()));
++        float lineY = y;
++        for (const auto& line : lines) {
++            if (lineY + lineHeight > bottom + 0.5f) break;
++            const float x = std::max(0.0f, (screenWidth - font->measure(line, size)) * 0.5f);
++            for (const float dx : {-shadow, shadow}) {
++                for (const float dy : {-shadow, shadow}) {
++                    font->draw(line, x + dx, lineY + dy, size, {0, 0, 0, 255});
++                }
++            }
++            font->draw(line, x, lineY, size, slotColour(s, n == 0));
++            lineY += lineHeight;
++        }
++#else
+         float w = font->measure(s.text, size);
+         // ((noxcpp) A line Options' Text Size makes wider than the screen drawn smaller, to fit.)
+         int fitted = size;
+@@ -67,6 +93,7 @@
+                        SDL_Color{0, 0, 0, 255});
+         }
+         font->draw(s.text, x, y, fitted, slotColour(s, n == 0));
++#endif
+         y -= lineHeight + std::round(4 * scale);
+         at = at == 0 ? 2 : at - 1;
+     }
+--- a/noxsdl/src/cinematics.cpp
++++ b/noxsdl/src/cinematics.cpp
+@@ -2,6 +2,9 @@
+ // and widescreen records, the chapter briefings and credits, the quest's screens, the in-game
+ // save / load menu with its message box, and the client's own .plr sections.
+ #include "cinematics.hpp"
++#if defined(SDL_PLATFORM_ANDROID)
++#include "android_save_rows.hpp"
++#endif
+ 
+ #include "campaign_line.hpp"
+ 
+@@ -1559,6 +1562,9 @@
+         dates->lines.push_back({nox::client::solo_saves::whenText(slot.info.time), c});
+         names->lines.push_back({campaignSaveLine(std::move(line), campaignTitle_), c}); // (noxcpp: a mod's campaign's title after it)
+     }
++#if defined(SDL_PLATFORM_ANDROID)
++    android::setupSaveRows(*lists, *dates, *names);
++#endif
+     const LoadMenuButtons buttons = loadMenuButtons(saved);
+     enable(loadMenu_, kCancel, buttons.cancel);
+     enable(loadMenu_, kLoad, buttons.load);
+--- a/noxsdl/src/gui.cpp
++++ b/noxsdl/src/gui.cpp
+@@ -1,5 +1,8 @@
+ // The window system's windows, painter, drawing and input (gui.hpp describes the design).
+ #include "gui.hpp"
++#if defined(SDL_PLATFORM_ANDROID)
++#include "android_ui_zoom.hpp"
++#endif
+ 
+ #include "gui_focus_frame.hpp"
+ 
+@@ -51,6 +54,22 @@
+         const auto [scale, x, y] = placement_(width, height);
+         return Painter(renderer, res_, scale, x, y);
+     }
++#if defined(SDL_PLATFORM_ANDROID)
++    if (android::interfaceZoom != 1.0f) {
++        const float base = std::min(width / 640.0f, height / 480.0f);
++        int halfWidth = 1, halfHeight = 1;
++        for (const auto& window : tops_) {
++            if (window->hidden()) continue;
++            const auto pos = window->screenPos();
++            halfWidth = std::max({halfWidth, 320 - pos.x, pos.x + window->rect.w - 320});
++            halfHeight = std::max({halfHeight, 240 - pos.y, pos.y + window->rect.h - 240});
++        }
++        const float fit = std::min(width / (2.0f * halfWidth), height / (2.0f * halfHeight));
++        const float scale = android::fittedZoom(base, fit, android::interfaceZoom);
++        return Painter(renderer, res_, scale, std::floor((width - 640 * scale) / 2),
++                       std::floor((height - 480 * scale) / 2));
++    }
++#endif
+     return Painter(renderer, res_, width, height);
+ }
+ 
+@@ -1138,7 +1157,15 @@
+         }
+         if (h && h->enabled() && h->type == WindowType::EntryField) {
+             setFocus(h); // an entry field takes the focus when clicked
+-        }
++#if defined(SDL_PLATFORM_ANDROID)
++            if (auto* window = SDL_GetWindowFromID(event.button.windowID)) SDL_StartTextInput(window);
++#endif
++        }
++#if defined(SDL_PLATFORM_ANDROID)
++        else if (auto* window = SDL_GetWindowFromID(event.button.windowID); window && SDL_TextInputActive(window)) {
++            SDL_StopTextInput(window);
++        }
++#endif
+         if (h && h->enabled() && (h->type == WindowType::VertSlider || h->type == WindowType::HorzSlider)) {
+             dragSlider(*h, at); // the thumb jumps to the mouse, and follows it while held
+         }
+--- a/noxsdl/src/hud.cpp
++++ b/noxsdl/src/hud.cpp
+@@ -1,5 +1,8 @@
+ // The HUD's layout, drawing, hit tests and tooltips (hud.hpp describes what it shows and where).
+ #include "hud.hpp"
++#if defined(SDL_PLATFORM_ANDROID)
++#include "android_ui_zoom.hpp"
++#endif
+ 
+ #include "accessibility.hpp"
+ #include "draw_box.hpp"
+@@ -176,8 +179,12 @@
+ {
+     // The game ran at 640 x 480 to 1024 x 768; bigger windows get it scaled up. (noxcpp) Options'
+     // Interface Size larger still, as far as a 640 x 480 screen's layout fits (accessibility.hpp).
++#if defined(SDL_PLATFORM_ANDROID)
++    return android::nativeHudScale(w, h);
++#else
+     const float base = std::max(1.0f, std::min(static_cast<float>(w) / 800.0f, static_cast<float>(h) / 600.0f));
+     return a11y::interfaceScale(base, w, h, a11y::current().interfaceSize);
++#endif
+ }
+ 
+ const nox::things::ImageDef* Hud::image(const std::string& name) const
+--- a/noxsdl/src/inventory.cpp
++++ b/noxsdl/src/inventory.cpp
+@@ -1239,6 +1239,33 @@
+     const float dy = d.pressed.y - py;
+     std::optional<int> cell;
+     DragEnd end = DragEnd::Panel;
++#if defined(SDL_PLATFORM_ANDROID)
++    if (!contains(x, y, w, h)) {
++        putBack(d, d.pad);
++        return true;
++    }
++    if (dx * dx + dy * dy < 100) {
++        if (nowMs - d.atMs >= 550 && askAmount_ && actions.drop) {
++            putBack(d, d.pad);
++            const auto& item = inv.at(d.netCode);
++            const auto drop = actions.drop;
++            const SDL_Point ground = toWorld(w * 0.5f, h * 0.5f);
++            askAmount_(text("guiinv.c:DropLabel"), item.typeId, item.modifiers, 1, {x, y},
++                       [drop, id = d.netCode, ground](int count) {
++                           if (count > 0) drop(id, ground.x, ground.y);
++                       });
++            touchItem_.reset();
++            return true;
++        }
++        if (nowMs - d.atMs < 333 && (touchItem_ != d.netCode || nowMs - touchItemAt_ > 450)) {
++            touchItem_ = d.netCode;
++            touchItemAt_ = nowMs;
++            putBack(d, d.pad);
++            return true;
++        }
++    }
++    touchItem_.reset();
++#endif
+     if (!contains(x, y, w, h)) {
+         end = DragEnd::Outside;
+     } else if (nowMs - d.atMs < 333 && dx * dx + dy * dy < 100) {
+--- a/noxsdl/src/inventory.hpp
++++ b/noxsdl/src/inventory.hpp
+@@ -354,6 +354,10 @@
+         }
+     }
+     std::optional<Drag> drag_;
++#if defined(SDL_PLATFORM_ANDROID)
++    std::optional<std::uint16_t> touchItem_;
++    std::uint32_t touchItemAt_ = 0;
++#endif
+     ShopMode shopMode_ = ShopMode::None;
+     std::function<void(std::uint16_t)> shopPick_;
+     std::function<bool()> swapPending_;
+--- a/noxsdl/src/menus.cpp
++++ b/noxsdl/src/menus.cpp
+@@ -1,6 +1,9 @@
+ // The front-end menus' screens and their window procedures (menus.hpp lists the screens and how
+ // they lead to one another); the XWIS chat lobby screen is in menus_wolchat.cpp.
+ #include "menus.hpp"
++#if defined(SDL_PLATFORM_ANDROID)
++#include "android_save_rows.hpp"
++#endif
+ 
+ #include "campaign_line.hpp"
+ #include "character_labels.hpp"
+@@ -1037,6 +1040,9 @@
+         dates->lines.push_back({saves::whenText(slot.info.time), c});
+         names->lines.push_back({campaignSaveLine(std::move(line), campaign), c}); // (noxcpp: a mod's campaign's title after it)
+     }
++#if defined(SDL_PLATFORM_ANDROID)
++    android::setupSaveRows(*lists, *dates, *names);
++#endif
+     if (const int newest = saves::latest(soloSlots_); newest != -1) {
+         lists->selectedLine = dates->selectedLine = names->selectedLine = newest;
+     }
+--- a/noxsdl/src/minimap.cpp
++++ b/noxsdl/src/minimap.cpp
+@@ -345,10 +345,17 @@
+     cam.x = static_cast<float>(w) / (2 * scale);
+     cam.y = static_cast<float>(h) / (2 * scale);
+     const float gameW = static_cast<float>(w) / scale;
++#if !defined(SDL_PLATFORM_ANDROID)
+     const float gameH = static_cast<float>(h) / scale;
++#endif
+     // A square a sixth of the screen's width, against its left edge, centred up and down.
+     const float size = std::floor(gameW / 6);
++#if defined(SDL_PLATFORM_ANDROID)
++    // Leave the lower-left playfield free for the touch thumbstick.
++    const float top = 8.0f;
++#else
+     const float top = std::floor((gameH - size) / 2);
++#endif
+ 
+     SDL_BlendMode blend = SDL_BLENDMODE_NONE;
+     SDL_GetRenderDrawBlendMode(renderer, &blend);
+--- a/noxsdl/src/options_window.cpp
++++ b/noxsdl/src/options_window.cpp
+@@ -642,6 +642,25 @@
+         optionsDef.children.push_back(std::move(pad));
+         optionsDef.children.push_back(std::move(art));
+     }
++#if defined(SDL_PLATFORM_ANDROID)
++    if (inGame) {
++        // Use the original close action with a larger, labelled touch target under the panels.
++        if (auto back = std::ranges::find(optionsDef.children, kClose, &nox::gui::WindowDef::id);
++            back != optionsDef.children.end()) {
++            optionsDef.height = 480;
++            back->x = 248;
++            back->y = 432;
++            back->width = 144;
++            back->height = 38;
++            back->status &= ~(st::Hidden | st::Image);
++            back->text = "OptsBack.wnd:Back";
++            back->enabledColor = {161, 124, 78};
++            back->hiliteColor = {240, 180, 42};
++            back->backgroundColor = {41, 31, 21};
++            back->selectedColor = {86, 63, 37};
++        }
++    }
++#endif
+     window_ = gui_.load(optionsDef, proc);
+     if (gui::Window* w = window_->find(kController)) {
+         w->text = NOX_TR("options.controller", "Controller");
+--- a/noxsdl/src/overlays.cpp
++++ b/noxsdl/src/overlays.cpp
+@@ -2,6 +2,9 @@
+ // feed, names and flag labels, the game-over banner, health bars, friend dots, damage numbers,
+ // chat bubbles and tooltips.
+ #include "app.hpp"
++#if defined(SDL_PLATFORM_ANDROID)
++#include "android_ui_zoom.hpp"
++#endif
+ #include "pad/pad_panels.hpp"
+ #include "pad/pad_play.hpp"
+ #include "player_art.hpp"
+@@ -1010,7 +1013,11 @@
+     const int w = app.camera.viewWidth;
+     const int h = app.camera.viewHeight;
+     const float s = Hud::scale(w, h);
++#if defined(SDL_PLATFORM_ANDROID)
++    const float t = android::screenTextScale(w, h);
++#else
+     const float t = s * a11y::textScale();
++#endif
+     const int size = app.font->lineSize(10, t);
+     const float lineH = std::round(app.font->lineHeight(size));
+     const std::vector<std::string> lines = app.font->wrap(text, size, view.w * 0.8f);
+@@ -1149,7 +1156,12 @@
+     const float base = below ? std::min(static_cast<float>(app.camera.viewWidth) / 640.0f,
+                                         static_cast<float>(app.camera.viewHeight) / 480.0f)
+                              : Hud::scale(app.camera.viewWidth, app.camera.viewHeight);
++#if defined(SDL_PLATFORM_ANDROID)
++    const float s = android::interfaceZoom != 1.0f
++        ? android::screenTextScale(app.camera.viewWidth, app.camera.viewHeight) : base * a11y::textScale();
++#else
+     const float s = base * a11y::textScale();
++#endif
+     const std::uint64_t now = SDL_GetTicks();
+     if (app.tooltipStepMs == 0 || now - app.tooltipStepMs > 1000) {
+         app.tooltipStepMs = now;
+@@ -1170,7 +1182,14 @@
+     std::vector<std::string> lines;
+     for (std::size_t from = 0;;) {
+         const auto nl = app.tooltip.find('\n', from);
+-        lines.push_back(app.tooltip.substr(from, nl == std::string::npos ? std::string::npos : nl - from));
++        const auto line = app.tooltip.substr(from, nl == std::string::npos ? std::string::npos : nl - from);
++#if defined(SDL_PLATFORM_ANDROID)
++        const auto wrapped = app.font->wrap(line, size, app.camera.viewWidth * 0.8f);
++        if (wrapped.empty()) lines.emplace_back();
++        else lines.insert(lines.end(), wrapped.begin(), wrapped.end());
++#else
++        lines.push_back(line);
++#endif
+         if (nl == std::string::npos) {
+             break;
+         }
+--- a/noxsdl/src/quit_menu.cpp
++++ b/noxsdl/src/quit_menu.cpp
+@@ -209,6 +209,13 @@
+     case kObserve:
+         return closeThen(&Callbacks::observe);
+     case kOptions:
++#if defined(SDL_PLATFORM_ANDROID)
++        if (solo_ && callbacks_.options) {
++            // Keep the play session paused while Options and its subpages own the UI.
++            deferred_.push_back([this] { callbacks_.options(); });
++            return true;
++        }
++#endif
+         return closeThen(&Callbacks::options);
+     case kGameplay:
+         // 0x2330: closed, then guiServerOptsLoad.
+--- a/noxsdl/src/spellbook.cpp
++++ b/noxsdl/src/spellbook.cpp
+@@ -1,6 +1,9 @@
+ // Spellbook (spellbook.hpp): the book's contents, its awards, mouse handling and drawing. Points
+ // are game pixels from the book's corner (origin), as the exe lays it out.
+ #include "spellbook.hpp"
++#if defined(SDL_PLATFORM_ANDROID)
++#include "android_ui_zoom.hpp"
++#endif
+ 
+ #include "book_award.hpp"
+ #include "draw_box.hpp"
+@@ -194,7 +197,14 @@
+         return *moved_; // (dragged: mouseMove)
+     }
+     const float H = static_cast<float>(h);
+-    return {5, raised_ ? std::floor(H / 3) : H - 0x143};
++    const float original = raised_ ? std::floor(H / 3) : H - 0x143;
++#if defined(SDL_PLATFORM_ANDROID)
++    if (android::interfaceZoom > 1.0f) {
++        // Keep the page above the fixed movement stick as it grows.
++        return {5, std::clamp(original, 0.0f, std::max(0.0f, H * 0.44f - kHeight))};
++    }
++#endif
++    return {5, original};
+ }
+ 
+ SDL_FPoint Spellbook::iconPosition(int h) const
+@@ -584,6 +594,9 @@
+     } else {
+         drag_ = e;
+     }
++#if defined(SDL_PLATFORM_ANDROID)
++    grab_.reset(); // This finger owns the spell, not the panel.
++#endif
+     pressed_ = index;
+     pressAt_ = {x / s, y / s};
+     sound(0x319); // SpellPickup
+--- a/noxsdl/src/spellbook.hpp
++++ b/noxsdl/src/spellbook.hpp
+@@ -112,6 +112,11 @@
+     void show(const BookContext& ctx);
+     /// Hides it (bookHideMB); `reset` turns back to the first list page.
+     void hide(bool reset = false);
++#if defined(SDL_PLATFORM_ANDROID)
++    void swipe(bool forward, const BookContext& ctx) {
++        turn(forward ? Anim::Forward : Anim::Backward, ctx);
++    }
++#endif
+     /// Turns to entry `i`'s page, as clicking it in the list does.
+     void turnTo(int i, const BookContext& ctx)
+     {
+--- a/noxsdl/src/trade_screens.cpp
++++ b/noxsdl/src/trade_screens.cpp
+@@ -1,6 +1,9 @@
+ // TradeScreens (trade_screens.hpp): the shop, NPC dialog, player trade and amount windows loaded
+ // from their .wnd files, kept in step with the client's World each frame.
+ #include "trade_screens.hpp"
++#if defined(SDL_PLATFORM_ANDROID)
++#include "android_ui_zoom.hpp"
++#endif
+ 
+ #include "gui_focus_frame.hpp"
+ #include "hud.hpp"
+@@ -37,7 +40,11 @@
+                        kBoxYes = 4007;
+ 
+ constexpr int kCell = 50;
++#if defined(SDL_PLATFORM_ANDROID)
++constexpr int kStockScrollMax = 8 * kCell; // ten rows, two visible
++#else
+ constexpr int kStockScrollMax = 300;
++#endif
+ /// MultMove.wnd's item, from the window's corner.
+ constexpr SDL_Point kAmountItem{0x67, 0x26};
+ 
+@@ -72,6 +79,22 @@
+     return {at.x, at.y, w->rect.w, w->rect.h};
+ }
+ 
++float tradeScale(int width, int height, bool expanded)
++{
++    const float base = Hud::scale(width, height);
++#if defined(SDL_PLATFORM_ANDROID)
++    if (expanded) {
++        const float fit = static_cast<float>(width) / 680.0f;
++        const float unzoomed = android::baseHudScale(width, height);
++        const float preferred = std::max(unzoomed, std::min({fit, height / 390.0f, unzoomed * 1.5f}));
++        return android::fittedZoom(preferred, std::min(fit, height / 390.0f), android::interfaceZoom);
++    }
++#else
++    (void)expanded;
++#endif
++    return base;
++}
++
+ } // namespace
+ 
+ TradeScreens::TradeScreens(gui::Resources res, std::filesystem::path windowDir, Inventory& inventory,
+@@ -81,8 +104,8 @@
+ {
+     // The 640 x 480 layout at the screen's bottom right, at the game's scale (the exe places
+     // these at the screen's size less theirs).
+-    gui_.setPlacement([](int w, int h) {
+-        const float s = Hud::scale(w, h);
++    gui_.setPlacement([this](int w, int h) {
++        const float s = tradeScale(w, h, shop_.open || dialog_.open);
+         return std::array<float, 3>{s, static_cast<float>(w) - 640 * s, static_cast<float>(h) - 480 * s};
+     });
+ 
+@@ -202,6 +225,9 @@
+         }
+         if (gui::Window* slider = shop_.window->find(kShopSlider)) {
+             // Its thumb: ShopInventorySlider, 16 x 12, 15 up.
++#if defined(SDL_PLATFORM_ANDROID)
++            if (auto* data = std::get_if<nox::gui::SliderData>(&slider->data)) data->max = kStockScrollMax;
++#endif
+             slider->enabledImage = "ShopInventorySlider";
+             slider->hiliteImage = "ShopInventorySliderSelected";
+             slider->imageOffset = {0, -15};
+@@ -675,6 +701,9 @@
+ {
+     // Sell and Repair hand the inventory's clicks to the shop; Buy (and leaving
+     // Repair) give them back.
++#if defined(SDL_PLATFORM_ANDROID)
++    cancelStockTouch();
++#endif
+     shop_.mode = mode;
+     // (noxcpp) The stock's area is the pad's only while it shows the stock; the greeting's or a
+     // mode's words are read, not chosen.
+@@ -838,6 +867,36 @@
+     return slot;
+ }
+ 
++#if defined(SDL_PLATFORM_ANDROID)
++bool TradeScreens::touchStock(const SDL_TouchFingerEvent& finger, SDL_FPoint point, int w, int h)
++{
++    const SDL_FPoint at = gui_.layoutPoint(point.x, point.y, w, h);
++    if (!stockTouch_) {
++        if (finger.type != SDL_EVENT_FINGER_DOWN || !shop_.open || shop_.mode != 2 || amount_ || messageBox_) {
++            return false;
++        }
++        if (!inRect(at, rectOf(shop_.window ? shop_.window->find(kShopArea) : nullptr))) return false;
++        stockTouch_ = StockTouch{finger.fingerID, at, shop_.scroll, stockAt(at)};
++        return true;
++    }
++    if (finger.fingerID != stockTouch_->finger) return true;
++    if (finger.type == SDL_EVENT_FINGER_CANCELED || amount_ || messageBox_) {
++        cancelStockTouch();
++        return true;
++    }
++
++    const float dy = at.y - stockTouch_->start.y;
++    if (std::hypot(at.x - stockTouch_->start.x, dy) >= 10.0f) stockTouch_->dragged = true;
++    if (stockTouch_->dragged) scrollStock(stockTouch_->scroll - static_cast<int>(std::lround(dy)));
++    if (finger.type == SDL_EVENT_FINGER_UP) {
++        const auto slot = stockTouch_->dragged ? std::nullopt : stockTouch_->slot;
++        cancelStockTouch();
++        if (slot && stockAt(at) == slot) pressStock(*slot, at);
++    }
++    return true;
++}
++#endif
++
+ bool TradeScreens::pressStock(int slot, SDL_FPoint l)
+ {
+     if (slot < 0 || slot >= 60 || shop_.slots[static_cast<std::size_t>(slot)].items.empty()) {
+@@ -1193,7 +1252,7 @@
+                           int w, int h)
+ {
+     // The game screen in game pixels (screenRect's).
+-    const float s = Hud::scale(w, h);
++    const float s = tradeScale(w, h, world.trade().kind == nox::client::TradeState::Kind::Shop || world.dialog().open);
+     gameW_ = static_cast<int>(std::lround(static_cast<float>(w) / s));
+     gameH_ = static_cast<int>(std::lround(static_cast<float>(h) / s));
+     frame_ = frame;
+--- a/noxsdl/src/trade_screens.hpp
++++ b/noxsdl/src/trade_screens.hpp
+@@ -90,6 +90,11 @@
+     TradeScreens(gui::Resources res, std::filesystem::path windowDir, Inventory& inventory, ItemNames& names,
+                  ThingArt& art, Actions actions);
+ 
++#if defined(SDL_PLATFORM_ANDROID)
++    bool touchStock(const SDL_TouchFingerEvent& finger, SDL_FPoint point, int w, int h);
++    void cancelStockTouch() { stockTouch_.reset(); }
++    bool touchModalOpen() const { return amount_ || messageBox_; }
++#endif
+     bool shopOpen() const { return shop_.open; }
+     bool dialogOpen() const { return dialog_.open; }
+     bool tradeOpen() const { return trade_.open; }
+@@ -225,6 +230,16 @@
+         std::uint32_t seenShort = 0, seenSell = 0, seenRepair = 0;
+         bool sellBoxOpen = false, repairBoxOpen = false;
+     } shop_;
++#if defined(SDL_PLATFORM_ANDROID)
++    struct StockTouch {
++        SDL_FingerID finger;
++        SDL_FPoint start;
++        int scroll;
++        std::optional<int> slot;
++        bool dragged = false;
++    };
++    std::optional<StockTouch> stockTouch_;
++#endif
+     struct {
+         bool open = false;
+         gui::Window* window = nullptr;
