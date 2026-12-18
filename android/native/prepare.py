@@ -139,8 +139,14 @@ inline const std::filesystem::path& settingsDirectory""")
             """        app.camera.zoom = viewZoom(app);
 #if defined(SDL_PLATFORM_ANDROID)
         noxsdl::android::syncCamera(app);
-        if (noxsdl::android::cameraEnabled(app)) app.camera.zoom *= noxsdl::android::touch.camera.zoom;
+        if (noxsdl::android::cameraEnabled(app) && !app.joinWaiting) app.camera.zoom *= noxsdl::android::touch.camera.zoom;
 #endif""")
+    replace(staging, "noxsdl/src/main.cpp", "    layoutView(*app, embedded);",
+            """#if defined(SDL_PLATFORM_ANDROID)
+    noxsdl::android::interfaceZoom = noxsdl::android::cameraEnabled(*app) && !app->joinWaiting
+        ? noxsdl::android::touch.camera.zoom : 1.0f;
+#endif
+    layoutView(*app, embedded);""")
     replace(staging, "noxsdl/src/main.cpp",
             "            app->camera.x = std::round(pos->x * app->camera.zoom) / app->camera.zoom;\n"
             "            app->camera.y = std::round(pos->y * app->camera.zoom) / app->camera.zoom;",
@@ -276,7 +282,9 @@ inline const std::filesystem::path& settingsDirectory""")
 #if defined(SDL_PLATFORM_ANDROID)
     if (expanded) {
         const float fit = static_cast<float>(width) / 680.0f;
-        return std::max(base, std::min({fit, height / 390.0f, base * 1.5f}));
+        const float unzoomed = android::baseHudScale(width, height);
+        const float preferred = std::max(unzoomed, std::min({fit, height / 390.0f, unzoomed * 1.5f}));
+        return android::fittedZoom(preferred, std::min(fit, height / 390.0f), android::interfaceZoom);
     }
 #else
     (void)expanded;
@@ -365,6 +373,130 @@ bool TradeScreens::touchStock(const SDL_TouchFingerEvent& finger, SDL_FPoint poi
 #endif
 
 bool TradeScreens::pressStock(int slot, SDL_FPoint l)""")
+    for file, header in (
+        ("hud.cpp", "hud.hpp"),
+        ("gui.cpp", "gui.hpp"),
+        ("trade_screens.cpp", "trade_screens.hpp"),
+        ("spellbook.cpp", "spellbook.hpp"),
+        ("overlays.cpp", "app.hpp"),
+        ("centred_messages.cpp", "centred_messages.hpp"),
+    ):
+        include = f'#include "{header}"'
+        replace(staging, f"noxsdl/src/{file}", include,
+                include + '\n#if defined(SDL_PLATFORM_ANDROID)\n#include "android_ui_zoom.hpp"\n#endif')
+    replace(staging, "noxsdl/src/spellbook.cpp", "    return {5, raised_ ? std::floor(H / 3) : H - 0x143};",
+            """    const float original = raised_ ? std::floor(H / 3) : H - 0x143;
+#if defined(SDL_PLATFORM_ANDROID)
+    if (android::interfaceZoom > 1.0f) {
+        // Keep the page above the fixed movement stick as it grows.
+        return {5, std::clamp(original, 0.0f, std::max(0.0f, H * 0.44f - kHeight))};
+    }
+#endif
+    return {5, original};""")
+    replace(staging, "noxsdl/src/spellbook.cpp", "    pressed_ = index;\n    pressAt_ = {x / s, y / s};",
+            """#if defined(SDL_PLATFORM_ANDROID)
+    grab_.reset(); // This finger owns the spell, not the panel.
+#endif
+    pressed_ = index;
+    pressAt_ = {x / s, y / s};""")
+    replace(staging, "noxsdl/src/hud.cpp",
+            "    return a11y::interfaceScale(base, w, h, a11y::current().interfaceSize);",
+            """#if defined(SDL_PLATFORM_ANDROID)
+    return android::nativeHudScale(w, h);
+#else
+    return a11y::interfaceScale(base, w, h, a11y::current().interfaceSize);
+#endif""")
+    replace(staging, "noxsdl/src/hud.cpp", "    const float base = std::max(1.0f, std::min(static_cast<float>(w) / 800.0f, static_cast<float>(h) / 600.0f));\n#if defined(SDL_PLATFORM_ANDROID)\n    return android::nativeHudScale(w, h);\n#else",
+            """#if defined(SDL_PLATFORM_ANDROID)
+    return android::nativeHudScale(w, h);
+#else
+    const float base = std::max(1.0f, std::min(static_cast<float>(w) / 800.0f, static_cast<float>(h) / 600.0f));""")
+    replace(staging, "noxsdl/src/gui.cpp", "    return Painter(renderer, res_, width, height);",
+            """#if defined(SDL_PLATFORM_ANDROID)
+    if (android::interfaceZoom != 1.0f) {
+        const float base = std::min(width / 640.0f, height / 480.0f);
+        int halfWidth = 1, halfHeight = 1;
+        for (const auto& window : tops_) {
+            if (window->hidden()) continue;
+            const auto pos = window->screenPos();
+            halfWidth = std::max({halfWidth, 320 - pos.x, pos.x + window->rect.w - 320});
+            halfHeight = std::max({halfHeight, 240 - pos.y, pos.y + window->rect.h - 240});
+        }
+        const float fit = std::min(width / (2.0f * halfWidth), height / (2.0f * halfHeight));
+        const float scale = android::fittedZoom(base, fit, android::interfaceZoom);
+        return Painter(renderer, res_, scale, std::floor((width - 640 * scale) / 2),
+                       std::floor((height - 480 * scale) / 2));
+    }
+#endif
+    return Painter(renderer, res_, width, height);""")
+    replace(staging, "noxsdl/src/main.cpp",
+            "        app.centred.draw(app.renderer, app.font.get(), w, gameWindowBox(app), Hud::scale(w, h) * a11y::textScale(),",
+            """#if defined(SDL_PLATFORM_ANDROID)
+        const float textScale = noxsdl::android::screenTextScale(w, h);
+        const bool mobileMessages = noxsdl::android::interfaceZoom > 1.0f && noxsdl::android::controlsVisible(app);
+        noxsdl::android::messageCeiling = mobileMessages ? noxsdl::android::buttonBounds(app, 0).y : 0.0f;
+        const float room = mobileMessages ? 2.0f * std::min(noxsdl::android::buttonBounds(app, 9).x,
+            noxsdl::android::buttonBounds(app, noxsdl::android::recenterButton).x) - w - 16 : 0.0f;
+        noxsdl::android::messageWidth = mobileMessages ? std::max(1.0f, room) : 0.0f;
+#else
+        const float textScale = Hud::scale(w, h) * a11y::textScale();
+#endif
+        app.centred.draw(app.renderer, app.font.get(), w, gameWindowBox(app), textScale,""")
+    replace(staging, "noxsdl/src/centred_messages.cpp",
+            "        float w = font->measure(s.text, size);",
+            """#if defined(SDL_PLATFORM_ANDROID)
+        float maxWidth = std::max(1.0f, std::min(view.w, static_cast<float>(screenWidth)) * 0.8f);
+        if (android::messageWidth > 0.0f) maxWidth = std::min(maxWidth, android::messageWidth);
+        const auto lines = font->wrap(s.text, size, maxWidth);
+        if (android::messageCeiling > 0.0f) {
+            y = std::min(y, android::messageCeiling - lineHeight - std::round(6 * scale));
+        }
+        y -= lineHeight * static_cast<float>(lines.empty() ? 0 : lines.size() - 1);
+        y = std::max(y, view.y);
+        const float bottom = std::min(view.y + view.h, y + lineHeight * static_cast<float>(lines.size()));
+        float lineY = y;
+        for (const auto& line : lines) {
+            if (lineY + lineHeight > bottom + 0.5f) break;
+            const float x = std::max(0.0f, (screenWidth - font->measure(line, size)) * 0.5f);
+            for (const float dx : {-shadow, shadow}) {
+                for (const float dy : {-shadow, shadow}) {
+                    font->draw(line, x + dx, lineY + dy, size, {0, 0, 0, 255});
+                }
+            }
+            font->draw(line, x, lineY, size, slotColour(s, n == 0));
+            lineY += lineHeight;
+        }
+#else
+        float w = font->measure(s.text, size);""")
+    replace(staging, "noxsdl/src/centred_messages.cpp",
+            "        y -= lineHeight + std::round(4 * scale);",
+            "#endif\n        y -= lineHeight + std::round(4 * scale);")
+    replace(staging, "noxsdl/src/overlays.cpp",
+            "    const float t = s * a11y::textScale();\n    const int size = app.font->lineSize(10, t);",
+            """#if defined(SDL_PLATFORM_ANDROID)
+    const float t = android::screenTextScale(w, h);
+#else
+    const float t = s * a11y::textScale();
+#endif
+    const int size = app.font->lineSize(10, t);""")
+    replace(staging, "noxsdl/src/overlays.cpp",
+            "    const float s = base * a11y::textScale();",
+            """#if defined(SDL_PLATFORM_ANDROID)
+    const float s = android::interfaceZoom != 1.0f
+        ? android::screenTextScale(app.camera.viewWidth, app.camera.viewHeight) : base * a11y::textScale();
+#else
+    const float s = base * a11y::textScale();
+#endif""")
+    replace(staging, "noxsdl/src/overlays.cpp",
+            "        lines.push_back(app.tooltip.substr(from, nl == std::string::npos ? std::string::npos : nl - from));",
+            """        const auto line = app.tooltip.substr(from, nl == std::string::npos ? std::string::npos : nl - from);
+#if defined(SDL_PLATFORM_ANDROID)
+        const auto wrapped = app.font->wrap(line, size, app.camera.viewWidth * 0.8f);
+        if (wrapped.empty()) lines.emplace_back();
+        else lines.insert(lines.end(), wrapped.begin(), wrapped.end());
+#else
+        lines.push_back(line);
+#endif""")
     (staging / ".android-overlay").write_text(stamp)
     if destination.exists():
         # Retain timestamps of identical generated inputs for incremental native builds.

@@ -10,7 +10,7 @@
 namespace noxsdl::android {
 
 inline constexpr float minZoom = 0.8f;
-inline constexpr float maxZoom = 1.5f;
+inline constexpr float maxZoom = 2.0f;
 
 inline SDL_FPoint midpoint(SDL_FPoint first, SDL_FPoint second)
 {

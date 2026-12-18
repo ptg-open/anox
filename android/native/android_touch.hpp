@@ -2,6 +2,7 @@
 
 #include "app.hpp"
 #include "android_camera.hpp"
+#include "android_ui_zoom.hpp"
 #include "android_touch_art.hpp"
 #include "backend_hooks.hpp"
 #include "cursor_pick.hpp"
@@ -154,7 +155,7 @@ inline SDL_FRect buttonBounds(const App& app, int index)
     const float size = buttonSize(app);
     const float step = size * 1.06f;
     const float margin = size * 0.19f;
-    const float legacy = Hud::scale(app.camera.viewWidth, app.camera.viewHeight);
+    const float legacy = nativeHudScale(app.camera.viewWidth, app.camera.viewHeight, maxZoom);
     const int columns = app.camera.viewWidth - 563.0f * legacy >= 5 * step + margin ? 5 : 3;
     if (index == recenterButton) {
         return {app.camera.viewWidth - margin - size - (columns == 3 ? 2 * step : 0),
@@ -638,14 +639,18 @@ inline void drawTouch(const App& app)
             label(box, i == 6 ? std::string_view(set) : labels[i], .70f, .18f, unavailable);
         }
         if (itemAssigned && app.inventory) {
-            const float scale = Hud::scale(app.camera.viewWidth, app.camera.viewHeight);
+            const float scale = baseHudScale(app.camera.viewWidth, app.camera.viewHeight);
             app.inventory->drawItem(app.renderer, touch.itemShortcut, {0xFF, 0xFF, 0xFF, 0xFF},
                                     (box.x + box.w * 0.5f) / scale, (box.y + box.h * 0.5f) / scale, scale);
         }
         if (slot && app.hud && app.sprites) {
-            app.hud->drawDragged(app.renderer, *app.sprites, slot, isWarrior(app),
-                                 box.x + box.w * 0.5f, box.y + box.h * 0.5f,
-                                 app.camera.viewWidth, app.camera.viewHeight);
+            const auto ref = app.hud->icon(slot, isWarrior(app));
+            if (const Sprite* sprite = ref ? app.sprites->get(*ref) : nullptr; sprite && sprite->width && sprite->height) {
+                const float scale = std::min(box.w * 0.58f / sprite->width, box.h * 0.58f / sprite->height);
+                const float width = sprite->width * scale, height = sprite->height * scale;
+                drawSprite(app.renderer, *sprite, nullptr,
+                           {box.x + (box.w - width) * 0.5f, box.y + (box.h - height) * 0.5f, width, height});
+            }
             if (unavailable) {
                 SDL_SetRenderDrawColor(app.renderer, 19, 17, 14, 115);
                 const auto veil = art::inset(box, box.w * 0.12f);

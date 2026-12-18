@@ -61,13 +61,15 @@ settings. The in-game **Menu** button opens the native save and pause menu.
 
 ## Camera and controls
 
-Pinch with two fingers on the playfield to zoom from 0.8× to 1.5×. Drag both
+Pinch with two fingers on the playfield to zoom from 0.8× to 2.0×. Drag both
 fingers together to pan. **Center** returns the view to your character and keeps
 the zoom. A new movement command also recenters the view. Zoom persists between
 sessions. Use **Touch settings → Reset zoom** to return to 1.0×.
 
 The circular thumbstick and bronze-framed controls stay the same size as the
-world zooms. The five combat slots use the current spell or ability set. Use
+world zooms. Native panels, the minimap, and text such as signs scale with zoom.
+They keep their screen anchors when you pan. Large panels stop growing when
+they reach the available screen space. The five combat slots use the current spell or ability set. Use
 the separate **Attack** button, potion shortcuts, and **Set** control as before.
 
 ## Transfer a campaign save
@@ -125,3 +127,12 @@ and in the Wizard opening. Touch tests included steering while casting,
 tap-to-move after panning, talking to an NPC, and dragging a spell or item
 onto the new controls. Physical Pixel 8 touch reach and frame pacing still
 need verification for this build.
+
+
+For 0.1.3, the emulator reached 2× and retained it after restart. Reset zoom
+cleared the saved magnification. Stock signs grew with zoom, stayed anchored
+through a pan, and wrapped clear of the touch HUD at the largest Text Size.
+The emulator checks also covered scaled inventory and spellbook drags, native
+dialogue and pause windows, and opening a live shop and selecting its stock in the opposite
+landscape orientation. An in-place update preserved saves, touch settings, and
+imported game data. Physical Pixel 8 verification remains open for this build.
