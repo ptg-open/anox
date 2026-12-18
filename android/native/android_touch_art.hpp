@@ -135,6 +135,12 @@ inline void icon(SDL_Renderer* renderer, SDL_FRect box, int index, SDL_FColor co
         ink.line({{.36f,.50f},{.64f,.50f}});
         ink.line({{.50f,.36f},{.50f,.64f}});
         break;
+    case 15: // Folded map
+        ink.line({{.14f,.31f},{.38f,.20f},{.62f,.31f},{.86f,.20f},{.86f,.70f},
+                  {.62f,.81f},{.38f,.70f},{.14f,.81f},{.14f,.31f}});
+        ink.line({{.38f,.20f},{.38f,.70f}});
+        ink.line({{.62f,.31f},{.62f,.81f}});
+        break;
     }
     ink.draw(renderer);
 }

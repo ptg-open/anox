@@ -73,6 +73,62 @@ inline const std::filesystem::path& settingsDirectory""")
     noxsdl::android::loadTouchSettings();
 #endif
     startLog(argc, argv);""")
+    replace(staging, "noxsdl/src/options_window.cpp",
+            "    window_ = gui_.load(optionsDef, proc);",
+            """#if defined(SDL_PLATFORM_ANDROID)
+    if (inGame) {
+        // Use the original close action with a larger, labelled touch target under the panels.
+        if (auto back = std::ranges::find(optionsDef.children, kClose, &nox::gui::WindowDef::id);
+            back != optionsDef.children.end()) {
+            optionsDef.height = 480;
+            back->x = 248;
+            back->y = 432;
+            back->width = 144;
+            back->height = 38;
+            back->status &= ~(st::Hidden | st::Image);
+            back->text = "OptsBack.wnd:Back";
+            back->enabledColor = {161, 124, 78};
+            back->hiliteColor = {240, 180, 42};
+            back->backgroundColor = {41, 31, 21};
+            back->selectedColor = {86, 63, 37};
+        }
+    }
+#endif
+    window_ = gui_.load(optionsDef, proc);""")
+    replace(staging, "noxsdl/src/quit_menu.cpp",
+            "    case kOptions:\n        return closeThen(&Callbacks::options);",
+            """    case kOptions:
+#if defined(SDL_PLATFORM_ANDROID)
+        if (solo_ && callbacks_.options) {
+            // Keep the play session paused while Options and its subpages own the UI.
+            deferred_.push_back([this] { callbacks_.options(); });
+            return true;
+        }
+#endif
+        return closeThen(&Callbacks::options);""")
+    replace(staging, "noxsdl/src/main.cpp",
+            "    if (app->live && app->quitMenu) {\n        app->quitMenu->draw",
+            """    if (app->live && app->quitMenu
+#if defined(SDL_PLATFORM_ANDROID)
+        && !(app->options && app->options->isOpen())
+        && !(app->inputConfig && app->inputConfig->isOpen())
+        && !(app->controllerWindow && app->controllerWindow->isOpen())
+#endif
+    ) {
+        app->quitMenu->draw""")
+    replace(staging, "noxsdl/src/minimap.cpp",
+            "    const float gameH = static_cast<float>(h) / scale;",
+            """#if !defined(SDL_PLATFORM_ANDROID)
+    const float gameH = static_cast<float>(h) / scale;
+#endif""")
+    replace(staging, "noxsdl/src/minimap.cpp",
+            "    const float top = std::floor((gameH - size) / 2);",
+            """#if defined(SDL_PLATFORM_ANDROID)
+    // Leave the lower-left playfield free for the touch thumbstick.
+    const float top = 8.0f;
+#else
+    const float top = std::floor((gameH - size) / 2);
+#endif""")
     replace(staging, "noxsdl/src/audio.hpp", "    /// Once a frame.\n    void update();",
             """#if defined(SDL_PLATFORM_ANDROID)
     void setActivityAudioPaused(bool paused) {
@@ -446,7 +502,7 @@ bool TradeScreens::pressStock(int slot, SDL_FPoint l)""")
         const bool mobileMessages = noxsdl::android::interfaceZoom > 1.0f && noxsdl::android::controlsVisible(app);
         noxsdl::android::messageCeiling = mobileMessages ? noxsdl::android::buttonBounds(app, 0).y : 0.0f;
         const float room = mobileMessages ? 2.0f * std::min(noxsdl::android::buttonBounds(app, 9).x,
-            noxsdl::android::buttonBounds(app, noxsdl::android::recenterButton).x) - w - 16 : 0.0f;
+            noxsdl::android::buttonBounds(app, noxsdl::android::mapButton).x) - w - 16 : 0.0f;
         noxsdl::android::messageWidth = mobileMessages ? std::max(1.0f, room) : 0.0f;
 #else
         const float textScale = Hud::scale(w, h) * a11y::textScale();

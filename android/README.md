@@ -58,6 +58,8 @@ and application resources. Your GOG installer and game data stay separate.
 
 Use the Android launcher to verify or reimport game files and change touch
 settings. The in-game **Menu** button opens the native save and pause menu.
+From in-game **Options**, tap **Back** to return to the paused menu and
+**Resume** to continue playing.
 
 ## Camera and controls
 
@@ -71,6 +73,8 @@ world zooms. Native panels, the minimap, and text such as signs scale with zoom.
 They keep their screen anchors when you pan. Large panels stop growing when
 they reach the available screen space. The five combat slots use the current spell or ability set. Use
 the separate **Attack** button, potion shortcuts, and **Set** control as before.
+Tap **Map** to show or hide the minimap in the upper-left corner. The Map
+button stays lit while the map is open, and you can keep moving.
 
 ## Transfer a campaign save
 

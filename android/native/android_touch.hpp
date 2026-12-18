@@ -148,9 +148,10 @@ inline SDL_FRect stickBounds(const App& app)
     return {size * 0.28f, app.camera.viewHeight - size * 3.34f, size * 1.55f, size * 1.55f};
 }
 
-inline constexpr std::array labels{"1", "2", "3", "4", "5", "Attack", "Set", "HP", "MP", "Bag", "Book", "Menu", "Jump", "Item", "Center"};
+inline constexpr std::array labels{"1", "2", "3", "4", "5", "Attack", "Set", "HP", "MP", "Bag", "Book", "Menu", "Jump", "Item", "Center", "Map"};
 inline constexpr int itemButton = 13;
 inline constexpr int recenterButton = 14;
+inline constexpr int mapButton = 15;
 
 inline SDL_FRect buttonBounds(const App& app, int index)
 {
@@ -158,17 +159,18 @@ inline SDL_FRect buttonBounds(const App& app, int index)
     const float step = size * 1.06f;
     const float margin = size * 0.19f;
     const float legacy = nativeHudScale(app.camera.viewWidth, app.camera.viewHeight, maxZoom);
-    const int columns = app.camera.viewWidth - 563.0f * legacy >= 5 * step + margin ? 5 : 3;
-    if (index == recenterButton) {
-        return {app.camera.viewWidth - margin - size - (columns == 3 ? 2 * step : 0),
-                margin + step, size, size};
-    }
     if (index >= 9) {
-        const int local = index - 9;
-        const int row = local / columns;
-        const int used = std::min(columns, 5 - row * columns);
-        return {app.camera.viewWidth - margin - size - (used - 1 - local % columns) * step,
-                margin + step * row, size, size};
+        // Coordinates count back from the top-right corner. Keep all tiles clear of the
+        // spell grid, including Center when a pan makes it visible.
+        constexpr std::array<SDL_Point, 7> wide{{
+            {3, 0}, {2, 0}, {0, 0}, {1, 1}, {0, 1}, {2, 1}, {1, 0},
+        }}; // Bag Book Map Menu / Center Jump Item
+        constexpr std::array<SDL_Point, 7> compact{{
+            {2, 0}, {1, 0}, {0, 0}, {2, 1}, {0, 1}, {0, 2}, {1, 1},
+        }}; // Bag Book Menu / Jump Map Item / Center
+        const bool fitsWide = app.camera.viewWidth - 563.0f * legacy >= 4 * step + margin;
+        const auto cell = (fitsWide ? wide : compact)[static_cast<std::size_t>(index - 9)];
+        return {app.camera.viewWidth - margin - size - cell.x * step, margin + cell.y * step, size, size};
     }
     const float right = app.camera.viewWidth - margin - 91.0f * legacy - size;
     const float bottom = app.camera.viewHeight - size * 1.28f;
@@ -236,6 +238,10 @@ inline void runButton(App& app, int index, SDL_FPoint point)
 {
     if (index == recenterButton) {
         touch.camera.recenter();
+        return;
+    }
+    if (index == mapButton) {
+        liveControls(app, {"ToggleMap"});
         return;
     }
     if (index == itemButton) {
@@ -662,7 +668,8 @@ inline void drawTouch(const App& app)
         const bool unavailable = (slot && isWarrior(app) && slot < self.abilityReady.size() && !self.abilityReady[slot]) ||
                                  (bottles && (i == 7 || i == 8) && bottles->count(i - 7) == 0);
         const bool selected = touch.pendingSlot == i || (i == 9 && app.inventory && app.inventory->isOpen()) ||
-                              (i == 10 && app.book && app.book->isOpen());
+                              (i == 10 && app.book && app.book->isOpen()) ||
+                              (i == mapButton && app.minimap && app.minimap->shown());
         const auto state = touch.action && touch.actionIndex == i ? art::State::Pressed :
                            selected ? art::State::Selected : unavailable ? art::State::Unavailable :
                            i < 5 && !slot ? art::State::Empty : art::State::Ready;
