@@ -32,8 +32,10 @@ struct TouchState {
     std::optional<int> pendingSlot;
     std::optional<SDL_FPoint> destination;
     bool tapMovement = false;
+    bool mouseAiming = false;
     bool closePanels = true;
     bool attack = false;
+    bool combatAim = false;
     bool resumeRequired = false;
     bool background = false;
     CameraTouch camera;
@@ -216,6 +218,7 @@ inline void fire(App& app, int slot, std::optional<SDL_FPoint> manual,
     client.setCursor(static_cast<int>(point.x), static_cast<int>(point.y));
     client.setCursorSprite(id);
     client.face(pick::facing(from.x, from.y, point.x, point.y, std::nullopt));
+    touch.combatAim = true;
     if (slot == 5) touch.attack = true;
     else castSlot(app, static_cast<std::size_t>(slot));
 }
@@ -269,6 +272,7 @@ inline void pointerEvent(App& app, const SDL_TouchFingerEvent& finger, SDL_FPoin
     if (motion || finger.type == SDL_EVENT_FINGER_DOWN) {
         mouse.motion.type = SDL_EVENT_MOUSE_MOTION;
         mouse.motion.windowID = finger.windowID;
+        mouse.motion.which = SDL_TOUCH_MOUSEID;
         mouse.motion.x = raw.x;
         mouse.motion.y = raw.y;
         mouse.motion.xrel = raw.x - touch.pointerAt.x;
@@ -279,6 +283,7 @@ inline void pointerEvent(App& app, const SDL_TouchFingerEvent& finger, SDL_FPoin
         mouse = {};
         mouse.button.type = finger.type == SDL_EVENT_FINGER_DOWN ? SDL_EVENT_MOUSE_BUTTON_DOWN : SDL_EVENT_MOUSE_BUTTON_UP;
         mouse.button.windowID = finger.windowID;
+        mouse.button.which = SDL_TOUCH_MOUSEID;
         mouse.button.button = SDL_BUTTON_LEFT;
         mouse.button.down = finger.type == SDL_EVENT_FINGER_DOWN;
         mouse.button.clicks = 1;
@@ -364,8 +369,29 @@ inline void resolveWorldTap(App& app)
     }
 }
 
+inline void noteMouseInput(App& app, const SDL_Event& event)
+{
+    SDL_MouseID device;
+    if (event.type == SDL_EVENT_MOUSE_MOTION) {
+        if (event.motion.xrel == 0 && event.motion.yrel == 0) return;
+        device = event.motion.which;
+    } else if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
+        device = event.button.which;
+    } else {
+        return;
+    }
+    if (device == SDL_TOUCH_MOUSEID || device == SDL_PEN_MOUSEID ||
+        device == pad::GamepadManager::kPadMouse || app.pads.padInUse()) return;
+
+    touch.mouseAiming = true;
+    touch.destination.reset();
+    touch.pendingSlot.reset();
+    app.testMouse.reset();
+}
+
 inline bool handleTouch(App& app, const SDL_Event& event)
 {
+    noteMouseInput(app, event);
     if (event.type == SDL_EVENT_WILL_ENTER_BACKGROUND) {
         touch.background = true;
         if (app.audio) app.audio->setActivityAudioPaused(true);
@@ -386,6 +412,8 @@ inline bool handleTouch(App& app, const SDL_Event& event)
         touch.destination.reset();
         touch.pendingSlot.reset();
         touch.attack = false;
+        touch.combatAim = false;
+        touch.mouseAiming = false;
         if (app.tradeScreens) app.tradeScreens->cancelStockTouch();
         if (app.input) app.input->releaseAll();
         if (app.inventory) app.inventory->cancelDrag();
@@ -408,6 +436,8 @@ inline bool handleTouch(App& app, const SDL_Event& event)
         event.type != SDL_EVENT_FINGER_UP && event.type != SDL_EVENT_FINGER_CANCELED) return false;
 
     const auto& finger = event.tfinger;
+    if (finger.touchID == SDL_MOUSE_TOUCHID) return false;
+    touch.mouseAiming = false;
     int width = 0, height = 0;
     SDL_GetWindowSize(app.window, &width, &height);
     const SDL_FPoint raw{finger.x * width, finger.y * height};
@@ -563,6 +593,7 @@ inline PadSteer steerTouch(App& app, PadSteer fallback)
         touch.attack = false;
         return fallback;
     }
+    if (touch.mouseAiming) return fallback;
     auto& client = app.live->client();
     const auto pos = client.position();
     if (!pos) return fallback;
@@ -591,6 +622,13 @@ inline PadSteer steerTouch(App& app, PadSteer fallback)
     }
     const float length = std::hypot(way.x, way.y);
     touch.direction = {way.x / length, way.y / length};
+    if (!touch.combatAim) {
+        // The local server uses cursor distance to choose between walking and running.
+        const float reach = touch.stick ? pad::stickReach(length / (stickBounds(app).w * 0.5f)) : length;
+        client.setCursor(static_cast<int>(pos->first + touch.direction.x * reach),
+                         static_cast<int>(pos->second + touch.direction.y * reach));
+        client.setCursorSprite(std::nullopt);
+    }
     client.move(pick::facing(0, 0, way.x, way.y, std::nullopt));
     return PadSteer::Moves;
 }

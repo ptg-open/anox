@@ -195,13 +195,23 @@ inline const std::filesystem::path& settingsDirectory""")
 #if defined(SDL_PLATFORM_ANDROID)
     steer = noxsdl::android::steerTouch(app, steer);
     const bool touchAttack = std::exchange(noxsdl::android::touch.attack, false);
+    const bool touchCombatAim = std::exchange(noxsdl::android::touch.combatAim, false);
 #else
     constexpr bool touchAttack = false;
+    constexpr bool touchCombatAim = false;
+#endif""")
+    replace(staging, "noxsdl/src/main.cpp",
+            "    const bool mouseAims = !app.pads.padInUse() || app.view3d.active();",
+            """#if defined(SDL_PLATFORM_ANDROID)
+    const bool mouseAims = app.view3d.active() ||
+        (!touchCombatAim && !app.pads.padInUse() && noxsdl::android::touch.mouseAiming);
+#else
+    const bool mouseAims = !app.pads.padInUse() || app.view3d.active();
 #endif""")
     replace(staging, "noxsdl/src/main.cpp", "    client.holdAction(keysFree && app.input && app.input->held(kAction));",
             "    client.holdAction(keysFree && (touchAttack || (app.input && app.input->held(kAction))));")
     replace(staging, "noxsdl/src/main.cpp", "    if (steer == PadSteer::None && mouseAims) { // (the pad's cursor point is padSteer's)",
-            "    if (steer == PadSteer::None && mouseAims && !touchAttack) { // (the pad's cursor point is padSteer's)")
+            "    if (steer == PadSteer::None && mouseAims && !touchCombatAim) { // (the pad's cursor point is padSteer's)")
     replace(staging, "noxsdl/src/main.cpp", "        drawGameHud(*app);",
             """        drawGameHud(*app);
 #if defined(SDL_PLATFORM_ANDROID)
