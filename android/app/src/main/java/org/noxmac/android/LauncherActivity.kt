@@ -231,6 +231,11 @@ class LauncherActivity : Activity() {
                 choices[index] = checked
             }
             .setNegativeButton("Cancel", null)
+            .setNeutralButton("Reset zoom") { _, _ ->
+                val zoom = File(filesDir, "user/camera-zoom")
+                val reset = !zoom.exists() || zoom.delete()
+                refresh(if (reset) "Camera zoom reset to 1×." else "Could not reset camera zoom.")
+            }
             .setPositiveButton("Save") { _, _ ->
                 file.parentFile?.mkdirs()
                 file.writeText("${if (choices[0]) 1 else 0} ${if (choices[1]) 1 else 0}\n")

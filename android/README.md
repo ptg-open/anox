@@ -59,6 +59,17 @@ and application resources. Your GOG installer and game data stay separate.
 Use the Android launcher to verify or reimport game files and change touch
 settings. The in-game **Menu** button opens the native save and pause menu.
 
+## Camera and controls
+
+Pinch with two fingers on the playfield to zoom from 0.8× to 1.5×. Drag both
+fingers together to pan. **Center** returns the view to your character and keeps
+the zoom. A new movement command also recenters the view. Zoom persists between
+sessions. Use **Touch settings → Reset zoom** to return to 1.0×.
+
+The circular thumbstick and bronze-framed controls stay the same size as the
+world zooms. The five combat slots use the current spell or ability set. Use
+the separate **Attack** button, potion shortcuts, and **Set** control as before.
+
 ## Transfer a campaign save
 
 Quit gameplay before transferring saves. On the Mac, save slots live in
@@ -106,3 +117,11 @@ The owner confirmed that the earlier APK runs on a physical Pixel 8. Android
 data, touch settings and saves. An Android export also loaded in a fresh
 emulator installation. The [release results](../docs/android/implementation-plan.md#release-results)
 track the campaign checks and the remaining Pixel 8 measurements.
+
+For 0.1.2, emulator checks covered both pinch limits, both finger-lift orders,
+pan and recenter, zoom reset and persistence, and screen-lock recovery. The
+HUD was checked in both landscape orientations, in the Conjurer dungeon
+and in the Wizard opening. Touch tests included steering while casting,
+tap-to-move after panning, talking to an NPC, and dragging a spell or item
+onto the new controls. Physical Pixel 8 touch reach and frame pacing still
+need verification for this build.

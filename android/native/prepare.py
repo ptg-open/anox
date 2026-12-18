@@ -134,6 +134,56 @@ inline const std::filesystem::path& settingsDirectory""")
     if (noxsdl::android::handleTouch(*app, *event)) return SDL_APP_CONTINUE;
 #endif
     // ((noxcpp) Escape, or the pad's B or Start, skips the update check's wait:""")
+    replace(staging, "noxsdl/src/main.cpp",
+            "        app.camera.zoom = viewZoom(app); // a game's view is fixed by its Options",
+            """        app.camera.zoom = viewZoom(app);
+#if defined(SDL_PLATFORM_ANDROID)
+        noxsdl::android::syncCamera(app);
+        if (noxsdl::android::cameraEnabled(app)) app.camera.zoom *= noxsdl::android::touch.camera.zoom;
+#endif""")
+    replace(staging, "noxsdl/src/main.cpp",
+            "            app->camera.x = std::round(pos->x * app->camera.zoom) / app->camera.zoom;\n"
+            "            app->camera.y = std::round(pos->y * app->camera.zoom) / app->camera.zoom;",
+            """#if defined(SDL_PLATFORM_ANDROID)
+            noxsdl::android::followCamera(*app, *pos);
+#else
+            app->camera.x = std::round(pos->x * app->camera.zoom) / app->camera.zoom;
+            app->camera.y = std::round(pos->y * app->camera.zoom) / app->camera.zoom;
+#endif""")
+    replace(staging, "noxsdl/src/main.cpp",
+            "    if (app.lighting) {\n            const auto frame =",
+            """#if defined(SDL_PLATFORM_ANDROID)
+    const Camera sightView = noxsdl::android::sightCamera(app);
+#else
+    const Camera& sightView = app.camera;
+#endif
+    if (app.lighting) {
+            const auto frame =""")
+    replace(staging, "noxsdl/src/main.cpp", "app.view->ambientAt(app.camera.x, app.camera.y)",
+            "app.view->ambientAt(sightView.x, sightView.y)")
+    replace(staging, "noxsdl/src/main.cpp", "SightMap::blockerArea(app.camera)", "SightMap::blockerArea(sightView)")
+    replace(staging, "noxsdl/src/main.cpp", "app.sight.build(app.camera, app.view->walls()",
+            "app.sight.build(sightView, app.view->walls()")
+    replace(staging, "noxsdl/src/main.cpp", "            extra = liveSprites(*app, markers, healthBars);",
+            """            extra = liveSprites(*app, markers, healthBars);
+#if defined(SDL_PLATFORM_ANDROID)
+            noxsdl::android::resolveWorldTap(*app);
+#endif""")
+    replace(staging, "noxsdl/src/live_scene.cpp", '#include "app.hpp"',
+            """#include "app.hpp"
+#if defined(SDL_PLATFORM_ANDROID)
+#include "android_touch.hpp"
+#endif""")
+    replace(staging, "noxsdl/src/live_scene.cpp",
+            "    const float cursorX = app.camera.left() + mouse.x / app.camera.zoom;\n"
+            "    const float cursorY = app.camera.top() + mouse.y / app.camera.zoom;",
+            """    SDL_FPoint cursor{app.camera.left() + mouse.x / app.camera.zoom,
+                      app.camera.top() + mouse.y / app.camera.zoom};
+#if defined(SDL_PLATFORM_ANDROID)
+    if (android::touch.worldTap) cursor = *android::touch.worldTap;
+#endif
+    const float cursorX = cursor.x;
+    const float cursorY = cursor.y;""")
     replace(staging, "noxsdl/src/main.cpp", "    const PadSteer steer = padSteer(app);",
             """    auto steer = padSteer(app);
 #if defined(SDL_PLATFORM_ANDROID)
@@ -248,6 +298,7 @@ TradeScreens::TradeScreens""")
             """#if defined(SDL_PLATFORM_ANDROID)
     bool touchStock(const SDL_TouchFingerEvent& finger, SDL_FPoint point, int w, int h);
     void cancelStockTouch() { stockTouch_.reset(); }
+    bool touchModalOpen() const { return amount_ || messageBox_; }
 #endif
     bool shopOpen() const { return shop_.open; }""")
     replace(staging, "noxsdl/src/trade_screens.hpp",
