@@ -8,11 +8,28 @@
 #include "cursor_pick.hpp"
 
 #include <array>
+#include <cctype>
 #include <cmath>
 #include <fstream>
 #include <optional>
 
 namespace noxsdl::android {
+
+enum class TouchMenu { None, ClearItem, Use };
+
+struct UseTarget {
+    CursorType hand;
+    std::optional<std::uint16_t> drawable;
+    std::uint32_t extent = 0;
+    std::uint16_t type = 0;
+    float reach = 0;
+    std::string label;
+
+    bool sameTarget(const UseTarget& other) const
+    {
+        return drawable == other.drawable && extent == other.extent && type == other.type && hand == other.hand;
+    }
+};
 
 struct TouchState {
     std::optional<SDL_FingerID> stick;
@@ -28,6 +45,17 @@ struct TouchState {
     std::optional<SDL_FingerID> action;
     int actionIndex = 0;
     SDL_FPoint actionStart{};
+    std::uint64_t actionStarted = 0;
+    bool itemHeld = false;
+    bool inventoryButtons = false;
+    TouchMenu menu = TouchMenu::None;
+    std::optional<SDL_FingerID> menuFinger;
+    int menuRow = -1;
+    std::size_t menuPage = 0;
+    bool useRequested = false;
+    std::optional<UseTarget> chosenUse;
+    std::vector<std::uint16_t> nearbyDrawables;
+    std::vector<UseTarget> useOptions;
     bool dragged = false;
     std::optional<int> pendingSlot;
     std::optional<SDL_FPoint> destination;
@@ -46,6 +74,16 @@ struct TouchState {
 };
 
 inline TouchState touch;
+
+inline void dismissTouchMenus()
+{
+    touch.inventoryButtons = false;
+    touch.menu = TouchMenu::None;
+    touch.menuPage = 0;
+    touch.useRequested = false;
+    touch.chosenUse.reset();
+    touch.useOptions.clear();
+}
 
 inline void loadTouchSettings()
 {
@@ -85,6 +123,23 @@ inline void saveZoom()
     }
 }
 
+inline void setItemShortcut(App& app, std::uint16_t type)
+{
+    const auto path = backend::settingsDirectory({}) / "item-shortcut";
+    auto temporary = path;
+    temporary += ".tmp";
+    std::ofstream output(temporary);
+    output << type << '\n';
+    output.close();
+    std::error_code error;
+    if (output) std::filesystem::rename(temporary, path, error);
+    if (!output || error) {
+        centredMessage(app, "Could not save the item shortcut.");
+        return;
+    }
+    touch.itemShortcut = type;
+}
+
 inline bool cameraEnabled(const App& app)
 {
     return app.live && !app.view3d.active() && !app.replay;
@@ -100,6 +155,9 @@ inline void syncCamera(const App& app)
     touch.worldTapSlot.reset();
     touch.destination.reset();
     touch.pendingSlot.reset();
+    dismissTouchMenus();
+    touch.menuFinger.reset();
+    touch.action.reset();
     touch.cameraSession = app.live.get();
     touch.cameraMap = app.liveMapLoads;
 }
@@ -148,10 +206,19 @@ inline SDL_FRect stickBounds(const App& app)
     return {size * 0.28f, app.camera.viewHeight - size * 3.34f, size * 1.55f, size * 1.55f};
 }
 
-inline constexpr std::array labels{"1", "2", "3", "4", "5", "Attack", "Set", "HP", "MP", "Bag", "Book", "Menu", "Jump", "Item", "Center", "Map"};
+inline constexpr std::array labels{
+    "1", "2", "3", "4", "5", "Attack", "Set", "HP", "MP", "Inv", "Use", "Menu",
+    "Jump", "Item", "Center", "Map", "Bag", "Book",
+};
+inline constexpr int invButton = 9;
+inline constexpr int useButton = 10;
 inline constexpr int itemButton = 13;
 inline constexpr int recenterButton = 14;
 inline constexpr int mapButton = 15;
+inline constexpr int bagButton = 16;
+inline constexpr int bookButton = 17;
+inline constexpr std::uint64_t itemHoldMs = 550;
+inline constexpr std::size_t usePageSize = 5;
 
 inline SDL_FRect buttonBounds(const App& app, int index)
 {
@@ -162,12 +229,12 @@ inline SDL_FRect buttonBounds(const App& app, int index)
     if (index >= 9) {
         // Coordinates count back from the top-right corner. Keep all tiles clear of the
         // spell grid, including Center when a pan makes it visible.
-        constexpr std::array<SDL_Point, 7> wide{{
-            {3, 0}, {2, 0}, {0, 0}, {1, 1}, {0, 1}, {2, 1}, {1, 0},
-        }}; // Bag Book Map Menu / Center Jump Item
-        constexpr std::array<SDL_Point, 7> compact{{
-            {2, 0}, {1, 0}, {0, 0}, {2, 1}, {0, 1}, {0, 2}, {1, 1},
-        }}; // Bag Book Menu / Jump Map Item / Center
+        constexpr std::array<SDL_Point, 9> wide{{
+            {3, 0}, {2, 0}, {0, 0}, {1, 1}, {0, 1}, {2, 1}, {1, 0}, {5, 0}, {4, 0},
+        }}; // Bag Book Inv Use Map Menu / Center Jump Item
+        constexpr std::array<SDL_Point, 9> compact{{
+            {2, 0}, {1, 0}, {0, 0}, {2, 1}, {0, 1}, {0, 2}, {1, 1}, {4, 0}, {3, 0},
+        }}; // Bag Book Inv Use Menu / Jump Map Item / Center
         const bool fitsWide = app.camera.viewWidth - 563.0f * legacy >= 4 * step + margin;
         const auto cell = (fitsWide ? wide : compact)[static_cast<std::size_t>(index - 9)];
         return {app.camera.viewWidth - margin - size - cell.x * step, margin + cell.y * step, size, size};
@@ -178,6 +245,58 @@ inline SDL_FRect buttonBounds(const App& app, int index)
 }
 
 inline bool contains(SDL_FRect box, SDL_FPoint point) { return SDL_PointInRectFloat(&point, &box); }
+
+inline bool buttonVisible(int index)
+{
+    if (index == bagButton || index == bookButton) return touch.inventoryButtons;
+    return index != recenterButton || touch.camera.panned();
+}
+
+inline std::size_t menuChoices()
+{
+    if (touch.menu == TouchMenu::ClearItem) return 1;
+    if (touch.menu != TouchMenu::Use) return 0;
+    return std::min(usePageSize, touch.useOptions.size() - touch.menuPage);
+}
+
+inline std::size_t menuRows()
+{
+    return menuChoices() + (touch.menu == TouchMenu::Use && touch.useOptions.size() > usePageSize);
+}
+
+inline SDL_FRect menuBounds(const App& app, std::size_t row)
+{
+    const float size = buttonSize(app);
+    const float width = std::min(size * 4.3f, app.camera.viewWidth - size * 0.4f);
+    const float height = size * 0.68f;
+    const float top = (app.camera.viewHeight - menuRows() * height) * 0.5f;
+    return {(app.camera.viewWidth - width) * 0.5f, top + row * height, width, height - size * 0.04f};
+}
+
+inline int menuRowAt(const App& app, SDL_FPoint point)
+{
+    for (std::size_t row = 0; row < menuRows(); ++row) {
+        if (contains(menuBounds(app, row), point)) return static_cast<int>(row);
+    }
+    return -1;
+}
+
+inline void openItemMenu()
+{
+    touch.itemHeld = true;
+    touch.menu = TouchMenu::ClearItem;
+    touch.menuPage = 0;
+}
+
+inline void updateTouchMenus(const App& app)
+{
+    if (!controlsVisible(app) || touch.resumeRequired) {
+        dismissTouchMenus();
+    } else if (touch.action && touch.actionIndex == itemButton && touch.itemShortcut &&
+               !touch.itemHeld && !touch.dragged && SDL_GetTicks() - touch.actionStarted >= itemHoldMs) {
+        openItemMenu();
+    }
+}
 
 inline bool containsStick(const App& app, SDL_FPoint point)
 {
@@ -234,8 +353,144 @@ inline pad::SpellAim slotAim(const App& app, int index)
     return pad::spellAim(nox::client::spellFlags(app.things, slot.id), slot.target);
 }
 
+inline bool pickupHand(CursorType hand)
+{
+    return hand == CursorType::Pickup || hand == CursorType::Caution;
+}
+
+inline void interactWith(App& app, CursorType hand, std::optional<std::uint16_t> drawable,
+                         std::optional<std::uint32_t> extent)
+{
+    if (hand == CursorType::Use) useWithHand(app, extent, drawable);
+    else if (pickupHand(hand) && drawable) tryPickup(app, *drawable);
+    else if ((hand == CursorType::Talk || hand == CursorType::Trade) && drawable) {
+        talkOrTrade(app, hand == CursorType::Talk, *drawable);
+    }
+}
+
+inline std::string useLabel(App& app, CursorType hand, const TypeArt& art)
+{
+    std::string name;
+    if (const auto* thing = app.things.findThing(art.name)) name = prettyName(*thing, app.strings.get());
+    if (name.empty()) {
+        for (const unsigned char c : art.name) {
+            if (std::isupper(c) && !name.empty() && std::islower(static_cast<unsigned char>(name.back()))) {
+                name += ' ';
+            }
+            name += static_cast<char>(c);
+        }
+    }
+    if (pickupHand(hand)) return "Pick up " + name;
+    if (hand == CursorType::Talk) return "Talk to " + name;
+    if (hand == CursorType::Trade) return "Trade with " + name;
+    return "Use " + name;
+}
+
+inline bool checkingUse()
+{
+    return touch.useRequested || touch.chosenUse.has_value();
+}
+
+inline void resolveUse(App& app, const SightMap* sight, const std::set<std::uint32_t>& liveCodes)
+{
+    if (!checkingUse()) return;
+    const auto selected = std::exchange(touch.chosenUse, std::nullopt);
+    touch.useRequested = false;
+    if (!controlsVisible(app) || touch.resumeRequired || (sight && sight->polygon().size() < 3)) return;
+
+    const auto& client = app.live->client();
+    const auto self = app.anchors.find(client.netCode());
+    if (self == app.anchors.end()) return;
+    std::vector<UseTarget> options;
+    const auto add = [&](CursorType hand, std::optional<std::uint16_t> drawable, std::uint32_t extent,
+                         std::uint16_t type, float x, float y, const TypeArt& art) {
+        UseTarget target{hand, drawable, extent, type, std::hypot(x - self->second.x, y - self->second.y), {}};
+        if (!selected || selected->sameTarget(target)) {
+            if (!selected) target.label = useLabel(app, hand, art);
+            options.push_back(std::move(target));
+        }
+    };
+    for (const auto code : touch.nearbyDrawables) {
+        const auto* d = client.world().drawable(code);
+        const auto* art = d ? app.art->get(d->typeId) : nullptr;
+        const auto at = app.anchors.find(code);
+        if (!art || at == app.anchors.end()) continue;
+        const auto& p = at->second;
+        if (sight && !sight->drawableSeen(*art, SightMap::liveKey(code), p.x, p.y, p.z,
+                                          d->special.value_or(0), d->drawn)) continue;
+        const auto hand = handCursor(app, code, nullptr);
+        if (hand && (pickupHand(*hand) || *hand == CursorType::Talk ||
+                     *hand == CursorType::Trade || *hand == CursorType::Use)) {
+            add(*hand, code, 0, d->typeId, p.x, p.y, *art);
+        }
+    }
+    app.view->useablesNear(self->second.x, self->second.y, 80.0f, sight, [&](const MapView::Useable& target) {
+        if (liveCodes.contains(target.extent)) return;
+        if (handCursor(app, std::nullopt, &target) == CursorType::Use) {
+            add(CursorType::Use, std::nullopt, target.extent, 0, target.x, target.y, *target.art);
+        }
+    });
+    if (options.empty()) {
+        centredMessage(app, selected ? "That target is no longer in reach." : "Nothing nearby to use.");
+    } else if (options.size() == 1 || selected) {
+        const auto& target = options.front();
+        interactWith(app, target.hand, target.drawable,
+                     target.drawable ? std::nullopt : std::optional{target.extent});
+    } else {
+        std::ranges::stable_sort(options, {}, &UseTarget::reach);
+        touch.useOptions = std::move(options);
+        touch.menuPage = 0;
+        touch.menu = TouchMenu::Use;
+    }
+}
+
+inline bool handleMenuFinger(App& app, SDL_FingerID id, SDL_FPoint point, bool down, bool release, bool cancelled)
+{
+    if (touch.menuFinger == id) {
+        if (release) {
+            touch.menuFinger.reset();
+            const int row = std::exchange(touch.menuRow, -1);
+            if (!cancelled && row >= 0 && row == menuRowAt(app, point)) {
+                const auto choice = static_cast<std::size_t>(row);
+                if (touch.menu == TouchMenu::ClearItem) {
+                    dismissTouchMenus();
+                    setItemShortcut(app, 0);
+                } else if (choice < menuChoices()) {
+                    auto selection = touch.useOptions[touch.menuPage + choice];
+                    dismissTouchMenus();
+                    touch.chosenUse = std::move(selection);
+                } else {
+                    touch.menuPage += usePageSize;
+                    if (touch.menuPage >= touch.useOptions.size()) touch.menuPage = 0;
+                }
+            }
+        }
+        return true;
+    }
+    if (touch.menu == TouchMenu::None || !down) return false;
+    if (!touch.menuFinger) {
+        touch.menuFinger = id;
+        touch.menuRow = menuRowAt(app, point);
+        if (touch.menuRow < 0) dismissTouchMenus();
+    }
+    return true;
+}
+
 inline void runButton(App& app, int index, SDL_FPoint point)
 {
+    if (index == invButton) {
+        touch.inventoryButtons = !touch.inventoryButtons;
+        return;
+    }
+    if (index == useButton) {
+        touch.useRequested = true;
+        return;
+    }
+    if (index == bagButton || index == bookButton) {
+        touch.inventoryButtons = false;
+        liveControls(app, {index == bagButton ? "ToggleInventory" : "ToggleBook"});
+        return;
+    }
     if (index == recenterButton) {
         touch.camera.recenter();
         return;
@@ -245,6 +500,7 @@ inline void runButton(App& app, int index, SDL_FPoint point)
         return;
     }
     if (index == itemButton) {
+        if (!touch.itemShortcut || touch.dragged) return;
         auto& client = app.live->client();
         for (const auto& [id, item] : client.world().self().inventory) {
             if (item.typeId == touch.itemShortcut) {
@@ -266,9 +522,9 @@ inline void runButton(App& app, int index, SDL_FPoint point)
         }
         return;
     }
-    constexpr std::array actions{"NextSpellSet", "QuickHealth", "QuickMana",
-                                 "ToggleInventory", "ToggleBook", "ToggleQuitMenu", "Jump"};
-    liveControls(app, {actions[static_cast<std::size_t>(index - 6)]});
+    constexpr std::array actions{"NextSpellSet", "QuickHealth", "QuickMana"};
+    if (index <= 8) liveControls(app, {actions[static_cast<std::size_t>(index - 6)]});
+    else liveControls(app, {index == 11 ? "ToggleQuitMenu" : "Jump"});
 }
 
 inline void pointerEvent(App& app, const SDL_TouchFingerEvent& finger, SDL_FPoint raw)
@@ -359,13 +615,10 @@ inline void resolveWorldTap(App& app)
         return;
     }
     const auto hand = handCursor(app, app.cursorHovered, app.cursorUseable ? &*app.cursorUseable : nullptr);
-    if (hand == CursorType::Use) {
-        useWithHand(app, app.cursorUseable ? std::optional{app.cursorUseable->extent} : std::nullopt,
-                    app.cursorHovered);
-    } else if ((hand == CursorType::Talk || hand == CursorType::Trade) && app.cursorHovered) {
-        talkOrTrade(app, hand == CursorType::Talk, *app.cursorHovered);
-    } else if ((hand == CursorType::Pickup || hand == CursorType::Caution) && app.cursorHovered) {
-        tryPickup(app, *app.cursorHovered);
+    if (hand && (*hand == CursorType::Use ||
+                 (app.cursorHovered && (pickupHand(*hand) || *hand == CursorType::Talk || *hand == CursorType::Trade)))) {
+        interactWith(app, *hand, app.cursorHovered,
+                     app.cursorUseable ? std::optional{app.cursorUseable->extent} : std::nullopt);
     } else if (touch.tapMovement) {
         dismissPanels(app);
         touch.destination = target;
@@ -415,6 +668,8 @@ inline bool handleTouch(App& app, const SDL_Event& event)
         touch.stick.reset();
         touch.pointer.reset();
         touch.action.reset();
+        touch.menuFinger.reset();
+        dismissTouchMenus();
         touch.destination.reset();
         touch.pendingSlot.reset();
         touch.attack = false;
@@ -476,6 +731,13 @@ inline bool handleTouch(App& app, const SDL_Event& event)
         return true;
     }
 
+    if (handleMenuFinger(app, id, point, down, release, cancelled)) return true;
+    if (down && touch.inventoryButtons &&
+        (!inside || (!contains(buttonBounds(app, invButton), point) &&
+                     !contains(buttonBounds(app, bagButton), point) && !contains(buttonBounds(app, bookButton), point)))) {
+        touch.inventoryButtons = false;
+    }
+
     const auto& view = app.camera;
     const bool panel = (app.inventory && app.inventory->contains(point.x, point.y, view.viewWidth, view.viewHeight)) ||
                        (app.book && app.book->contains(point.x, point.y, view.viewWidth, view.viewHeight));
@@ -489,7 +751,7 @@ inline bool handleTouch(App& app, const SDL_Event& event)
     if (onPlayfield) {
         onPlayfield = touch.tapMovement || !containsStick(app, point);
         for (int index = 0; onPlayfield && index < static_cast<int>(labels.size()); ++index) {
-            if (index != recenterButton || touch.camera.panned()) onPlayfield = !contains(buttonBounds(app, index), point);
+            if (buttonVisible(index)) onPlayfield = !contains(buttonBounds(app, index), point);
         }
     }
     if (cameraFinger(app, finger, point, onPlayfield)) return true;
@@ -498,7 +760,18 @@ inline bool handleTouch(App& app, const SDL_Event& event)
         touch.dragged |= std::hypot(point.x - touch.actionStart.x, point.y - touch.actionStart.y) > buttonSize(app) * 0.36f;
         if (release) {
             touch.action.reset();
-            if (!cancelled && controlsVisible(app)) runButton(app, touch.actionIndex, point);
+            if (!cancelled && controlsVisible(app)) {
+                const int index = touch.actionIndex;
+                if (index == itemButton && touch.itemShortcut && !touch.itemHeld && !touch.dragged &&
+                    SDL_GetTicks() - touch.actionStarted >= itemHoldMs) {
+                    openItemMenu();
+                }
+                if (index < 6 || ((!touch.itemHeld || index != itemButton) &&
+                                  contains(buttonBounds(app, index), point))) {
+                    runButton(app, index, point);
+                }
+            }
+            if (touch.actionIndex == bagButton || touch.actionIndex == bookButton) touch.inventoryButtons = false;
         }
         return true;
     }
@@ -518,8 +791,7 @@ inline bool handleTouch(App& app, const SDL_Event& event)
         }
         if (release && touch.draggedItemType && app.inventory && app.inventory->dragging() &&
             contains(buttonBounds(app, itemButton), point)) {
-            touch.itemShortcut = *touch.draggedItemType;
-            std::ofstream(backend::settingsDirectory({}) / "item-shortcut") << touch.itemShortcut;
+            setItemShortcut(app, *touch.draggedItemType);
             app.inventory->cancelDrag();
             touch.pointer.reset();
             return true;
@@ -561,11 +833,13 @@ inline bool handleTouch(App& app, const SDL_Event& event)
             return true;
         }
         for (int i = 0; i < static_cast<int>(labels.size()); ++i) {
-            if (i == recenterButton && !touch.camera.panned()) continue;
+            if (!buttonVisible(i)) continue;
             if (!touch.action && contains(buttonBounds(app, i), point)) {
                 touch.action = id;
                 touch.actionIndex = i;
                 touch.actionStart = point;
+                touch.actionStarted = SDL_GetTicks();
+                touch.itemHeld = false;
                 touch.dragged = false;
                 return true;
             }
@@ -641,6 +915,7 @@ inline PadSteer steerTouch(App& app, PadSteer fallback)
 
 inline void drawTouch(const App& app)
 {
+    updateTouchMenus(app);
     if ((!controlsVisible(app) && !touch.resumeRequired) || !app.font) return;
     SDL_SetRenderDrawBlendMode(app.renderer, SDL_BLENDMODE_BLEND);
     const auto label = [&](SDL_FRect box, std::string_view value, float y, float fraction, bool dim) {
@@ -661,14 +936,18 @@ inline void drawTouch(const App& app)
     const auto& self = app.live->client().world().self();
     const auto* bottles = quickbarState(app).bottles;
     for (int i = 0; i < static_cast<int>(labels.size()); ++i) {
-        if (i == recenterButton && !touch.camera.panned()) continue;
+        if (!buttonVisible(i)) continue;
         const auto box = buttonBounds(app, i);
         const auto slot = i < 5 ? app.bars.current()[static_cast<std::size_t>(i)].id : 0;
         const bool itemAssigned = i == itemButton && touch.itemShortcut != 0;
         const bool unavailable = (slot && isWarrior(app) && slot < self.abilityReady.size() && !self.abilityReady[slot]) ||
                                  (bottles && (i == 7 || i == 8) && bottles->count(i - 7) == 0);
-        const bool selected = touch.pendingSlot == i || (i == 9 && app.inventory && app.inventory->isOpen()) ||
-                              (i == 10 && app.book && app.book->isOpen()) ||
+        const bool bagOpen = app.inventory && app.inventory->isOpen();
+        const bool bookOpen = app.book && app.book->isOpen();
+        const bool selected = touch.pendingSlot == i ||
+                              (i == invButton && (touch.inventoryButtons || bagOpen || bookOpen)) ||
+                              (i == bagButton && bagOpen) || (i == bookButton && bookOpen) ||
+                              (i == useButton && touch.menu == TouchMenu::Use) ||
                               (i == mapButton && app.minimap && app.minimap->shown());
         const auto state = touch.action && touch.actionIndex == i ? art::State::Pressed :
                            selected ? art::State::Selected : unavailable ? art::State::Unavailable :
@@ -701,6 +980,24 @@ inline void drawTouch(const App& app)
                 const auto veil = art::inset(box, box.w * 0.12f);
                 SDL_RenderFillRect(app.renderer, &veil);
             }
+        }
+    }
+    for (std::size_t row = 0; row < menuRows(); ++row) {
+        const auto box = menuBounds(app, row);
+        const auto state = touch.menuRow == static_cast<int>(row) && touch.menuFinger
+                               ? art::State::Pressed : art::State::Ready;
+        art::tile(app.renderer, box, state);
+        const std::string_view title = touch.menu == TouchMenu::ClearItem ? "Clear shortcut" :
+            row < menuChoices() ? std::string_view(touch.useOptions[touch.menuPage + row].label) : "More choices";
+        const int pixels = std::max(12, static_cast<int>(box.h * 0.29f));
+        const auto lines = app.font->wrap(title, pixels, box.w - box.h * 0.6f);
+        const auto count = std::min<std::size_t>(2, lines.size());
+        const float lineHeight = app.font->lineHeight(pixels);
+        float y = box.y + (box.h - count * lineHeight) * 0.5f;
+        for (std::size_t line = 0; line < count; ++line) {
+            const float width = app.font->measure(lines[line], pixels);
+            app.font->draw(lines[line], box.x + (box.w - width) * 0.5f, y, pixels, {252, 228, 183, 255});
+            y += lineHeight;
         }
     }
 }

@@ -226,6 +226,12 @@ inline const std::filesystem::path& settingsDirectory""")
     replace(staging, "noxsdl/src/main.cpp", "SightMap::blockerArea(app.camera)", "SightMap::blockerArea(sightView)")
     replace(staging, "noxsdl/src/main.cpp", "app.sight.build(app.camera, app.view->walls()",
             "app.sight.build(sightView, app.view->walls()")
+    replace(staging, "noxsdl/src/main.cpp",
+            "    updatePending(app); // (a map editor",
+            """#if defined(SDL_PLATFORM_ANDROID)
+    noxsdl::android::resolveUse(app, sight, liveCodes);
+#endif
+    updatePending(app); // (a map editor""")
     replace(staging, "noxsdl/src/main.cpp", "            extra = liveSprites(*app, markers, healthBars);",
             """            extra = liveSprites(*app, markers, healthBars);
 #if defined(SDL_PLATFORM_ANDROID)
@@ -246,6 +252,24 @@ inline const std::filesystem::path& settingsDirectory""")
 #endif
     const float cursorX = cursor.x;
     const float cursorY = cursor.y;""")
+    replace(staging, "noxsdl/src/live_scene.cpp",
+            "    const bool seeInvisible = seesInvisible(client);",
+            """    const bool seeInvisible = seesInvisible(client);
+#if defined(SDL_PLATFORM_ANDROID)
+    android::touch.nearbyDrawables.clear();
+    const auto useFrom = android::checkingUse() ? client.position() : std::nullopt;
+#endif""")
+    replace(staging, "noxsdl/src/live_scene.cpp",
+            "        // (noxcpp) The game controller's aim and A: the creatures and the things near us in sight.",
+            """#if defined(SDL_PLATFORM_ANDROID)
+        // Keep the same hoverable drawables as the native interaction. Touch checks sight
+        // once this frame's player-centered polygon is available.
+        if (useFrom && pad::distance({static_cast<float>(useFrom->first), static_cast<float>(useFrom->second)},
+                                     {p.x, p.y}) <= 130.0f && hoverable(netCode, d, *a)) {
+            android::touch.nearbyDrawables.push_back(netCode);
+        }
+#endif
+        // (noxcpp) The game controller's aim and A: the creatures and the things near us in sight.""")
     replace(staging, "noxsdl/src/main.cpp", "    const PadSteer steer = padSteer(app);",
             """    auto steer = padSteer(app);
 #if defined(SDL_PLATFORM_ANDROID)

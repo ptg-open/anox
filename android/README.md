@@ -76,6 +76,15 @@ the separate **Attack** button, potion shortcuts, and **Set** control as before.
 Tap **Map** to show or hide the minimap in the upper-left corner. The Map
 button stays lit while the map is open, and you can keep moving.
 
+Tap **Inv** to reveal **Bag** and **Book**. Choosing one or touching elsewhere
+hides the extra buttons. Drag an item from Bag onto **Item** to assign the
+shortcut. Press and hold the assigned Item button, then tap **Clear shortcut**
+to empty the slot.
+
+Tap **Use** to pick up an item, talk to someone, or operate an object within
+reach. If there are several choices, tap the one you want. The game keeps
+running while the list is open. Touch outside the list to dismiss it.
+
 ## Transfer a campaign save
 
 Quit gameplay before transferring saves. On the Mac, save slots live in

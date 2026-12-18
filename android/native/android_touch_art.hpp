@@ -107,14 +107,24 @@ inline void icon(SDL_Renderer* renderer, SDL_FRect box, int index, SDL_FColor co
                   {.78f,.58f},{.60f,.36f},{.60f,.18f}});
         ink.line({{.30f,.62f},{.70f,.62f}});
         break;
-    case 9: // Bag
+    case 16: // Bag
         ink.line({{.20f,.35f},{.80f,.35f},{.83f,.80f},{.17f,.80f},{.20f,.35f}});
         ink.line({{.34f,.35f},{.40f,.18f},{.60f,.18f},{.66f,.35f}});
         ink.line({{.21f,.47f},{.50f,.62f},{.79f,.47f}});
         break;
-    case 10: // Book
+    case 17: // Book
         ink.line({{.50f,.32f},{.33f,.22f},{.14f,.23f},{.14f,.73f},{.33f,.71f},{.50f,.83f},
                   {.67f,.71f},{.86f,.73f},{.86f,.23f},{.67f,.22f},{.50f,.32f},{.50f,.83f}});
+        break;
+    case 9: // Inventory drawer
+        ink.line({{.17f,.20f},{.83f,.20f},{.83f,.77f},{.17f,.77f},{.17f,.20f}});
+        ink.line({{.17f,.45f},{.83f,.45f}});
+        ink.line({{.42f,.60f},{.58f,.60f}});
+        break;
+    case 10: // Hand
+        ink.line({{.38f,.83f},{.21f,.57f},{.23f,.49f},{.31f,.48f},{.41f,.60f},
+                  {.41f,.20f},{.47f,.15f},{.54f,.20f},{.54f,.45f},{.62f,.40f},
+                  {.69f,.46f},{.75f,.43f},{.81f,.50f},{.79f,.71f},{.70f,.83f},{.38f,.83f}});
         break;
     case 11:
         for (float y : {.30f,.50f,.70f}) ink.line({{.22f,y},{.78f,y}});
