@@ -1,0 +1,5990 @@
+# NoX Core's own text: 한국어 (Korean). UTF-8; written by noxsdl/l10n/l10n.py (extract, apply, format).
+# Machine translation unless marked @ok (a native speaker checked it).
+# [section], then "name = text": the key is section.name; name[one] [few] [many] [other] give a
+# plural's forms. @stale: the English changed since (shown in English until translated again).
+# Keep every {placeholder}, %d and ## id. \n is a new line, \t a tab, \s a space at either end,
+# \\ a backslash, \@ an @ starting a text's last word. CONTRIBUTING.md has the whole format.
+
+[book]
+mod_cooldown = 재사용 대기 {s}초
+mod_tab = 모드 능력
+
+[console.load]
+ambiguous = {map} 맵이 여러 모드에 있습니다({mods}). 불러올 맵을 지정하세요. 예: load {mod}/{map}
+mod_data = {map} 맵은 자체 게임 데이터를 쓰는 {mod} 모드의 맵입니다. 이 맵을 플레이하려면 {mod} 게임을 호스트하세요.
+name_taken = 이 게임에는 이미 {map}(이)라는 자체 맵이 있어서, 같은 이름의 {mod} 맵은 여기서 불러올 수 없습니다.
+party_busy = 지금은 파티가 {map}(으)로 갈 수 없습니다(저장 중이거나 호스트가 쓰러져 있음). 잠시 후 다시 시도하세요.
+
+[content.audio]
+nothing_to_play = 재생할 것이 없음
+
+[content.background]
+black = 검정
+checker = 체크무늬
+grey = 회색
+magenta = 마젠타
+white = 흰색
+
+[content.browser]
+changed_only = 변경된 것만
+changed_only_tip = 콘텐츠 팩이 변경하는 레코드만 표시합니다(검색 중에는 검색어와 일치하는 것만)
+first_5000 = \s(처음 5000개)
+missing = 없음
+n_changed = {n}개 변경됨
+n_found = {n}개 찾음
+play = 재생
+search_hint = 모든 파일의 레코드 검색
+
+[content.changes]
+col_change = 변경
+col_reach = 적용 범위
+col_what = 대상
+hd_pack_image = HD 팩 #{index}  {name}
+hd_put_in = HD 이미지 넣음
+hd_removed = HD 이미지 제거됨
+image_replaced = 이미지 교체됨
+made_like = {name}처럼 만듦
+more_variants = \s(+{n}개 더)
+new_type = thing.bin  새 타입 {name}
+none = 변경 없음: 모두 게임 파일 그대로입니다.
+removed = 제거됨
+revert = 되돌리기
+sound_from = {file}에서
+sound_in_pack = 팩에 있음
+sound_taken_out = 팩에서 뺌
+stock_new_type = (새 타입)
+stock_none = (없음)
+value_removed = {stock} -> 제거됨
+
+[content.character]
+beard = 수염
+body = 몸(모든 색상)
+cloth_colour = {garment}  (UserColor{n})
+clothes = 옷(modifier.bin의 UserColor1-32)
+clothes_note = .plr 파일은 이 32가지 중 하나를 지정합니다. 색상은 modifier.bin에 있습니다\n(콘텐츠 팩의 modifier.patch로 바꿀 수 있으며, 그 팩을 가진 모든 플레이어에게 적용됩니다).
+conjurer = 소환사
+doll_note = 캐릭터 생성 화면에서 보이는 모습입니다.
+game_install = {folder}에 GAME.EXE가 있습니다(게임 설치 폴더). 다른 곳에 저장하세요
+games_colours = 게임 색상...
+games_colours_tip = 이 부분에 대한 캐릭터 생성 화면의 32가지 색상
+goatee = 염소수염
+hair = 머리카락
+in_game_folder = 게임 폴더 안입니다. 다른 곳(예: 게임 사본)에 저장하세요
+man = 남성
+multiplayer = 멀티플레이 캐릭터.
+mustache = 콧수염
+name_length = 이름은 1~24자입니다.
+no_doll = (캐릭터 인형 그림이 video.bag에 없습니다)
+no_file_name = 파일 이름이 없습니다
+off_bald = 끔: 대머리
+off_none = 끔: 없음
+pants = 바지
+plr_filter = Nox 캐릭터
+quest = 퀘스트 캐릭터.
+same_file = 원래 읽어 온 파일입니다. 새 파일로 저장하세요
+save_tip = 새 .plr 파일을 씁니다(이 파일을 덮어쓰지 않으며 게임 폴더에도 쓰지 않습니다). 플레이하려면\n게임 사본의 Save 폴더에 넣으세요.
+shirt = 셔츠
+shirt_trim = 셔츠 장식
+shoe_trim = 신발 장식
+shoes = 신발
+skin = 피부
+solo = 솔로 캐릭터.
+warrior = 전사
+who = {class}, 레벨 {level}, {sex}. {kind}
+wizard = 마법사
+woman = 여성
+
+[content.check]
+bad_colour = 색상은 0-255 사이의 숫자 세 개(r g b)여야 합니다. 그렇지 않으면 게임이 파일 전체를 거부합니다
+bad_slot = 슬롯은 COLOR1 .. COLOR6이어야 합니다. 그렇지 않으면 게임이 파일 전체를 거부합니다
+no_numbers = 숫자 없음
+not_number = 숫자가 아닙니다(게임은 0으로 읽습니다)
+not_whole = 정수가 아닙니다(게임은 {n}(으)로 읽습니다)
+outside_range = {value}은(는) {min} .. {max} 범위를 벗어납니다
+too_many_numbers = 숫자가 255개를 넘습니다(게임은 처음 255개만 읽습니다)
+unknown_name = '{name}'은(는) 게임이 모르는 이름입니다(아무 효과 없음)
+unknown_sound = '{name}'은(는) 게임의 사운드 이름이 아닙니다. 소리가 나지 않습니다
+word_not_number = '{word}'은(는) 숫자가 아닙니다(게임은 0으로 읽습니다)
+
+[content.common]
+cancel = 취소
+cant_save = 저장할 수 없습니다: {error}
+files_exist = 다음 파일이 이미 있으며 교체됩니다:{files}
+no = 아니요
+not_saved = 저장되지 않음: {why}
+not_there = 없음: {why}
+ok = 확인
+overwrite_title = 덮어쓸까요?
+play = 재생
+replace_ask = {file}이(가) 이미 있습니다. 교체할까요?
+replace_title = 교체할까요?
+saved_file = {file} 저장됨
+show_in_folder = 폴더에서 보기
+thing_bin_not_loaded = thing.bin을 불러오지 못했습니다.
+yes = 예
+
+[content.compare]
+empty = 빈 이미지(0 x 0): 아무것도 그리지 않음
+fill = video.bag으로 채우기
+fill_tip = HD 창에서, 팩에 HD 이미지가 없는 프레임은 NoX Core가 그리는 것처럼 video.bag 이미지로 표시합니다
+fit = 맞춤
+loading = 불러오는 중...
+no_bag_image = 여기에는 video.bag 이미지가 없음
+no_hd = 이 슬롯에 대한 HD 이미지가 팩에 없음
+no_pack = 열린 이미지 팩 없음
+side_by_side = 나란히 보기
+stand_in = 이 프레임의 HD 이미지가 팩에 없음: video.bag 이미지 표시 중
+tab_tip = Tab 키로 video.bag과 HD를 전환합니다
+tint = 색조
+tint_tip = 재질 슬롯 픽셀(데이터에서는 회색이며 게임이 색을 입힘)을 샘플 색상으로 칠합니다
+zoom = 확대 {n}x
+
+[content.dialog]
+image_pack_filter = 이미지 팩
+
+[content.field.equip]
+armor_value = 갑옷: 공격 피해 중 막아 내는 비율.
+classuse = 사용할 수 있는 직업들을 '+'로 연결(없으면 누구나). 장착 가능 여부는 호스트가 정합니다. 경고 커서와 다른 무기로의 자동 전환은 플레이어 자신의 사본이 정하므로, 팩이 없는 플레이어는 이 부분이 다르게 보입니다(동기화 오류는 없음).
+color1 = 아이템의 회색 부분을 칠하는 재질 색상 1(r g b).
+color2 = 재질 색상 2.
+color3 = 재질 색상 3.
+color4 = 재질 색상 4.
+color5 = 재질 색상 5.
+color6 = 재질 색상 6.
+damage_coefficient = 무기: REQUIRED_STRENGTH를 넘는 힘 1포인트당 추가되는 피해.
+damage_min = 무기: 최소 피해.
+damage_type = 무기: 피해 유형. 원작 게임의 리더가 읽습니다(모르는 이름이면 파일 전체가 실패). NoX Core에서는 쓰지 않습니다.
+desc = 이름의 문자열 ID.
+durability = 네트워크 게임에서의 내구도.
+effectiveness = 효율 수식어가 다시 칠하는 색상 슬롯.
+material = 재질 수식어가 다시 칠하는 색상 슬롯.
+primaryenchantment = 첫 번째 인챈트가 다시 칠하는 색상 슬롯.
+range = 무기: 근접 공격이 사용자의 가장자리 너머로 닿는 거리, 또는 원거리 무기의 사거리. (봇은 자신의 사본으로 계획합니다.)
+required_strength = 무기: 다루는 데 필요한 힘.
+secondaryenchantment = 두 번째 인챈트가 다시 칠하는 색상 슬롯.
+
+[content.field.gamedata]
+arrow_trap_damage = 화살 함정의 피해, 독구름의 지속 시간(초).
+base_health = 솔로: 모든 직업이 시작하는 레벨 1 능력치.
+berserker_charge_delay = 전사 능력을 다시 쓸 수 있을 때까지의 프레임 수(HUD의 쿨다운에 표시).
+berserker_charge_duration = 능력 지속 시간(프레임). (봇은 자신의 사본을 읽습니다.)
+berserker_damage = 버서커 돌진: 타격 피해, 기절, 벽에 부딪힐 때 잃는 체력 비율.
+bolt_solo_damage_min = 솔로: 궁수 화살의 최소 피해.
+burn_duration = 타오르는 불꽃의 지속 시간. 복수의 주먹과 메테오.
+camper_radius_sq = 캠핑 방지: 반경(제곱)과 타이머.
+counterspell_range = 반마법과 반전의 반경.
+death_ball_collide_damage = 죽음의 구체 피해와 폭발.
+death_ray_out_radius = 죽음의 광선의 반경과 피해.
+default_ammo_amount = 새 화살통에 든 화살 또는 차크람 수.
+earthquake_range = 지진의 반경, 피해, 화면 흔들림.
+energy_bolt_trap_cost = 함정에 넣은 주문의 마나 비용(퀵바 음영의 기준).
+fear_enchant_duration = 인챈트 지속 시간(프레임).
+field_guide_damage_bonus = 솔로: 몬스터 도감에 있는 생물에 대한 피해 배율.
+fire_spell_protection = 보호 인챈트의 피해 감소량(위력별).
+fireball_speed_coeff = 화염구 속도, 당기기와 밀기의 힘(위력별).
+flagball_poss_duration = 플래그볼: 플레이어가 공을 들고 있을 수 있는 프레임 수, 공의 복귀 속도.
+generator_max_active_creatures_high = 생성기 설정별로 유지하는 살아 있는 생물의 최대 수, 주변 몬스터 수 상한.
+item_damage_percentage = 착용한 아이템(또는 막는 방패)이 받는 공격 피해 비율.
+kotr_king_kills_pawn_points = 왕국의 왕 점수.
+lightning_range = 번개와 에너지 볼트: 사거리, 피해, 볼트가 계속 타격하는 시간.
+magic_missile_count = 시전당 미사일 또는 픽시 수와 동시에 존재할 수 있는 최대 수(위력별, 상한에 이르면 주문이 회색이 됨).
+magic_missile_damage = 매직 미사일의 피해, 추적 범위, 밀어내기.
+mana_bomb_init_power = 마나 폭탄의 충전, 폭발, 흔들림.
+mana_bomb_out_radius = 마나 폭탄의 외곽 폭발 반경(충전 중 불꽃 고리로 표시).
+mana_drain_coeff = 마나 흡수, 생명 전달, 순간이동 전 지연.
+mana_drain_range = 마나 흡수의 사거리. (봇은 자신의 사본으로 계획합니다.)
+max_extra_lives = 퀘스트: 추가 목숨 최대 수, 시작 시 목숨.
+max_harpoon_distance = 작살의 사거리, 지속 시간, 피해, 당기는 힘.
+max_harpoon_flight_distance = 작살이 날아가는 최대 거리. (봇은 자신의 사본으로 계획합니다.)
+max_trap_count = 플레이어가 가질 수 있는 글리프 함정과 폭탄병의 최대 수, 글리프의 범위.
+minions_always_stage = 퀘스트 스테이지: 항상 보스 등장, 워프 게이트 닫힘, 출구 카운트다운.
+oblivion_staff_recharge_rate = 망각의 지팡이 재충전 프레임, 한 플레이어가 가질 수 있는 자연의 힘 지팡이 최대 수.
+pixie_return_timeout = 픽시와 유도 주문이 포기하기까지의 시간(초).
+player_difficulty_delta = 퀘스트 난이도: 추가 플레이어당 증가량, 플레이어가 받는 피해, 몬스터 체력.
+quest_durability_multiplier = 퀘스트: 무기와 갑옷 내구도, 지팡이 충전량.
+quest_hardcore_stage = 퀘스트: 하드코어 생성, 생성기 체력 상한.
+quest_spell_worth_multiplier = 퀘스트 상점 가격, 상점이 앙크 판매를 멈추는 스테이지, 수리 가격.
+quest_vamp_dur_multiplier = 퀘스트: 흡혈 지속 시간 배율.
+shield_duration = 역장의 지속 시간과 내구력, 표식의 위력당 프레임 수.
+shock_damage = 충격의 방전 피해, 흡혈의 피해 흡수 비율(위력별).
+shock_trap_damage = 함정 속 충격, 플라즈마, 하급 치유, 언데드 퇴치가 파괴하는 언데드 체력.
+spawn_rate_high_value = 생성 속도 설정별 생성기의 생성 간격.
+sudden_death_countdown = 서든 데스의 시점과 발동 조건.
+summon_duration = 생물 크기별 소환 지속 시간, 크기와 위력별 매혹 지속 시간.
+urchin_stone_damage = 던진 돌과 임프 사격의 피해.
+warrior_max_health = 직업의 최대 체력(능력치 화면에 표시).
+warrior_max_mana = 직업의 최대 마나.
+warrior_max_speed = 직업의 최대 속도.
+warrior_max_strength = 직업의 최대 힘.
+xp_table = 레벨마다 필요한 경험치(능력치 화면에 다음 값이 표시됨).
+zombie_dead_duration = 좀비가 쓰러져 있는 최소 및 최대 프레임 수.
+
+[content.field.modifier]
+allowed_armor = 무작위 보상이 이 수식어를 붙일 수 있는 갑옷.
+allowed_position = PRIMARY, SECONDARY 또는 둘 다('+'로 연결), 또는 NULL.
+allowed_weapons = 무작위 보상이 이 수식어를 붙일 수 있는 무기(이름을 +와 -로 연결).
+attackeffect = 공격 시: 효과 함수와 그 수치(수치는 감정 화면에도 표시됨).
+attackpredamageeffect = 피해 전: 흡혈, 중독...
+attackprehiteffect = 적중 전: 기절, 화염, 밀어내기...
+color = 아이템 슬롯을 칠하는 색상(r g b).
+defendcollideeffect = 무언가가 착용자에게 닿을 때.
+defendeffect = 착용자가 공격받을 때: 갑옷 또는 내구도 배율.
+desc = 아이템 이름에 붙는 단어(문자열 ID).
+disengageeffect = 벗을 때.
+engageeffect = 착용할 때(속도...).
+identifydesc = 감정 화면에 표시되는 설명.
+primarydesc = 인챈트: 첫 번째로 붙을 때 추가되는 단어.
+secondarydesc = 인챈트: 두 번째로 붙을 때 추가되는 단어.
+updateeffect = 착용 중 일정 간격으로(재생...).
+worth = 아이템 가격에 더해지는 값.
+
+[content.field.monster]
+dead_function = 죽어 있는 동안 실행되는 엔진 함수(NULL은 없음).
+die_function = 죽을 때 실행되는 엔진 함수(NULL은 없음).
+experience = MOD만 읽습니다(nox.monsterInfo). 처치 시 얻는 경험치는 thing.bin의 EXPERIENCE입니다.
+flee_range = 도망칠 때 달아나는 거리.
+health = 체력(thing.bin의 HEALTH보다 우선).
+melee_attack_damage = 공격 한 번의 피해.
+melee_attack_damage_type = 공격의 피해 유형.
+melee_attack_frame = 공격이 적중하는 애니메이션 프레임.
+melee_attack_impact = 공격이 밀쳐 내는 세기.
+melee_attack_max_delay = 공격 사이의 최대 프레임 수.
+melee_attack_min_delay = 공격 사이의 최소 프레임 수.
+melee_attack_poison_chance = 공격이 중독시킬 확률(퍼센트).
+melee_attack_poison_max = 공격으로 쌓이는 독의 최대치.
+melee_attack_poison_strength = 공격 한 번에 더해지는 독.
+melee_attack_range = 공격이 닿는 거리.
+melee_strike_function = 공격 시 실행되는 엔진 함수(NULL은 없음).
+missile_attack_frame = 발사체가 나가는 애니메이션 프레임.
+missile_attack_max_delay = 사격 사이의 최대 프레임 수.
+missile_attack_min_delay = 사격 사이의 최소 프레임 수.
+missile_attack_range = 사격을 시작하는 거리.
+missile_name = 발사하는 오브젝트(NULL은 없음).
+move_sound_frame_a = 발소리를 내는 걷기 프레임.
+move_sound_frame_b = 발소리를 내는 다른 걷기 프레임.
+questhealth = 퀘스트가 난이도에 따라 조정하는 체력.
+resume_ratio = 다시 싸우기 시작하는 체력 비율.
+retreat_ratio = 후퇴하는 체력 비율(0은 후퇴 안 함).
+run_multiplier = 걷기 대비 달리기 속도 배율.
+speed = 걷기 속도(프레임당 1단위가 32).
+status = 행동 플래그('+'로 연결).
+
+[content.field.soundset]
+die_sound = 죽을 때.
+engage_sound = 싸움을 시작할 때.
+flee_sound = 도망칠 때.
+idle_sound = 대기 중 가끔.
+injured_sound = 다쳤을 때.
+listen_sound = 무언가를 들었을 때.
+melee_attack_hitting_sound = 공격이 적중할 때.
+melee_attack_init_sound = 공격을 준비할 때.
+melee_attack_missing_sound = 공격이 빗나갈 때.
+melee_attack_sound = 공격할 때.
+missile_attack_init_sound = 사격을 조준할 때.
+missile_attack_sound = 사격할 때.
+move_sound = 발소리(MOVE_SOUND_FRAME_A와 _B에서).
+recognize_sound = 적을 발견했을 때.
+retreat_sound = 후퇴할 때.
+spell_init_sound = 주문을 시작할 때.
+taunt_sound = 공격이 적중한 뒤.
+threaten_sound = 위협할 때.
+
+[content.field.thing]
+audioloop = 계속 재생되는 사운드.
+carrycapacity = 들 수 있는 양.
+class = 클래스들을 '+'로 연결(MONSTER, WEAPON, IMMOBILE...). 맵의 오브젝트 중 각 플레이어가 직접 불러올 것과 서버가 보낼 것을 정합니다. 값이 다른 플레이어는 오브젝트가 두 번 보이거나 아예 보이지 않을 수 있습니다.
+clientupdate = 플레이어가 실행하는 그리기 업데이트.
+collide = 충돌 함수. 플레이어가 직접 불러올 맵 오브젝트를 판단하는 기준의 일부입니다.
+create = 생성 함수.
+damage = 피해 함수.
+damagesound = 맞았을 때의 사운드 함수.
+description = 설명의 문자열 ID(감정 화면).
+die = 죽음 함수.
+draw = 그리는 방식: 애니메이션. 서버는 몬스터와 플레이어의 공격 시점을 이 프레임으로 맞춥니다.
+drop = 버리기 함수.
+experience = 처치 시 얻는 경험치.
+extent = 충돌 모양(CIRCLE r, BOX w h). 플레이어는 자신의 사본을 그리기에만 씁니다.
+flags = 오브젝트 플래그를 '+'로 연결(NO_COLLIDE, SHADOW...). CLASS와 함께, 플레이어가 직접 불러올 오브젝트를 정합니다.
+health = 체력(몬스터는 monster.bin의 값을 씀).
+init = 초기화 함수.
+lifetime = 플레이어 화면에 그려지는 시간(효과).
+lightcolor = 내는 빛의 색상(r g b).
+lightdirection = 빛의 방향.
+lightintensity = 빛의 밝기.
+lightpenumbra = 빛의 부드러운 가장자리.
+mass = 밀기 어려운 정도.
+material = 재질: 충돌음과 떨어지는 소리를 정합니다.
+menuicon = 인벤토리 그림(video.bag 이미지). 서버는 이 값이 있는 타입만 저장 파일에 씁니다.
+pickup = 줍기 함수.
+prettyimage = 큰 그림(video.bag 이미지).
+prettyname = 이름의 문자열 ID(툴팁).
+size = 그리기 상자(w h).
+speed = 속도.
+subclass = 하위 클래스들을 '+'로 연결(SWORD, SMALL_MONSTER...).
+unused = 원작 게임의 타입 리더는 읽지만 NoX Core에서는 읽지 않습니다.
+update = 업데이트 함수(와 그 수치).
+use = 사용 함수(완드: 충전량, 발사체, 속도, 사운드).
+weight = 무게.
+worth = 상점 가격.
+xfer = 맵이 오브젝트 레코드를 저장하는 방식: 이 타입의 모든 맵 오브젝트를 양쪽 모두 이것으로 읽습니다.
+z = 그려지는 높이.
+zsize = 그리기 높이 범위.
+
+[content.files]
+not_found = 찾을 수 없음
+
+[content.font]
+about_old = 원작 게임의 비트맵 글꼴: 글리프 {glyphs}개, 높이 {rows}픽셀(줄 간격 {height}), 구형 레이아웃. NoX Core는 자체 텍스트를 TrueType 글꼴로 그립니다. 이것은 GAME.EXE가 표시하는 글꼴입니다.
+about_tagged = 원작 게임의 비트맵 글꼴: 글리프 {glyphs}개, 높이 {rows}픽셀(줄 간격 {height}), "tNoF" 레이아웃. NoX Core는 자체 텍스트를 TrueType 글꼴로 그립니다. 이것은 GAME.EXE가 표시하는 글꼴입니다.
+characters = 문자: {ranges}
+palette_about = 원작 게임의 256색과 그 표({sections}). GAME.EXE는 8비트 모드에서만 읽으며, NoX Core와 16비트 게임은 사용하지 않습니다.
+sample_hint = 입력하면 이 글꼴로 표시됩니다
+shade_blend = 음영 맵(색상당 밝기 32단계)과 혼합 표(각 쌍의 혼합색)
+
+[content.form]
+add = 추가
+add_line = 줄 추가...
+add_variant = 변형 추가
+cant_play_file = 그 파일을 재생할 수 없습니다: {error}
+col_network = 네트워크(아레나)
+col_read_by = 읽는 쪽
+col_solo = 솔로
+csf_not_loaded = nox.csf를 불러오지 못했습니다.
+draw_bytes = {type}(애니메이션 데이터 {n}바이트, 미리보기와 스프라이트에 표시됨)
+file_not_loaded = {file}을(를) 불러오지 못했습니다.
+filter_hint = 필터
+games_own = 게임 원래 값: {value}
+in_pack = 콘텐츠 팩에 있음
+key_unread = 게임은 이 키를 읽지 않습니다.
+key_unread_noxcore = NoX Core는 이 키를 읽지 않습니다.
+locked = (잠김)
+locked_tip = 타입의 {key}은(는) 바뀌지 않습니다. 모든 플레이어의 게임과 맵이 이 값으로 오브젝트를 읽기 때문입니다.\n새 타입(이것처럼 새 타입...)은 자신의 값을 직접 고릅니다.
+name = 이름
+name_mods_only = 게임은 이 이름을 읽지 않습니다. 게임 모드 MOD는 호스트에서 읽을 수 있습니다(nox.gameNumber).
+name_rule = 영문자, 숫자, '_'만 쓰며 영문자로 시작합니다. 다른 타입에 없는 이름이어야 합니다.
+new_type_about = thing.bin의 타입 뒤에 추가됩니다. CLASS, XFER, FLAGS, COLLIDE, MENUICON은 직접 정할 수 있습니다.\n이 팩으로 호스팅한 게임에는 같은 팩을 가진 NoX Core 게임만 들어올 수 있습니다(원본 게임 플레이어는 참가 불가).
+new_type_button = 이것처럼 새 타입...
+new_type_like = 타입 {n}: 이 팩의 새 타입, {like}처럼 만듦.
+new_type_made_like = 이 팩의 새 오브젝트 타입으로, {name}처럼 만듭니다. 줄, 애니메이션, 그림을 복사한 뒤 원하는 대로 바꾸세요.
+new_type_tip = 이 팩의 새 타입: {name}의 사본이며, CLASS를 포함한 줄을 직접 정합니다.
+new_type_title = 새 타입
+new_type_warning = 타입을 추가하는 팩은 게임의 타입 목록을 바꿉니다. 게임끼리는 타입을 번호로 주고받으므로,\n이 팩으로 호스팅한 게임에는 같은 팩을 가진 NoX Core 게임만 들어올 수 있습니다. 원본 게임 플레이어와\n팩이 없는 NoX Core 플레이어는 참가할 수 없습니다.
+no_monster_record = monster.bin에 {name}이(가) 없습니다. 몬스터로서 자신의 줄에 있는 수치만 가집니다(monster.bin의 힘, 속도,\n주문 없음). 팩의 monster.patch에 레코드를 추가하면 이를 줄 수 있습니다.
+none = (없음)
+not_in_file = {file}에 없습니다.
+not_set = (설정 안 됨)
+null_none = NULL(없음)
+one_word = 이곳의 값은 한 단어입니다('+'로만 단어를 이을 수 있음). 그렇지 않으면 게임이 다음 단어를 키로 읽습니다.
+own_line = 게임 원래 대사, dialog 폴더에서.
+own_sample = 게임 원래 샘플, Audio.bag에서.
+pick_pack = 변경 사항은 콘텐츠 팩에 들어갑니다. 저장하기 전에 위에서 팩을 고르세요(또는 새로 만드세요).
+play_packs = 팩의 것 재생
+reach_tip = \n\n적용 범위: {reach}. {docs}
+read_by_both_structural = 양쪽 모두!
+read_by_mods = MOD
+read_by_nothing = 없음
+read_in = \n읽는 파일: {files}.
+remove = 제거
+remove_label = 레이블 제거
+remove_label_tip = 그러면 게임이 이 레이블을 쓰던 곳에 아무것도(또는 레이블 이름을) 표시하지 않습니다.
+remove_new_type = 이 새 타입 제거
+remove_tip = 이 타입의 {key} 줄을 모두 제거합니다
+remove_variant = 이 변형 제거
+removed_own = (제거됨, 게임 원래 값: {value})
+replace_again = 다시 교체...
+replace_wav = .wav로 교체...
+replaced_by = {file}(으)로 교체됨
+replaced_by_unsaved = {file}(으)로 교체됨(팩을 저장할 때 복사됨)
+sound_reach = 플레이어 자신의 게임이 재생합니다(클라이언트 표시). 팩을 설치한 사람만 들을 수 있습니다.
+speech_file = 음성 파일:
+string_removed = (팩이 제거함, 게임 원래 텍스트: {text})
+strings_reach = 호스트가 텍스트로 보내는 문구(맵 스크립트의 Print / PrintToAll / Chat, 서버 메시지)는 호스트의 팩을 따라\n모두에게 적용됩니다. 나머지(메뉴, HUD, 이름, 레이블로 보내는 대사)는 각 플레이어 자신의 게임에서 나오므로\n팩을 설치한 사람만 볼 수 있습니다.
+text_longer = {n}자, 게임 원래 {own}자: 게임이 표시하는 곳에 들어가는지 확인하세요.
+type_number = 타입 {n}: thing.bin에서의 번호로, 맵과 네트워크가 사용합니다(타입은 절대 이동하지 않음).
+unwritable = 이 값은 게임이 다시 읽을 수 있는 형태로 쓸 수 없습니다.
+value_hint = 값
+wav_filter = Wave 사운드
+wav_taken = {file}: {seconds}초, {rate} Hz{stereo}
+wav_tip = .wav 파일은 팩의 {folder} 폴더에 {name}.wav로 들어갑니다(WAV 안의 PCM, IMA ADPCM 또는 MP3. 원작 게임의\n오디오 폴더는 PCM만 제대로 재생합니다).
+
+[content.group]
+armour = 갑옷
+books = 책
+doors = 문
+effectiveness = 효율
+elevators = 엘리베이터
+enchantments = 인챈트
+exits = 출구
+fire = 불
+food = 음식과 물약
+generators = 생성기
+keys = 열쇠
+lights = 조명
+materials = 재질
+missiles = 발사체
+monsters = 몬스터
+new_types = 새 타입(이 팩)
+no_class = 클래스 없음
+no_file = (파일 없음)
+obstacles = 장애물
+players = 플레이어
+scenery = 배경 장식
+teleporters = 텔레포터
+treasure = 보물
+triggers = 트리거
+wands = 완드
+weapons = 무기
+
+[content.image_type]
+floor_tile = 바닥 타일
+full_5551 = 전체 이미지(RGBA5551)
+rle = 런 렝스 스프라이트
+rle_4444 = 런 렝스 스프라이트(RGBA4444)
+rle_565 = 런 렝스 스프라이트(RGB565)
+tile_edge = 타일 경계
+unknown = 알 수 없음
+
+[content.images]
+add_hd = HD 이미지 추가...
+all_types = 모든 타입
+bc7 = 새 HD 이미지를 BC7로
+bc7_tip = NoX Core의 HD 팩처럼 밉맵을 포함한 BC7로 저장합니다(끄면 무손실)
+bytes_in_segment = 세그먼트 {segment}의 {n}바이트
+count_selected = 이미지 {n}개, {selected}개 선택됨
+edited_only = 편집한 것만
+edited_removed = 제거됨(팩과 함께 저장)
+edited_suffix = \s ·  편집됨
+edited_unsaved = 예(아직 저장 안 됨)
+extra_slot = 추가 팩 슬롯
+extra_slot_paren = (추가 팩 슬롯)
+extract_bag = video.bag 추출({n})
+extract_both = 둘 다 추출
+extract_hd = HD 추출
+extract_what = PNG + .json 사이드카(+ 마스크): 편집 후 다시 넣을 수 있음
+extracted = video.bag 이미지 {bag}개와 HD 이미지 {hd}개를 {folder}에 추출했습니다
+extracting = 추출 중
+fact_draw_offset = 그리기 오프셋
+fact_edge_mask = 경계 마스크
+fact_edited = 편집됨
+fact_header_byte = 헤더 바이트
+fact_material_slots = 재질 슬롯
+fact_stored = 저장 크기
+fact_stored_as = 저장 형식
+fact_stored_at = 저장 위치
+fact_type = 타입
+filter_hint = 이름, 또는 #번호 / 100-200,305
+hd_any = HD 유무 무관
+hd_no_pack = HD: 열린 이미지 팩 없음
+hd_pane = HD(이미지 팩)
+hd_with = HD 이미지 있음
+hd_without = HD 이미지 없음
+messages = 메시지({n})
+n_failed = \s({n}개 실패)
+n_skipped = \s({n}개 건너뜀: 메시지 참고)
+nothing_matches = 일치하는 항목이 없습니다.
+open_game = 위에서 게임 폴더(video.bag과 video.idx가 있는 폴더)를 여세요.
+pick = 왼쪽에서 이미지를 고르세요.
+png_filter = PNG 이미지
+put_folder = PNG 폴더 넣기...
+put_folder_tip = 사이드카가 있는(또는 <index>_name.png / <index>_name.hd.png 이름이거나 스프라이트 내보내기에서 나온: 원본보다 크면 HD로 들어감) 모든 PNG를 해당 슬롯에 넣습니다
+putting_in = 넣는 중... {n}개 남음
+putting_in_from = {folder}에서 PNG {n}개를 넣는 중
+read_only = \s 읽기 전용
+remove_hd = HD 제거({n})
+remove_hd_ask[other] = 팩에서 HD 이미지 {n}개를 제거할까요? 그러면 NoX Core가 video.bag 이미지를 그립니다.\n(팩을 저장하기 전까지는 아무것도 쓰지 않습니다.)
+remove_hd_title = HD 이미지를 제거할까요?
+replace_bag = video.bag 이미지 교체...
+replace_bag_tip = #{index}용 PNG, 슬롯의 타입으로 다시 인코딩됩니다(.json 사이드카가 있으면 그 오프셋 사용)
+replace_hd = HD 이미지 교체...
+replace_hd_tip = #{index}용 더 큰 PNG: 원본의 크기와 오프셋에 맞춰 그려집니다
+revert_n = 되돌리기({n})
+select_all = 모두 선택
+skipped = {file}: 사이드카도 없고 이름에 번호도 없어 건너뜀
+type0 = 0 바닥 타일
+type1 = 1 타일 경계
+type2 = 2 전체 이미지
+type3 = 3 스프라이트
+type4 = 4 스프라이트
+type5 = 5 스프라이트(RGBA4444)
+type6 = 6 스프라이트
+type7 = 7 전체 이미지
+type8 = 8 스프라이트(RGB565)
+type_n = 타입 {n}
+yes = 예
+
+[content.label]
+break_sound = 부서지는 소리
+cast_sound = 시전 소리
+channels = 채널
+close_sound = 닫히는 소리
+columns_x_rows = 열 x 행
+debris = 잔해
+delay = 지연
+description = 설명
+effect = 효과
+files = 파일
+flags = 플래그
+format = 형식
+frame_delay = 프레임 지연
+frames = 프레임
+game = 게임
+health = 체력
+hearing = 청각
+icon = 아이콘
+icon_enabled = 아이콘(활성)
+icon_n = 아이콘 {n}
+id = ID
+image = 이미지
+images = 이미지
+index = 번호
+kind = 종류
+label = 레이블
+length = 길이
+loops = 반복
+loudness = 음량
+mana_cost = 마나 비용
+material = 재질
+max_instances = 최대 동시 재생
+minimap_colour = 미니맵 색상
+name = 이름
+off_sound = 끌 때 소리
+on_sound = 켤 때 소리
+open_sound = 열리는 소리
+phonemes = 음소
+pitch = 음높이
+price = 가격
+priority = 우선순위
+random_variations = 무작위 변형
+range = 범위
+rate = 샘플링 속도
+section = 구역
+size = 크기
+sound_n = 사운드 {n}
+speech_file = 음성 파일
+text = 텍스트
+title = 제목
+type_id = 타입 ID
+value = 값
+value_n = 값 {n}
+variant_n = 변형 {n}
+variants = 변형
+volume = 볼륨
+
+[content.log]
+empty = 아직 없음.
+
+[content.menu]
+close_hd_pack = HD 팩 닫기
+edit = 편집
+export_whole = 전체 파일 내보내기...
+export_whole_tip = 변경된 파일을 게임 원래 형식(암호화)의 전체 파일로, 고른 폴더에 씁니다. NoX Core 밖에서 쓰기 위한 것입니다.
+file = 파일
+floating = 떠 있는 패널
+floating_tip = 창 밖으로 끌어낸 패널이 별도 창이 됩니다(다른 모니터로 옮길 수 있음).
+help = 도움말
+help_never_written = 원본 파일은 절대 쓰지 않습니다. 저장은 새 파일로 합니다.
+help_opens = 다음 게임 파일을 엽니다: thing.bin, modifier.bin, gamedata.bin,
+interface_size = 인터페이스 크기
+new_content_pack = 새 콘텐츠 팩...
+new_hd_pack = 새 HD 팩
+open_game = 게임 폴더 열기...
+open_hd_pack = HD 팩 열기...
+quit = 종료
+reload_game = 게임 폴더 다시 불러오기
+reset_layout = 레이아웃 초기화
+revert_images = 모든 이미지 편집 되돌리기
+revert_images_ask = 이미지 편집 {n}개를 모두 버릴까요?
+revert_images_title = 모두 되돌릴까요?
+revert_pack = 모든 팩 변경 되돌리기
+revert_pack_ask = 콘텐츠 팩의 변경 사항 {n}개를 모두 버릴까요(게임 원래 값으로 돌아감)?
+revert_pack_title = 팩을 되돌릴까요?
+save_bag_as = video.bag을 다른 이름으로 저장...
+save_content_pack = 콘텐츠 팩 저장
+save_pack_as = 팩을 다른 이름으로 저장...
+theme = 테마
+view = 보기
+
+[content.mod]
+cant_start = noxcore.exe를 시작할 수 없습니다: {error}
+content_pack = 콘텐츠 팩: {files}
+edit_it = 편집하기
+game_mode = 게임 모드: {mode}
+launch_tip = noxcore.exe가 설치된 모든 팩과 MOD로 {map}을(를) 데스매치로 호스팅합니다. 이 컴퓨터에서만 가능합니다\n(라우터 포트 없음, 온라인 목록에 표시 안 됨). 다 쓰면 닫으세요.
+launch_tip_as = noxcore.exe가 설치된 모든 팩과 MOD로 {map}을(를) {mode}(으)로 호스팅합니다. 이 컴퓨터에서만 가능합니다\n(라우터 포트 없음, 온라인 목록에 표시 안 됨). 다 쓰면 닫으세요.
+map = 맵
+no_exe = noxcore.exe가 이 프로그램 옆({folder})에 없습니다. 여기서 테스트하려면 noxcontent.exe를 그 옆에 두세요.
+none = 없음
+other_mods = noxcore.exe는 옆에 있는 mods 폴더({folder})를 읽습니다. 이 MOD는 다른 곳에 있으므로, 테스트하려면 그곳으로 복사하세요.
+pick_it = 편집하려면 위쪽(팩)에서 고르세요: {id}
+started = noxcore.exe가 {map} 호스팅을 시작했습니다(이 컴퓨터에서만).
+started_as = noxcore.exe가 {map}을(를) {mode}(으)로 호스팅하기 시작했습니다(이 컴퓨터에서만).
+test_launch = 테스트 실행
+try_it = 해 보기
+unlisted = mode.json(현재 상태로는 NoX Core 목록에 표시되지 않음)
+
+[content.modbag]
+bag_bad = data\\video.idx를 읽을 수 없습니다: {error}
+bag_has = data\\video.bag에 그림 {n}개가 있습니다 (thing.patch에서는 mod:<name>으로 부릅니다).
+bag_none = 아직 data\\video.bag이 없습니다: PNG 폴더로 만드세요.
+build = data\\에 만들기
+build_failed = 만들지 못했습니다: {error}
+build_tip = 이 그림들로 모드의 data\\video.bag와 video.idx를 지금 모습 그대로 만듭니다\n(바뀐 오프셋도, 저장 여부와 관계없이). 클라이언트 레벨 18 이상의 NoX Core 플레이어에게 보입니다.
+built = data\\video.bag와 video.idx를 만들었습니다: 그림 {n}개, 세그먼트 {segments}개.
+centre = 십자 중앙에 맞추기
+col_name = 이름 (mod:<name>)
+col_size = 크기
+col_type = 종류
+col_x = 오프셋 X
+col_y = 오프셋 Y
+cross_help = 십자는 물체가 서 있는 곳입니다: 오프셋은 그림을 거기서 게임 픽셀 단위로 옮깁니다.
+folder = PNG 폴더:
+no_folder = (선택 안 됨)
+no_png = 이 폴더에 PNG가 없습니다.
+offset_x = 오프셋 X
+offset_y = 오프셋 Y
+pick = 폴더 선택...
+reload = 다시 읽기
+save = 오프셋 저장 ({n})
+save_tip = 바뀐 그림마다 종류와 오프셋을 PNG 옆의 .json에 씁니다\n(폴더를 만들 때마다 다시 읽습니다).
+title = 그림 (data\\video.bag)
+type = 종류
+zoom = 확대
+
+[content.note]
+floor_index = 맵의 바닥 타일은 이 번호로 바닥을 지정합니다.
+game = SOLO 줄은 솔로 게임용, ARENA 줄은 네트워크 게임용, 접두어 없는 줄은 둘 다에 쓰입니다.
+loudness = 최대 음량은 0 dB입니다.
+max_instances = 동시에 낼 수 있는 소리 수, 0 = 무제한.
+modifier_id = 아이템이 이 수식어에 대해 가지는 번호(네트워크와 저장 파일): 모든 수식어 중 순서입니다.
+pitch = 100에 더해지는 재생 속도 퍼센트로, 재생할 때마다 무작위로 정해집니다.
+range = 15단위 간격. 0 이하이면 기본값 600단위를 유지합니다.
+type_id = 맵과 네트워크가 이 타입에 쓰는 번호: thing.bin에서의 순서입니다.
+wall_flags = 1 시야 차단, 2 시선 추적에서 무시, 4 투명하며 스프라이트처럼 정렬.
+wall_index = 맵의 벽은 이 번호로 재질을 지정합니다.
+
+[content.pack]
+bad_key = 키는 공백이나 '=' 없이 일반 문자로 된 한 단어입니다.
+keep_printf = 텍스트는 게임 원래의 printf 코드를 순서대로 유지해야 합니다: {codes}(게임이 채워 넣음).
+key_error = {key}: {error}.
+locked_key = thing.bin에 있는 타입의 {key}은(는) 바뀌지 않습니다. 모든 플레이어의 게임과 맵이 이 값으로 오브젝트를 읽기 때문입니다. 새 타입(새 타입...)만 자신의 값을 정합니다.
+made_like_it = {name}이(가) 이것을 본떠 만들어졌습니다. 그것을 먼저 빼세요.
+menuicon_add = MENUICON이 있는 타입만 저장 파일에 남습니다. 새로 추가할 수 없습니다.
+menuicon_remove = MENUICON이 있는 타입만 저장 파일에 남습니다. 뺄 수 없습니다.
+monster_not_type = monster.patch: {name}은(는) thing.bin 타입이 아니므로 거부됨(원작 게임은 이 때문에 모든 몬스터를 잃게 됩니다)
+new_left_out = thing.patch: NEW {name}: {why}(제외됨)
+no_draw = 팩은 DRAW(애니메이션 데이터)를 바꾸지 않습니다.
+no_like_type = 본뜰 타입 {name}이(가) 없습니다
+no_like_type_sentence = 본뜰 타입 {name}이(가) 없습니다.
+no_percent_n = 텍스트에는 %n을 쓸 수 없습니다.
+no_printf = 이 텍스트에는 printf 코드(%% 이외의 %)를 쓸 수 없습니다. 게임이 인수 범위를 넘어서 읽게 됩니다.
+no_such_type = thing.patch: thing.bin에 타입 {name}이(가) 없습니다(새 타입은 NEW {name} LIKE <type>으로 추가)
+none_open = 열린 콘텐츠 팩이 없습니다
+not_new_type = {name}은(는) 팩이 추가한 타입이 아닙니다.
+nothing_to_remove = {type}에는 제거할 {key}이(가) 없습니다.
+too_many_types = thing.bin의 타입은 {n}개를 넘을 수 없습니다.
+too_many_variants = 레이블 하나에 텍스트는 최대 {n}개입니다.
+type_exists = {name}(이)라는 타입이 이미 있습니다(이름은 대소문자 구분 없이 비교).
+type_name_taken = 그 이름의 타입이 이미 있습니다
+
+[content.panel]
+changes = 변경 사항
+changes_count = 변경 사항({n})
+content = 콘텐츠
+images = 이미지
+log = 로그
+preview = 미리보기
+problems = 문제
+problems_count = 문제({n})
+record = 레코드
+references = 참조
+sprites = 스프라이트
+
+[content.preview]
+cant_decode = {name}을(를) 디코딩할 수 없습니다: {error}
+cant_play = 재생할 수 없습니다: {error}
+edit_image = 이미지 편집
+frame_of = 프레임 {n}/{total}  ·  #{image}
+its_sound_set = 사운드 세트
+maps_looking = 맵: 살펴보는 중...
+no_audio_bag = 열린 Audio.bag이 없습니다.
+no_links = 연결된 항목이 없습니다.
+no_sample = Audio.bag에 {name} 샘플이 없습니다.
+no_sound_files = thing.bin에 {name}의 사운드 파일이 없습니다.
+not_found = 열린 파일에서 찾을 수 없습니다.
+nothing_selected = 선택된 것이 없습니다.
+nothing_to_play_from = 재생에 쓸 thing.bin이나 Audio.bag이 없습니다.
+open_in_sprites = 스프라이트에서 열기
+pause = 일시정지
+sounds = 사운드
+stop = 정지
+used_in_maps[other] = 맵 {n}개에서 사용
+used_in_no_map = 사용하는 맵 없음
+
+[content.problems]
+error = 오류
+key_unread = {field}: NoX Core는 이 키를 읽지 않습니다
+name_unread = {field}: 게임은 이 이름을 읽지 않습니다(게임 모드 MOD만 읽을 수 있음)
+new_types = 팩이 오브젝트 타입 {n}개를 추가합니다. 이 팩으로 호스팅한 게임에는 같은 팩을 가진 NoX Core 게임만 들어올 수 있고(원본 게임 플레이어는 참가 불가), 이 팩을 가진 게임은 같은 팩을 가졌거나 타입을 추가하는 팩이 없는 호스트에만 참가할 수 있습니다
+no_bag = 게임의 video.bag을 열 수 없습니다: {error}(위에서 게임 폴더를 지정하고 열기를 누르세요)
+no_such_key = {field}: {file}에 그런 키가 없습니다
+no_such_key_stops = {field}: {file}에 그런 키가 없습니다(게임은 그 지점에서 파일 읽기를 멈춥니다)
+no_type = thing.bin에 타입 {name}이(가) 없습니다(새 타입은 이것처럼 새 타입...으로 추가)
+none = 문제 없음.
+pack_other_idx = 이 HD 팩은 다른 video.idx용으로 만들어졌습니다. 이 video.idx용으로 스탬프를 찍기 전까지 NoX Core는 이 팩을 쓰지 않습니다(팩을 다른 이름으로 저장...).
+structural = {field}: 모든 플레이어에게 이 팩이 필요합니다: {docs}
+thing_patch = thing.patch: {problem}(NoX Core는 파일 전체를 제외합니다)
+warning = 경고
+
+[content.reach]
+client_visible = 클라이언트 표시
+client_visible_docs = 이 팩을 설치한 플레이어만 볼 수 있습니다. 다른 사람에게는 아무것도 바뀌지 않으며 게임에 지장을 주지 않습니다.
+server_only = 서버 전용
+server_only_docs = 이 팩으로 호스팅한 게임의 모든 사람에게 적용됩니다. 원본 게임 플레이어도 포함되며, 따로 설치할 것은 없습니다.
+server_shown = 서버, 클라이언트에 표시
+server_shown_docs = 게임 플레이는 호스트의 팩을 따릅니다. 팩이 없는 플레이어는 게임이 수치를 표시하는 곳(쿨다운 막대, 감정 화면)에서 원본 수치를 봅니다.
+structural = 구조적
+structural_docs = 호스트와 플레이어의 값이 같아야 합니다(각자 불러오는 것이나 네트워크로 오가는 번호를 정하기 때문). 기본 타입의 CLASS, XFER, FLAGS, COLLIDE는 잠겨 있어 팩이 바꿀 수 없습니다(이후 버전에서 새 타입만 자신의 값을 정할 수 있게 됩니다).
+
+[content.readby]
+both = 양쪽
+client = 클라이언트
+server = 서버
+
+[content.record]
+adpcm_blocks = IMA ADPCM, {n}바이트 블록
+animation = 애니메이션
+anyone = 누구나
+armour = 갑옷
+bytes = {n}바이트
+cant_decode = 디코딩할 수 없음: {error}
+content_pack = 콘텐츠 팩
+delay_ms = {min} .. {max}ms
+draw_bytes = {type}({n}바이트)
+edge_n = 경계 {n}
+files_n = 파일 {n}개
+floor_n = 바닥 {n}
+game_both = 양쪽
+health_n = 체력 {n}
+hz = {n} Hz
+id_n = ID {n}
+image = 이미지
+images_view = 이미지(video.bag 및 HD 팩)
+images_view_detail = 번호별 모든 이미지
+loudness = 피크 {peak} dB, RMS {rms} dB
+mana_n = 마나 {n}
+mod = MOD
+none = 없음
+pcm16 = 16비트 PCM
+pcm8 = 8비트 PCM
+sample_detail = {rate} Hz{stereo}{adpcm}
+seconds = {n}초
+set = (설정됨)
+solo_arena = 솔로 {solo}   아레나 {arena}
+sprites_view = 스프라이트(오브젝트별)
+sprites_view_detail = thing.bin이 그리는 애니메이션
+stereo = \s스테레오
+type_n = 타입 {n}
+type_n_new = 타입 {n}, 새것
+wall_n = 벽 {n}
+weapon = 무기
+
+[content.record_panel]
+cant_read = (읽을 수 없음: {error})
+col_field = 필드
+col_value = 값
+file_bytes = ({n}바이트)
+no_fields = 이 레코드에는 표시할 필드가 없습니다.
+pick = 콘텐츠에서 레코드를 고르세요(또는 검색하세요).
+play_event_tip = {name}의 파일 중 하나입니다(게임은 무작위로 하나를 고르며, 여기서는 차례로 재생합니다).
+play_sample = {name} 재생
+tab_form = 양식
+tab_text = 텍스트
+
+[content.ref]
+armour = modifier.bin 갑옷: {name}
+audio_bag = Audio.bag: {name}
+audioloop = 사운드 이벤트(AUDIOLOOP): {name}
+dialog = 대사: {name}
+missile = 발사체: {name}
+monster_bin = monster.bin: {name}
+sound_event = 사운드 이벤트: {name}
+sound_set = 사운드 세트: {name}
+string = 문자열: {name}
+string_key = 문자열({key}): {name}
+thing = 오브젝트: {name}
+thing_key = 오브젝트({key}): {name}
+weapon = modifier.bin 무기: {name}
+window = 창: {name}
+
+[content.section]
+abilities = 능력
+audio = 오디오
+characters = 캐릭터
+dialog = 대사
+edges = 경계
+floors = 바닥
+fonts = 글꼴
+game_data = 밸런스
+images = 이미지 / HD
+maps = 맵
+modifiers = 무기와 갑옷
+mods = MOD
+monsters = 몬스터
+named_images = 이름 있는 이미지
+palette = 팔레트
+rules = 규칙(.rul)
+sound_events = 사운드 이벤트
+sound_sets = 사운드 세트
+spells = 주문
+strings = 문자열
+text = 맵 순환 / MOTD
+things = 오브젝트
+walls = 벽
+windows = 창(.wnd)
+
+[content.session]
+bag_replaced = #{index}: video.bag 이미지를 {file}(으)로 교체함
+bag_replaced_same = #{index}: video.bag 이미지를 {file}(으)로 교체함(원본과 같음: 변경 없음)
+cant_open_pack = 팩 {file}을(를) 열 수 없습니다: {error}
+cant_put_bag = {file}을(를) video.bag #{index}에 넣을 수 없습니다: {error}
+choose_file = 파일 선택...
+codec_gradient = zstd + 그라디언트
+codec_stored = 무압축
+copy_sidecar = 애니메이션 사이드카(<pack>.animations.json)를 새 팩 옆에 복사
+idx_differs = 저장한 video.idx가 팩이 만들어진 video.idx와 다릅니다. NoX Core는 팩을 자신의 video.idx와만 사용합니다. 저장한 video.idx용으로 스탬프를 찍어 팩도 저장하세요.
+job_failed = {job} 실패
+job_failed_because = {job} 실패: {error}
+log_error = 오류: {text}
+mip_levels = , 밉 레벨 {n}개
+new_pack = 빈 이미지 팩 새로 만듦: HD 이미지를 넣고 새 파일로 저장하세요
+no_bag_open = 열린 video.bag 없음
+no_pack_open = HD 이미지지만 열린 팩이 없음(팩을 열거나 새로 만드세요)
+none_yet = 아직 없음
+problem_title = 문제
+put_in[other] = 이미지 {n}개 넣음
+put_in_failed = , {n}개 실패(메시지 참고)
+removed_hd[other] = 팩에서 HD 이미지 {n}개 제거함(팩과 함께 저장됨)
+reverted[other] = 편집 {n}개 되돌림
+save_pack_title = 이미지 팩 저장
+saved_bag[other] = {bag}과(와) {idx} 저장함: 이미지 {n}개 교체(세그먼트 {rebuilt}개 재구성, {copied}개 복사), video.idx CRC {crc}
+saved_pack = {file} 저장함: {written}개 씀, {removed}개 제거, {copied}개 그대로 복사
+saving = {file} 저장 중
+sidecar_copied = , 애니메이션 사이드카 복사됨
+stamp_for = NoX Core는 팩을 그 팩이 만들어진 video.idx와만 사용합니다. 스탬프 대상:
+stamp_made_for = 팩이 만들어진 video.idx({crc})
+stamp_open = 열린 게임 폴더의 video.idx({crc})
+stamp_saved = 마지막으로 저장한 video.bag({crc})
+
+[content.shell]
+browse_game = 찾아보기##game
+browse_out = 찾아보기##out
+cant_export = 내보낼 수 없습니다: {error}
+cant_save_pack = 콘텐츠 팩을 저장할 수 없습니다: {error}
+close_pack = 닫기##pack
+drop_edits = 게임 폴더를 열면 저장하지 않은 편집이 사라집니다. 계속할까요?
+drop_edits_title = 편집을 버릴까요?
+drop_pack_close = 열린 팩에 저장하지 않은 편집이 있습니다. 그래도 닫을까요?
+drop_pack_new = 열린 팩에 저장하지 않은 편집이 있습니다. 그래도 새로 시작할까요?
+drop_pack_open = 열린 팩에 저장하지 않은 편집이 있습니다. 그래도 다른 팩을 열까요?
+drop_pack_title = 팩의 편집을 버릴까요?
+export = 내보내기
+export_everything_ask = 모든 분류(이미지 {n}개, 여러 번 쓰인 이미지 포함)를 다음 위치로 내보냅니다:
+export_everything_button = 모두 내보내기...
+export_everything_cost = 몇 분이 걸리고 몇 기가바이트를 차지합니다.
+export_everything_title = 모두 내보내기
+export_everything_what = 애니메이션별 PNG 프레임 + animation.json, 디스크에 저장된 video.bag 기준
+export_to = 내보낼 위치
+exported = 전체 파일 {n}개를 {folder}에 내보냈습니다
+game_folder = 게임 폴더
+hd_pack = HD 팩
+hd_pack_new = 새것(아직 저장 안 됨)
+hd_pack_none = 없음
+hd_pack_other_idx = (다른 video.idx용)
+hd_pack_other_idx_tip = NoX Core는 팩을 그 팩이 만들어진 video.idx와만 사용합니다. 저장할 때 스탬프를 찍으세요.
+new_pack = 새로 만들기##pack
+new_pack_exists = mods\\{id}이(가) 이미 있습니다. 그 팩을 엽니다(그 변경 사항이 내 변경 사항과 합쳐집니다).
+new_pack_make = 만들기
+new_pack_name = 이름(영문자, 숫자, -, _):
+new_pack_open = 열기
+new_pack_tip = HD 이미지를 추가할, 이 video.bag용 빈 팩
+new_pack_title = 새 콘텐츠 팩
+new_pack_where = 콘텐츠 팩은 mods 폴더 안의 폴더입니다:
+no_bag_open = 열린 video.bag이 없습니다.
+no_changes = 변경 없음
+open_folder = 폴더 열기
+open_game = 열기##game
+open_out = 열기##out
+open_pack = 열기...##pack
+opened = {folder} 열림: 레코드 {n}개
+opened_failed = , 파일 {n}개 없음 또는 손상(문제 참고)
+pack_label = 팩
+pack_new_item = 새 팩...
+pack_none = (없음)
+pack_none_item = (없음: 열린 팩 없음)
+pack_opened = 콘텐츠 팩 {id}: 변경 {n}개({folder})
+pack_problem = 콘텐츠 팩 {id}: {problem}
+pack_saved = 콘텐츠 팩 {id} 저장함: {folder}에 변경 {n}개
+pack_tip = 편집 중인 콘텐츠 팩: mods\\<name>\\content\\(변경 사항을 담은 패치 파일. 직접 설치하며 다운로드되지 않음)
+quit_edits = 편집 {n}개가 저장되지 않았습니다. 그래도 종료할까요?
+quit_pack = 콘텐츠 팩의 변경 사항이 저장되지 않았습니다. 그래도 종료할까요?
+quit_title = 저장하지 않고 종료할까요?
+reach = 적용 범위:
+save_bag_as = video.bag을 다른 이름으로 저장...
+save_bag_tip = 새 video.bag과 video.idx를 씁니다(게임 원본에는 절대 쓰지 않음)
+save_hd_pack_as = 팩을 다른 이름으로 저장...
+save_hd_pack_tip = 새 .nxp를 씁니다(열린 팩을 덮어쓰지 않음)
+save_pack = 팩 저장
+save_pack_dirty = 팩 저장 *
+
+[content.sprites]
+bag_index = bag 번호
+bag_name = bag 이름
+cancelled_after = 이미지 {n}개 후 취소됨
+cant_decode = #{index}을(를) 디코딩할 수 없습니다: {error}
+col_animations = 애니메이션
+col_browse = 찾아보기
+col_preview = 미리보기
+edge_mask_yes = 예(masks/로 내보냄)
+edit_in_images = 이미지에서 편집
+edited_suffix = \s (편집됨)
+eight_dirs = 8방향 x {n}
+empty_frames = , 빈 프레임 {n}개
+entry_sub[other] = 애니메이션 {n}개, 이미지 {images}개
+error = 오류
+export_all = 모든 애니메이션 내보내기(이미지 {n}개)
+export_animation = 이 애니메이션 내보내기
+export_category = 분류 내보내기(이미지 {n}개)
+exporting = {what} 내보내는 중
+exporting_everything = 모두 내보내는 중
+exports_as = 내보내기 형식
+exports_nothing = 없음(빈 프레임, animation.json에 기록됨)
+failed = , {n}개 실패(animation.json 참고)
+find_uses = 이 이미지를 쓰는 곳 모두 찾기
+frame = 프레임
+frame_of = {track}{n}/{total}
+frame_rate = \s ·  프레임당 게임 프레임 {n}개({fps} fps)
+frame_slider = 프레임 {n}
+hd_image = HD 이미지
+image_type = 이미지 타입
+n_images = 이미지 {n}개
+n_matches = {n}개 일치
+no_catalog = 카탈로그 없음(thing.bin): {error}
+no_entries = 항목이 없습니다.
+no_things = thing.bin이 열려 있지 않음
+onion_skin = 어니언 스킨
+pick_animation = 애니메이션을 고르세요.
+pick_entry = 왼쪽에서 항목을 고르세요.
+registration = 캔버스 {w}x{h}  원점({ox}, {oy})  자르기 {cw}x{ch}, 위치 {x},{y}(오프셋 {dx}, {dy})
+registration_box = 정렬 상자
+registration_key = 회색: 캔버스(여백 {n})   주황: 모든 프레임   청록: 이 프레임의 자르기 영역
+search_hint = 모든 이름 검색, 또는 bag 이미지는 #번호
+slots_tinted = {slots}  (게임이 색을 입히는 회색 픽셀)
+sound = \s ·  사운드 {name}
+state = \s ·  상태 {n}
+still_images = 정지 이미지
+thing_attributes = 오브젝트 속성
+type_id = \s ·  타입 ID {n}
+unresolved = 이 프레임의 이미지 참조를 찾을 수 없습니다.
+unresolved_short = 찾을 수 없음
+wall_offset = 벽 오프셋
+wrote = 이미지 {n}개 씀
+
+[content.text]
+and_more = \s외 {n}개
+cant_read = 게임이 읽을 수 없습니다: {error}
+cycle_full = {line}번째 줄: {name}은(는) 한 구역에 들어가는 맵 25개를 넘습니다: 제외됨
+cycle_no_headers = 구역 머리글이 없음: 모든 맵을 데스매치 맵으로 읽습니다(첫 줄은 제외됨)
+cycle_no_map = {line}번째 줄: {name} 맵이 없습니다(maps\\{name}\\{name}.map): 제외됨
+cycle_wrong_mode = {line}번째 줄: {name}은(는) {mode} 맵이 아닙니다: 제외됨
+description = 설명
+kind_manifest = 게임 모드 매니페스트
+kind_map_cycle = 맵 순환
+kind_motd = 오늘의 메시지
+kind_rules = 규칙 세트
+kind_text = 텍스트
+kind_window = 창 파일
+mode = 모드
+mode_refused = NoX Core는 이 모드를 목록에 표시하지 않습니다: {error}
+motd_sent = 전송
+motd_sent_how = 네트워크 게임(퀘스트 제외)에 참가하는 각 플레이어에게, 호스트가 보낼 때 전체를 보냄
+motd_size = 크기
+motd_size_value = {bytes}바이트, {lines}줄
+motd_zero = {at} 위치에 0 바이트가 있음: 플레이어의 게임은 거기서 읽기를 멈춥니다
+no_ui_script = 없음(텍스트만)
+none = 없음
+players = 플레이어
+players_range = {min}~{max}명
+rules_no_things = thing.bin을 불러오지 않아 주문을 확인할 수 없습니다
+rules_off = 꺼진 주문: {spells}, 꺼진 무기: {weapons}, 꺼진 갑옷: {armour}
+rules_unknown_section = {line}번째 줄: {section}은(는) 게임이 아는 구역이 아닙니다. 그 뒤의 줄은 여전히 앞 구역에 속합니다(구역: {sections})
+script_missing = {file}이(가) MOD 폴더에 없습니다
+server_script = 서버 스크립트
+stock_can_join = 참가 가능(GAME.EXE)
+stock_cant_join = 불가: NoX Core 플레이어만
+stock_players = 원본 게임 플레이어
+ui_script = UI 스크립트
+window_bad_type = 창 {id}: 타입 "{type}"은(는) 게임이 만드는 타입이 아닙니다
+window_no_label = 창 {id}: nox.csf에 {label}이(가) 없습니다(게임은 레이블 자체를 표시합니다)
+windows = 창
+windows_value = {n}(최상위 {id}, {w} x {h})
+
+[content.text_form]
+cant_read = 읽을 수 없습니다: {error}
+changed = 변경됨(저장 안 됨).
+filter_text = 텍스트
+nothing_wrong = 게임이 버리거나 잘못 읽을 부분이 없습니다.
+revert = 되돌리기
+save_as = 다른 이름으로 저장...
+save_as_tip = 새 파일을 씁니다(이 파일을 덮어쓰지 않으며 게임 폴더에도 쓰지 않습니다). 사용하려면 게임 사본에 넣으세요.
+what_game_reads = 게임이 읽는 내용
+
+[controller]
+none = 연결된 컨트롤러 없음: 버튼을 위치로 표시합니다.
+show_layer = {button} 레이어 보기
+title = 컨트롤러
+
+[controller.action]
+action = 행동
+auto_load = 빠른 불러오기
+auto_save = 빠른 저장
+chat = 채팅
+decrease_gamma = 감마 낮추기
+decrease_window_size = 창 크기 줄이기
+increase_gamma = 감마 높이기
+increase_window_size = 창 크기 늘리기
+interact = 상호작용
+invert_spell_target = 주문 대상 반전
+invoke_slot1 = 슬롯 1 사용
+invoke_slot2 = 슬롯 2 사용
+invoke_slot3 = 슬롯 3 사용
+invoke_slot4 = 슬롯 4 사용
+invoke_slot5 = 슬롯 5 사용
+jump = 점프
+laugh = 웃기
+map_zoom_in = 맵 확대
+map_zoom_out = 맵 축소
+menu_accept = 확인
+menu_back = 뒤로
+mod_windows = 모드 창
+modifier = 두 번째 레이어 (누르고 있기)
+move_forward = 앞으로 이동
+next_spell_set = 다음 주문 세트
+place_trap_bomber = 함정/폭탄병 설치
+point = 가리키기
+previous_spell_set = 이전 주문 세트
+quick_cure_poison = 빠른 해독
+quick_health = 빠른 체력 회복
+quick_mana = 빠른 마나 회복
+screen_shot = 스크린샷 저장
+select_spell_set = 주문 세트 선택
+select_spell_set1 = 주문 세트 1 선택
+select_spell_set2 = 주문 세트 2 선택
+select_spell_set3 = 주문 세트 3 선택
+select_spell_set4 = 주문 세트 4 선택
+select_spell_set5 = 주문 세트 5 선택
+swap_weapons = 무기 교체
+tab_next = 오른쪽 탭
+tab_previous = 왼쪽 탭
+target_next = 다음 대상
+target_previous = 이전 대상
+taunt = 도발
+team_chat = 팀 채팅
+toggle_book = 주문서
+toggle_console = 콘솔
+toggle_gui = 인터페이스 켜기/끄기
+toggle_inventory = 인벤토리
+toggle_map = 맵
+toggle_netstat = 네트워크 그래프
+toggle_quit_menu = 종료 메뉴
+toggle_rank = 순위표
+toggle_server_menu = 서버 메뉴
+warrior_also = {action} (전사: {warrior})
+warrior_does = 전사: {action}
+
+[controller.aim]
+normal = 보통
+off = 끄기
+strong = 강하게
+weak = 약하게
+
+[controller.button]
+back = 뒤로
+defaults = 기본값
+reset = 초기화
+
+[controller.caption]
+layer = {button}을(를) 누른 상태
+left_stick = 왼쪽 스틱: 걷기, 많이 기울이면 달리기
+right_stick = 오른쪽 스틱: 조준; 튕기면 다음 대상
+
+[controller.header]
+action = 동작
+button = 버튼
+second = 또는
+
+[controller.list]
+menus = 메뉴에서
+
+[controller.lock]
+held = 누르는 동안 유지
+retarget = 다시 선택
+
+[controller.notice]
+moved = {actions}에서 가져옴.
+refused = 그 버튼은 여기에 지정할 수 없습니다.
+swapped = {actions}와(과) 교환.
+
+[controller.popup]
+cancel = 그대로 두려면 {button}을(를) 누르고 있거나 Escape를 누르세요.
+cancel_key = Escape를 누르면 그대로 둡니다.
+layer = {action}, {button}을(를) 누른 상태
+press = 컨트롤러의 버튼을 누르세요:
+
+[controller.prompts]
+auto = 컨트롤러에 맞춤
+
+[controller.setting]
+aim_assist = 조준 보조
+invert = 오른쪽 스틱 상하 반전
+left_dead_zone = 왼쪽 스틱 데드존 {value}
+lock = 대상 고정
+prompts = 버튼 이름
+right_dead_zone = 오른쪽 스틱 데드존 {value}
+rumble = 진동 (피해를 입을 때와 레벨 업)
+run = {value} 기울이면 달리기
+use = 플레이 방식
+
+[controller.tab]
+buttons = 버튼
+settings = 설정
+
+[controller.tip]
+aim_assist = 공격과 주문이 조준 근처의 적에게 얼마나 강하게\n향하는지. 다른 플레이어에게는 어떤 설정에서도 약하게만 끌립니다.
+dead_zone = 스틱이 반응하기 전까지 기울여야 하는 정도.\n스틱을 놓았는데 캐릭터가 움직이거나 조준이\n흐르면 높이세요.
+lock = 누르는 동안 유지: 공격이나 주문 버튼을 누르는 동안\n대상이 유지됩니다. 다시 선택: 돌 때마다 가장 좋은 대상.
+prompts = 이 화면과 주문 막대에 표시되는 버튼의 이름과\n기호: 연결된 컨트롤러에 맞추거나\n항상 한 계열로.
+run = 캐릭터가 달리기 시작하는 왼쪽 스틱의 기울기\n(그보다 적으면 걷기, 마우스 포인터가 가까울 때처럼).
+use = 무엇으로 플레이할지 정합니다. 컨트롤러: 마우스는 무시되고\n포인터가 숨겨집니다. 마우스와 키보드: 컨트롤러는\n무시됩니다. 컨트롤러가 연결되어 있으면 시작할 때마다 묻습니다.
+
+[editor.browser]
+add_to_category = 분류에 추가
+card_empty = 타입을 고르면 여기에 표시됩니다. 맵을 클릭하면 배치됩니다(오브젝트 도구).
+card_not_placeable = \s (배치 불가: 게임의 오브젝트 저장 시 빠짐)
+cell_help = 썸네일 크기.
+chip_help = 이 클래스의 타입만 표시합니다(다시 클릭하면 필터 해제).
+edge_set = 경계 세트: {name}
+edge_shapes = {cols} x {rows}(모양 {n}개)
+empty = 여기에는 아무것도 없습니다.
+favourite = 즐겨찾기에 추가
+floor_brush = 바닥 브러시: {name}
+floor_variants = {cols} x {rows} 변형
+floor_variants_animated = {cols} x {rows} 변형, 애니메이션
+game_name_help = 게임이 표시하는 이름.
+monster_stats = monster.bin(솔로): 체력 {health}, 속도 {speed}
+new_category = 새 분류
+no_favourites = 즐겨찾기 없음: 썸네일을 우클릭해 별표를 붙이세요.
+no_match = 일치하는 항목이 없습니다.
+not_placeable = (배치 불가: 게임 저장 시 빠짐)
+paint_click = 클릭하면 해당 도구에 이것을 고르고 그 도구로 전환합니다.
+place_at_centre = 화면 중앙에 배치
+reload = 다시 불러오기
+search_help = 모든 단어가 일치해야 합니다: 타입 이름, 게임이 표시하는 이름("Potion of Restore Health"), 폴더, XFER 또는 CLASS / SUBCLASS 이름. 검색은 모든 폴더를 살펴봅니다.
+search_hint = 검색(이름, 게임 내 이름, 폴더, xfer, 클래스)
+search_results = 검색 결과
+select_type = 맵에서 이 타입 모두 선택
+show_all = 모두 표시
+show_all_help = 게임의 오브젝트 저장 시 빠지는 타입도 표시합니다(메뉴 아이콘 없음: 효과, 발사체, 생성기 마커).
+show_folder = 폴더 표시
+star = 별표##fav
+subfolders = 하위 폴더
+subfolders_help = 폴더에 하위 폴더의 내용도 함께 표시합니다.
+thumbs_pending = 썸네일: {n}개 그리는 중
+unfavourite = 즐겨찾기에서 제거
+unstar = 별표 해제##fav
+wall_material = 벽 재질: {name}
+wall_variations = 무작위 변형 {n}개
+
+[editor.browser.chip]
+creatures = 생물
+doors = 문과 출구
+hazards = 위험물
+immobile = 고정물
+items = 아이템
+lights = 조명
+triggers = 트리거
+
+[editor.browser.folder]
+edges = 경계
+favourites = 즐겨찾기
+floors = 바닥
+prefabs = 프리팹
+recent = 최근 사용
+user = 사용자 분류
+walls = 벽
+
+[editor.browser.prefab]
+card_counts = 오브젝트 {objects}개, 벽 {walls}개, 타일 {tiles}개, 웨이포인트 {waypoints}개
+cell_aligned = (칸 단위로 배치됨: 벽이나 바닥을 포함)
+counts = 오브젝트 {objects}개, 벽 {walls}개, 바닥 타일 {tiles}개, 웨이포인트 {waypoints}개
+name = 프리팹 {name}
+none = 아직 프리팹이 없습니다: 맵에서 항목을 선택한 뒤 선택 영역을 프리팹으로 저장하세요.
+reload_help = 프리팹은 사용자 폴더의 prefabs\\에 있습니다(각각 .nxprefab 파일 하나).
+save = 선택 영역을 프리팹으로 저장...
+
+[editor.browser.status]
+no_type = 오브젝트 타입 {type} 없음
+
+[editor.browser.tree]
+edges_help = thing.bin의 경계 세트: 클릭하면 경계 도구에 선택됩니다.
+favourites = * 즐겨찾기
+favourites_help = 별표를 붙인 타입(썸네일 우클릭).
+floors_help = thing.bin의 바닥: 클릭하면 바닥 브러시에 선택됩니다.
+prefabs_help = 저장한 선택 영역으로, 연결과 함께 다시 배치됩니다(편집 > 선택 영역을 프리팹으로 저장).
+recent_help = 마지막으로 배치한 타입 30개.
+user_help = 사용자 분류: 예전 에디터의 categories.xml 규칙(NAME_BEGIN, NAME_CONTAIN, OBJECT_CLASS, ANYTHING...).
+walls_help = thing.bin의 벽 재질: 클릭하면 벽 도구에 선택됩니다.
+
+[editor.browser.user]
+about = 사용자 분류는 사용자 폴더의 categories.xml에서 가져옵니다(예전 커뮤니티 에디터 형식: <Category Name="..">와 <Include Rule="NAME_BEGIN">Tree</Include>, Exclude 줄. 규칙은 OBJECT_CLASS, NAME_BEGIN, NAME_ENDING, NAME_CONTAIN, NAME_EQUAL, ANYTHING).
+add_rule = 규칙 추가
+count = 분류 {n}개
+edit = 분류 편집
+exclude = 제외
+import = 가져오기
+include = 포함
+name = 이름
+new_help = 사용자 폴더의 categories.xml에 새 분류를 만듭니다(썸네일 우클릭: 분류에 추가).
+path_hint = categories.xml 경로
+pattern_hint = 타입 이름 텍스트
+save_failed = categories.xml을 쓸 수 없습니다
+saved = 분류 {n}개 저장함(categories.xml)
+show = 표시
+
+[editor.builtins]
+priority_favourite = 즐겨찾기
+priority_high = 높음
+priority_low = 낮음
+priority_normal = 보통
+sort_category = 분류
+sort_name = 이름
+sort_number = 내장 함수 번호
+sort_priority = 우선순위
+sort_usage = 원본 맵 사용 빈도
+
+[editor.category]
+edit = 편집
+file = 파일
+help = 도움말
+mod = MOD
+play = 플레이
+script = 스크립트
+select = 선택
+tools = 도구
+view = 보기
+window = 창
+
+[editor.chat]
+disconnected = 연결 끊김
+disconnected_why = 연결 끊김: {why}
+empty = 게임 채팅이 여기에 표시됩니다: 플레이어의 대화(팀 채팅 포함)와 입장 및 퇴장.
+joined = {name} 님이 게임에 참가했습니다
+left = {name} 님이 게임을 나갔습니다
+not_in_game = 게임에 참가하지 않음
+say_hint = 플레이어에게 할 말...
+send = 보내기
+someone = 누군가
+someone_left = 누군가 게임을 나갔습니다
+status = 채팅 - {line}
+status_closed = 채팅 - {line}  (창 > 채팅)
+team = 팀
+team_mark = (팀)\s
+title = 채팅
+title_unread = 채팅({n})
+
+[editor.cmd.brush.bigger]
+help = 바닥 브러시를 한 타일 크게 합니다.
+label = 브러시 크게
+
+[editor.cmd.brush.smaller]
+help = 바닥 브러시를 한 타일 작게 합니다.
+label = 브러시 작게
+
+[editor.cmd.edges.recompute]
+help = 선택한 타일(선택이 없으면 모든 타일)에 바닥 도구의 경계 옵션으로 자동 경계를 다시 적용합니다.
+label = 경계 다시 계산
+
+[editor.cmd.edit.area_copy]
+help = 맵에서 상자를 드래그하세요: 그 안에서 도구 옵션에 체크한 레이어의 모든 것이 클립보드로 복사됩니다.
+label = 영역 복사
+
+[editor.cmd.edit.copy]
+help = 선택 항목(벽, 타일, 아이템을 포함한 오브젝트, 웨이포인트)을 클립보드에 복사합니다.
+label = 복사
+
+[editor.cmd.edit.copy_coords]
+help = 마우스(또는 선택 항목)의 월드 좌표를 텍스트로 복사합니다.
+label = 좌표 복사
+
+[editor.cmd.edit.copy_extents]
+help = 선택한 오브젝트의 extent를 텍스트로 복사합니다.
+label = extent 복사
+
+[editor.cmd.edit.copy_waypoints]
+help = 선택한 웨이포인트의 ID를 텍스트로 복사합니다.
+label = 웨이포인트 ID 복사
+
+[editor.cmd.edit.cut]
+help = 선택 항목을 클립보드에 복사하고 삭제합니다.
+label = 잘라내기
+
+[editor.cmd.edit.delete]
+help = 선택 항목을 삭제합니다(실행 취소 가능).
+label = 삭제
+
+[editor.cmd.edit.duplicate]
+help = 선택 항목을 두 칸 아래에 복사하고 그 사본을 선택합니다.
+label = 복제
+
+[editor.cmd.edit.nudge]
+help = 선택 항목을 이동합니다(선택이 없으면 화면을 이동).
+
+[editor.cmd.edit.nudge_cell_down]
+label = 아래로 한 칸 이동
+
+[editor.cmd.edit.nudge_cell_left]
+label = 왼쪽으로 한 칸 이동
+
+[editor.cmd.edit.nudge_cell_right]
+label = 오른쪽으로 한 칸 이동
+
+[editor.cmd.edit.nudge_cell_up]
+label = 위로 한 칸 이동
+
+[editor.cmd.edit.nudge_down]
+label = 아래로 조금 이동
+
+[editor.cmd.edit.nudge_left]
+label = 왼쪽으로 조금 이동
+
+[editor.cmd.edit.nudge_right]
+label = 오른쪽으로 조금 이동
+
+[editor.cmd.edit.nudge_up]
+label = 위로 조금 이동
+
+[editor.cmd.edit.paste]
+help = 마우스 위치에 붙여넣습니다: extent와 웨이포인트 ID는 새로 정해지고, 사본 안의 연결은 유지됩니다.
+label = 붙여넣기
+
+[editor.cmd.edit.redo]
+help = 실행 취소한 작업을 다시 실행합니다.
+label = 다시 실행
+
+[editor.cmd.edit.undo]
+help = 마지막 변경을 실행 취소합니다.
+label = 실행 취소
+
+[editor.cmd.extents.reorder]
+help = 모든 오브젝트에 레코드 순서대로 1, 2, 3... 번호를 다시 매기고, 모든 연결(텔레포터, 엘리베이터, 이동 장치)과 오브젝트 그룹 구성원을 그에 맞게 고칩니다(예전 명령은 그룹을 망가뜨렸습니다).
+label = extent 재정렬
+
+[editor.cmd.file.close]
+help = 메인 메뉴로 돌아갑니다(저장하지 않은 변경 사항은 확인함). 세션을 호스팅 중이면 모두의 세션이 끝납니다(먼저 확인함). 다른 사람의 세션에서는 그 게임이 앞으로 나옵니다.
+label = 에디터 닫기
+
+[editor.cmd.file.new]
+help = 새 맵: 바닥 크기, 기본 바닥, 게임 타입을 정합니다.
+label = 새 맵...
+
+[editor.cmd.file.open]
+help = maps 폴더의 맵이나 아무 .map / .nxz 파일을 엽니다.
+label = 열기...
+
+[editor.cmd.file.recover]
+help = 자동 저장이 쓴 마지막 복구 사본을 엽니다(새 이름으로 저장됨).
+label = 자동 저장 열기...
+
+[editor.cmd.file.save]
+help = 맵(.map, .nxz, 에디터의 .nxe)을 maps 폴더에 저장합니다.
+label = 저장
+
+[editor.cmd.file.save_as]
+help = 새 이름으로 저장합니다. 원본 맵의 이름은 쓸 수 없습니다.
+label = 다른 이름으로 저장...
+
+[editor.cmd.file.validate]
+help = 맵이 게임에서 허용되는지 검사합니다(문제 패널).
+label = 검사
+
+[editor.cmd.help.about]
+label = 맵 에디터 정보
+
+[editor.cmd.help.keys]
+help = 모든 명령의 단축키. 클릭하면 다시 지정할 수 있습니다.
+label = 단축키...
+
+[editor.cmd.help.palette]
+help = 이름으로 모든 명령을 검색합니다.
+label = 명령 팔레트(F1)
+
+[editor.cmd.mod.close]
+help = MOD 창을 닫습니다(저장하지 않은 변경 사항은 확인함).
+label = MOD 닫기
+
+[editor.cmd.mod.export]
+help = MOD 폴더를 zip으로 씁니다. 다른 사람이 자신의 mods\\에 풀 수 있습니다(업로드는 하지 않음).
+label = MOD 내보내기...
+
+[editor.cmd.mod.new]
+help = noxcore.exe 옆의 mods\\에 템플릿(mode.json, 서버 스크립트, UI 스크립트와 미리보기)으로 새 MOD를 만듭니다. 저장하는 즉시 플레이할 수 있습니다.
+label = 새 MOD...
+
+[editor.cmd.mod.open]
+help = mods\\에 있는 MOD를 엽니다(참고용 MOD는 사본으로 열림).
+label = MOD 열기...
+
+[editor.cmd.mod.play]
+help = 맵의 테스트 플레이처럼 여기서 MOD를 호스팅하고 플레이합니다(MOD 자체 맵 또는 열린 맵: 아래의 플레이 맵 설정).
+label = MOD 플레이
+
+[editor.cmd.mod.preview]
+help = 서버 없이 여기서 MOD의 UI를 실행하며, ui/preview.luau의 테스트 메시지를 사용합니다.
+label = UI 미리보기
+
+[editor.cmd.mod.publish]
+help = (세션 호스트) 세션의 MOD 파일을 현재 상태 그대로 내 mods\\ 폴더에 씁니다: 대기 중인 변경 사항이 MOD가 됩니다.
+label = MOD 게시
+
+[editor.cmd.mod.save]
+help = MOD의 열린 파일과 양식(mode.json)을 저장합니다. 실행 중인 MOD 테스트는 상태를 유지한 채 서버 스크립트를 다시 불러옵니다.
+label = MOD 저장
+
+[editor.cmd.mod.session_open]
+help = 세션이 가진 MOD를 MOD 창에 다시 엽니다(MOD 닫기 후).
+label = 세션의 MOD 열기
+
+[editor.cmd.object.change_type]
+help = 선택한 오브젝트를 콘텐츠 브라우저의 타입으로 바꾸며, 새 타입의 데이터를 새로 적용합니다.
+label = 브라우저의 타입으로 변경
+
+[editor.cmd.object.random]
+help = 배치하는 각 오브젝트가 브라우저 폴더의 무작위 타입이 됩니다(예전 에디터의 Randomize).
+label = 폴더에서 무작위
+
+[editor.cmd.object.reset_data]
+help = 선택한 오브젝트의 타입 데이터를 게임이 새 오브젝트에 주는 값(monster.bin의 수치...)으로 되돌립니다: 예전 에디터의 Load Defaults.
+label = 타입 데이터 초기화
+
+[editor.cmd.object.rotate_left]
+help = 오브젝트 도구(또는 선택한 오브젝트)의 방향을 반시계 방향으로 한 단계 돌립니다: 문은 1/4, 생물은 1/8, 센트리는 5도.
+label = 왼쪽으로 회전
+
+[editor.cmd.object.rotate_right]
+help = 오브젝트 도구(또는 선택한 오브젝트)의 방향을 시계 방향으로 한 단계 돌립니다.
+label = 오른쪽으로 회전
+
+[editor.cmd.object.scatter]
+help = 오브젝트 도구가 가중치 목록에서 오브젝트를 칠합니다(밀도, 간격, 무작위 방향).
+label = 흩뿌리기 브러시
+
+[editor.cmd.play.full_window]
+help = 에디터에 둘러싸인 맵 패널 대신 창 전체에서 테스트 플레이합니다(게임에서 F2를 누르면 돌아옴).
+label = 전체 창에서 플레이
+
+[editor.cmd.play.here]
+help = 커서 위치에서 시작: 테스트 플레이가 마우스 아래 맵 지점(마우스가 맵 밖이면 화면 중앙)에 플레이어를 두고 시작합니다. 테스트 중에는 에디터 맵이나 맵 패널의 게임에서 마우스 아래 지점으로 플레이어를 옮깁니다.
+label = 여기서 플레이
+
+[editor.cmd.play.pause]
+help = 테스트 플레이 월드를 그 자리에서 멈추거나 다시 진행합니다.
+label = 테스트 플레이 일시정지
+
+[editor.cmd.play.players_can_die]
+help = 함정 테스트용: 플레이어가 맵의 모드처럼 죽습니다. 끄면(샌드박스 규칙) 체력이 1에서 멈춥니다.
+label = 플레이어 사망 가능
+
+[editor.cmd.play.release]
+help = 키보드와 마우스를 에디터에 돌려줍니다. 게임은 계속 진행됩니다(클릭하면 다시 플레이). 전체 창일 때는 에디터로 돌아갑니다.
+label = 마우스 해제
+
+[editor.cmd.play.start]
+help = 편집 중인 맵을 그 게임 모드로 여기서 호스팅하고 맵 패널에서 플레이하거나(클릭하면 플레이, Shift+F1로 마우스 해제), 전체 창에서 플레이로 창 전체에서 플레이합니다(게임에서 F2를 누르면 돌아옴). 실행 중에는 키보드와 마우스를 맵 패널의 게임 또는 전체 창의 게임으로 다시 돌려줍니다.
+label = 테스트 플레이
+
+[editor.cmd.play.stop]
+help = 테스트 플레이를 끝냅니다.
+label = 테스트 플레이 중지
+
+[editor.cmd.polygon.new]
+help = 새 폴리곤 그리기: 꼭짓점을 클릭하세요. Enter, 더블 클릭, 또는 첫 꼭짓점을 클릭하면 닫힙니다.
+label = 새 폴리곤
+
+[editor.cmd.prefab.save]
+help = 선택한 오브젝트(와 벽, 바닥, 웨이포인트)를 이름을 붙여 저장해 다시 배치할 수 있게 합니다.
+label = 선택 영역을 프리팹으로 저장...
+
+[editor.cmd.script.compile]
+help = 소스를 맵의 스크립트로 컴파일합니다(실행 취소 가능한 변경). 오류와 경고는 문제 패널에 표시됩니다.
+label = 스크립트 컴파일
+
+[editor.cmd.script.decompile]
+help = 소스를 맵의 컴파일된 스크립트를 디컴파일한 것으로 교체합니다(실행 취소 가능).
+label = 맵 스크립트 디컴파일
+
+[editor.cmd.script.export_ns]
+help = 소스를 맵 옆에 <name>.ns로 씁니다(감시 기능이 따라가는 파일).
+label = .ns 내보내기
+
+[editor.cmd.script.export_obj]
+help = 맵의 스크립트를 컴파일해 맵 옆에 <name>.obj로 씁니다(ScriptObject의 바이트, nsc 형식).
+label = .obj 내보내기
+
+[editor.cmd.script.focus]
+help = 스크립트 패널을 표시하고 키보드 입력을 소스로 옮깁니다.
+label = 스크립트 패널로 이동
+
+[editor.cmd.script.font_bigger]
+help = 스크립트 패널의 글꼴을 크게 합니다(패널에서 Ctrl+휠로도 가능).
+label = 스크립트 글꼴 크게
+
+[editor.cmd.script.font_reset]
+help = 스크립트 패널의 글꼴을 패널 크기로 되돌립니다.
+label = 스크립트 글꼴 기본 크기
+
+[editor.cmd.script.font_smaller]
+help = 스크립트 패널의 글꼴을 작게 합니다(패널에서 Ctrl+휠로도 가능).
+label = 스크립트 글꼴 작게
+
+[editor.cmd.script.import_obj]
+help = 맵의 스크립트를 컴파일된 .obj(nsc의 것 또는 게임의 nc.obj)로 교체하고 디컴파일합니다.
+label = nsc .obj 가져오기...
+
+[editor.cmd.script.reimport_save]
+help = 마지막으로 가져온 .obj를 다시 가져오고(외부에서 컴파일한 뒤) 맵을 저장합니다(예전 에디터의 F10).
+label = .obj 다시 가져오고 저장
+
+[editor.cmd.script.reload]
+help = 컴파일한 뒤 실행 중인 테스트 플레이에 새 스크립트를 교체해 넣습니다. 전역 변수 값, 타이머, 대화는 이름으로 맞춰 유지됩니다.
+label = 핫 리로드
+
+[editor.cmd.script.restart_map]
+help = 편집 중인 맵을 새로 불러와 테스트 플레이를 다시 시작합니다.
+label = 맵 다시 시작
+
+[editor.cmd.script.restart_scripts]
+help = 컴파일한 뒤 테스트 플레이에서 GLOBAL, MapInitialize, MapEntry를 다시 실행합니다(오브젝트는 유지, 타이머는 초기화).
+label = 스크립트 다시 시작
+
+[editor.cmd.script.run_tests]
+help = 스크립트의 Test* 함수를 서버에서 화면 없이 실행합니다. 각각 맵을 새로 불러온 상태에서 실행하며, 실패한 assert는 문제 패널에 표시됩니다.
+label = 스크립트 테스트 실행
+
+[editor.cmd.script.watch]
+help = 맵 옆의 .ns 파일을 감시합니다: 외부 에디터에서 저장하면 소스가 갱신되고 실행 중인 테스트 플레이가 핫 리로드됩니다.
+label = .ns 파일 감시
+
+[editor.cmd.select.all]
+help = 선택 필터가 허용하는 종류를 모두 선택합니다.
+label = 모두 선택
+
+[editor.cmd.select.filter]
+help = 클릭과 상자 선택이 이 종류를 선택할지 여부.
+
+[editor.cmd.select.filter_objects]
+label = 오브젝트 선택
+
+[editor.cmd.select.filter_tiles]
+label = 바닥 타일 선택
+
+[editor.cmd.select.filter_walls]
+label = 벽 선택
+
+[editor.cmd.select.filter_waypoints]
+label = 웨이포인트 선택
+
+[editor.cmd.select.invert]
+help = 선택되지 않은 것을 선택합니다(필터가 허용하는 종류 중에서).
+label = 선택 반전
+
+[editor.cmd.select.none]
+help = 드래그나 영역 복사를 취소하고, 그렇지 않으면 선택을 해제합니다.
+label = 선택 해제 / 취소
+
+[editor.cmd.select.same_type]
+help = 선택한 오브젝트와 같은 타입의 오브젝트를 모두 선택합니다.
+label = 같은 타입 선택
+
+[editor.cmd.select.shape45]
+help = 드래그하면 바닥의 대각선을 따라 상자로 선택합니다.
+label = 45도 상자 선택
+
+[editor.cmd.select.shape_box]
+help = 맵의 빈 곳을 드래그하면 화면에 맞춘 상자로 선택합니다.
+label = 상자 선택
+
+[editor.cmd.select.shape_lasso]
+help = 드래그해서 윤곽을 그리면 그 안을 선택합니다.
+label = 올가미 선택
+
+[editor.cmd.tool.edge]
+help = 바닥 경계를 직접 다룹니다: 클릭한 곳에 추가, 제거 또는 자동 경계.
+label = 경계 도구
+
+[editor.cmd.tool.eyedropper]
+help = 마우스 아래에 있는 것을 도구로 가져옵니다: 벽의 재질, 타일의 바닥, 경계(Alt+클릭으로도 가능, Shift는 모두).
+label = 스포이트
+
+[editor.cmd.tool.floor]
+help = 바닥 브러시: 칠하기, 지우기, 교체, 채우기, 다듬기, 자동 경계 포함.
+label = 바닥 도구
+
+[editor.cmd.tool.object]
+help = 콘텐츠 브라우저의 오브젝트(P2c).
+label = 오브젝트 도구
+
+[editor.cmd.tool.polygon]
+help = 폴리곤을 그리고, 꼭짓점을 드래그, 삽입, 삭제하고, 폴리곤을 이동합니다.
+label = 폴리곤 도구
+
+[editor.cmd.tool.select]
+help = 클릭, Shift+클릭으로 추가, Ctrl+클릭으로 제거. 드래그하면 상자 선택 또는 이동.
+label = 선택
+
+[editor.cmd.tool.toggle]
+help = 이전에 쓰던 도구로 돌아갑니다.
+label = 이전 도구
+
+[editor.cmd.tool.wall]
+help = 벽 그리기, 배치, 직선, 사각형, 윤곽, 지우기. 벽 속성.
+label = 벽 도구
+
+[editor.cmd.tool.waypoint]
+help = 웨이포인트를 배치하고, 연결하고(단방향 또는 양방향), 연결을 끊고, 이동합니다.
+label = 웨이포인트 도구
+
+[editor.cmd.view.ambient_preview]
+help = 각 폴리곤을 주변광으로 채웁니다(어두운 폴리곤일수록 불투명).
+label = 폴리곤 주변광 미리보기
+
+[editor.cmd.view.edges]
+label = 바닥 경계
+
+[editor.cmd.view.extents]
+help = 표시할 충돌 모양을 전환합니다.
+label = 충돌 범위: 숨김 / 충돌하는 것 / 모두
+
+[editor.cmd.view.facing]
+label = 방향 화살표
+
+[editor.cmd.view.floor]
+label = 바닥
+
+[editor.cmd.view.frame]
+help = 선택 항목을 중앙에 두고 확대합니다.
+label = 선택 항목에 맞추기
+
+[editor.cmd.view.grid]
+help = 격자를 전환합니다.
+label = 격자: 끔 / 벽 칸 / 바닥 타일
+
+[editor.cmd.view.label_extents]
+label = 라벨: extent
+
+[editor.cmd.view.label_script_names]
+label = 라벨: 스크립트 이름
+
+[editor.cmd.view.label_types]
+label = 라벨: 타입 이름
+
+[editor.cmd.view.layer]
+help = 이 레이어를 표시하거나 숨깁니다.
+
+[editor.cmd.view.light_rings]
+label = 조명 반경 고리
+
+[editor.cmd.view.lighting]
+label = 조명 미리보기
+
+[editor.cmd.view.mark_disabled]
+label = 비활성 오브젝트 표시
+
+[editor.cmd.view.objects]
+label = 오브젝트
+
+[editor.cmd.view.palette]
+help = 이름으로 모든 명령을 검색합니다.
+label = 명령 팔레트
+
+[editor.cmd.view.pending_final]
+help = 세션에서: 작업 사본을 게시했을 때의 모습으로 표시합니다.
+label = 대기 중인 변경: 최종 모습
+
+[editor.cmd.view.pending_hidden]
+help = 세션에서: 게임에 있는 것(게시된 맵)만 표시합니다.
+label = 대기 중인 변경: 숨김
+
+[editor.cmd.view.pending_published]
+help = 세션에서: 게시된 맵(대기 중인 변경: 숨김)과 설정대로 표시한 작업 사본 사이를 전환합니다.
+label = 게시본 / 작업 사본 보기
+
+[editor.cmd.view.pending_shaded]
+help = 세션에서: 아직 게시되지 않은 벽, 바닥, 클라이언트 전용 오브젝트를 회색으로, 그것들이 제거하는 것을 반투명으로 표시합니다.
+label = 대기 중인 변경: 음영
+
+[editor.cmd.view.polygons]
+label = 폴리곤
+
+[editor.cmd.view.schematic]
+label = 설계도 오버레이
+
+[editor.cmd.view.see_through_walls]
+label = 화면 중앙 근처 벽 투명하게
+
+[editor.cmd.view.special_walls]
+help = 비밀 벽은 파랑, 파괴 가능한 벽은 빨강, 창문은 청록.
+label = 특수 벽 색칠
+
+[editor.cmd.view.triggers]
+label = 트리거와 발판 상자
+
+[editor.cmd.view.walls]
+label = 벽
+
+[editor.cmd.view.waypoints]
+label = 웨이포인트
+
+[editor.cmd.view.zoom_in]
+label = 확대
+
+[editor.cmd.view.zoom_out]
+label = 축소
+
+[editor.cmd.view.zoom_reset]
+help = 게임처럼 화면 1픽셀을 월드 1단위로 표시합니다.
+label = 실제 크기
+
+[editor.cmd.waypoint.connect]
+help = 웨이포인트 도구로 연결합니다: 클릭하면 선택한 웨이포인트를 클릭한 웨이포인트에 연결하고 그것을 선택합니다(연쇄 연결). Shift+클릭은 연결을 끊습니다.
+label = 웨이포인트 연결 모드
+
+[editor.cmd.waypoint.disable_all]
+help = 모든 웨이포인트를 끕니다(스크립트로 켤 수 있음).
+label = 모든 웨이포인트 비활성화
+
+[editor.cmd.waypoint.enable_all]
+help = 모든 웨이포인트를 켭니다(예전 에디터의 같은 이름 버튼은 모두 삭제했습니다).
+label = 모든 웨이포인트 활성화
+
+[editor.cmd.window.browser]
+help = 썸네일과 함께 폴더별로 정리된 모든 오브젝트 타입. 바닥, 벽, 경계.
+label = 콘텐츠 브라우저
+
+[editor.cmd.window.chat]
+help = 채팅 패널을 표시하거나 숨깁니다: 세션의 게임 내 채팅과 플레이어에게 말할 입력란.
+label = 채팅
+
+[editor.cmd.window.edge_rules]
+help = 바닥 우선순위와 각 쌍이 겹칠 때 쓰는 경계.
+label = 경계 규칙...
+
+[editor.cmd.window.function_info]
+help = 함수 정보를 표시하거나 숨깁니다: 내장 함수의 전체 설명, 매개변수, 예외 상황, 예제(내장 함수를 우클릭).
+label = 함수 정보
+
+[editor.cmd.window.groups]
+help = 오브젝트, 웨이포인트, 벽 또는 그룹의 스크립트 그룹: 맵에서 구성원을 고릅니다.
+label = 그룹
+
+[editor.cmd.window.history]
+label = 기록
+
+[editor.cmd.window.layers]
+label = 레이어
+
+[editor.cmd.window.map_info]
+help = 맵의 제목, 제작자, 게임 타입, 버전, 플레이어, 퀘스트 소개, 주변광, 소개 텍스트.
+label = 맵 정보
+
+[editor.cmd.window.minimap]
+help = 맵 전체를 한눈에: 클릭하거나 드래그해 화면을 이동합니다. 대칭 가이드.
+label = 미니맵
+
+[editor.cmd.window.mod_code]
+help = MOD의 열린 파일을 표시하거나 숨깁니다.
+label = MOD 코드
+
+[editor.cmd.window.mod_files]
+help = MOD의 파일을 표시하거나 숨깁니다.
+label = MOD 파일
+
+[editor.cmd.window.mod_form]
+help = MOD의 양식(mode.json)을 표시하거나 숨깁니다.
+label = MOD
+
+[editor.cmd.window.mod_preview]
+help = UI 미리보기를 표시하거나 숨깁니다.
+label = MOD 미리보기
+
+[editor.cmd.window.mod_reference]
+help = 서버 도구 모음과 UI API를 표시하거나 숨깁니다.
+label = MOD 참고서
+
+[editor.cmd.window.object_list]
+help = 맵의 모든 오브젝트: 검색, 정렬, 선택, 이동.
+label = 오브젝트 목록
+
+[editor.cmd.window.panel]
+help = 패널을 표시하거나 숨깁니다.
+
+[editor.cmd.window.polygons]
+help = 목록 순서(게임의 우선순위)대로의 폴리곤: 선택, 순서 변경, 새로 만들기, 삭제.
+label = 폴리곤
+
+[editor.cmd.window.problems]
+label = 문제
+
+[editor.cmd.window.properties]
+label = 속성
+
+[editor.cmd.window.reset_layout]
+help = 패널을 처음 위치로 되돌립니다.
+label = 레이아웃 초기화
+
+[editor.cmd.window.script]
+help = 스크립트 패널을 표시하거나 숨깁니다.
+label = 스크립트
+
+[editor.cmd.window.script_reference]
+help = 내장 함수, 함수, 전역 변수를 표시하거나 숨깁니다.
+label = 스크립트 참고서
+
+[editor.cmd.window.settings]
+help = 인터페이스 배율, 테마, 자동 저장.
+label = 에디터 설정...
+
+[editor.cmd.window.strings]
+help = 게임의 문자열 표(nox.csf): 레이블과 텍스트 검색, 레이블 복사.
+label = 게임 텍스트
+
+[editor.cmd.window.tool]
+label = 도구 옵션
+
+[editor.cmd.window.waypoints]
+help = 모든 웨이포인트: 검색, 정렬, 선택, 활성화 또는 비활성화, 이동.
+label = 웨이포인트
+
+[editor.code]
+hover_error = 오류: {message}
+hover_warning = 경고: {message}
+
+[editor.common]
+browse = 찾아보기...
+cancel = 취소
+clear = 지우기
+close = 닫기
+delete = 삭제
+dont_save = 저장 안 함
+filter_all_files = 모든 파일
+n_listed = ({n}개 표시됨)
+n_selected = {n}개 선택됨
+none = (없음)
+off = 끔
+ok = 확인
+open = 열기
+redo = 다시 실행
+refresh = 새로 고침
+remove = 제거
+rename = 이름 바꾸기
+save = 저장
+search = 검색
+search_hint = 검색
+undo = 실행 취소
+
+[editor.content.folder]
+ambient_sounds = 환경음
+armour = 갑옷
+arms = 팔
+axes = 도끼
+back = 등
+blockers = 차단물
+bodies_bones = 시체와 뼈
+body = 몸통
+bombers = 폭탄병
+books = 책
+boots = 장화
+bows_arrows = 활과 화살
+bridges_stairs = 다리와 계단
+columns_statues = 기둥과 석상
+containers = 보관함
+crossbows = 석궁
+decorations = 장식
+doors = 문
+dun_mir = 던 미르
+effects = 효과
+elevators = 엘리베이터
+exits = 출구
+exits_travel = 출구와 이동
+flags_balls = 깃발과 공
+food = 음식
+furniture = 가구
+galava = 갈라바
+generators = 생성기
+helmets = 투구
+hidden = 숨김
+items = 아이템
+ix_temple = 익스 신전
+keys = 열쇠
+keys_treasure_flags = 열쇠, 보물, 깃발
+land_of_the_dead = 죽음의 땅
+large = 대형
+lava_ice_mud = 용암, 얼음, 진흙
+legs = 다리
+lights = 조명
+lights_fire = 조명과 불
+maces_hammers = 철퇴와 망치
+machines_tools = 기계와 도구
+maidens = 여인
+markers = 마커
+medium = 중형
+missiles = 발사체
+monsters = 몬스터
+movers = 이동 장치
+npcs = NPC
+obelisks = 오벨리스크
+ogres_urchins = 오거와 어친
+other = 기타
+pits = 구덩이
+potions = 물약
+potions_food = 물약과 음식
+quest_rewards = 퀘스트 보상
+readables_signs = 읽을거리와 표지판
+rocks_crystals = 바위와 수정
+shields = 방패
+shopkeepers = 상점 주인
+small = 소형
+starts = 시작 지점
+staves_wands = 지팡이와 완드
+swords = 검
+teleporters = 텔레포터
+throwing = 투척
+tombs_shrines = 무덤과 성소
+traders = 상인
+traps_hazards = 함정과 위험물
+treasure_gold = 보물과 금화
+trees_plants = 나무와 식물
+triggers_plates = 트리거와 발판
+undead = 언데드
+water_shore = 물과 물가
+weapons = 무기
+webs_debris = 거미줄과 잔해
+wounded = 부상자
+
+[editor.dialog.about]
+maps = 맵은 게임이 읽는 형식으로 쓰이며, 원본 맵은 새 이름으로 저장됩니다.
+name = NoX Core 맵 에디터(셸, P2a)
+panels = 패널: Dear ImGui {version}(도킹), MIT.
+title = 맵 에디터 정보
+
+[editor.dialog.end_session]
+close_text = 에디터를 닫으면 참가한 모두의 맵 에디터 세션이 끝납니다. 그들의 게임이 끝나고 메뉴로 돌아갑니다.
+end = 세션 끝내기
+end_quit = 끝내고 종료
+publish_first = 작업 사본의 변경 사항을 세션의 맵에 남기려면 먼저 게시하세요.
+quit_text = 종료하면 참가한 모두의 맵 에디터 세션이 끝납니다. 그들의 게임이 끝나고 메뉴로 돌아갑니다.
+title = 세션을 끝낼까요?
+
+[editor.dialog.error]
+title = 문제##err
+
+[editor.dialog.new_map]
+base_floor = 기본 바닥
+cells = {n} x {n}칸
+create = 만들기
+floored_area = 바닥 영역
+floored_area_help = 맵 가운데의 정사각형 바닥(맵 전체는 256 x 256 벽 칸입니다).
+game_types = 게임 타입
+map_title = 제목
+no_floor = 바닥 없음
+player_start = 가운데에 플레이어 시작 지점
+player_start_help = 멀티플레이 맵에는 PlayerStart가 하나 이상 필요합니다.
+title = 새 맵
+
+[editor.dialog.open_map]
+empty = 이 폴더에는 맵이 없습니다.
+filter_maps = Nox 맵
+search_hint = 맵 검색
+stock_note = (원본: 새 이름으로 저장됨)
+title = 맵 열기
+
+[editor.dialog.save_as]
+exists = 이 이름의 맵이 있습니다. 저장하면 교체됩니다.
+into = 저장 위치: {folder}
+map_name = 맵 이름
+own_name_bad = "{name}"은(는) 원래 이름으로 저장할 수 없습니다: {why}.
+stock = {name}은(는) 원본 맵입니다. 아무도 자기 사본을 덮어쓰지 않도록 편집 내용은 새 이름으로 저장됩니다.
+title = 다른 이름으로 저장
+writes = {name}\\{name}.map, .nxz, .nxe를 씁니다
+
+[editor.dialog.start]
+blank = 빈 맵으로 시작
+new = 새 맵...
+open = 맵 열기...
+recent = 최근
+title = 맵 에디터##start
+
+[editor.dialog.unsaved]
+dont_save = 저장 안 함
+question = {name}의 변경 사항을 먼저 저장할까요?
+this_map = 이 맵
+title = 저장하지 않은 변경 사항
+
+[editor.element]
+element = 요소
+group = 그룹 #{id}
+map_info = 맵 정보
+object = 오브젝트 {id}
+polygon = 폴리곤 #{id}
+script = 스크립트
+script_function = 스크립트 함수 {name}
+tile = 타일 {x},{y}
+wall = 벽 {x},{y}
+waypoint = 웨이포인트 {id}
+
+[editor.error]
+cant_open = {path}을(를) 열 수 없습니다:\n{error}
+cant_save_as = "{name}"(으)로 저장할 수 없습니다: {why}
+not_saved = 저장되지 않음:\n{error}
+
+[editor.game_texts]
+copied_text_of = {label}의 텍스트를 복사했습니다
+copy_label = 레이블 복사
+copy_text = 텍스트 복사
+count = 텍스트 {n}/{total}개
+no_table = 게임 폴더에서 게임의 문자열 표(nox.csf)를 찾지 못했습니다.
+pick = 필드에 쓸 텍스트를 고르세요(레이블이 저장됨)
+pick_left = 왼쪽에서 텍스트를 고르세요.
+pick_now = 필드에 쓸 텍스트를 고르세요(레이블이 저장됨): 현재 {label}
+search_hint = 레이블과 텍스트 검색
+speech = 음성: {file}
+use = 사용
+use_help = 브라우저를 연 필드에 이 레이블을 넣습니다.
+variant = 변형 {n}(게임이 무작위로 하나를 고름)
+
+[editor.game_type]
+arena = 아레나
+capture_the_flag = 깃발 뺏기
+chat = 채팅
+elimination = 섬멸전
+flag_ball = 플래그볼
+king_of_the_realm = 왕국의 왕
+quest = 퀘스트
+solo = 솔로
+
+[editor.group_kind]
+groups = 그룹
+objects = 오브젝트
+walls = 벽
+waypoints = 웨이포인트
+
+[editor.group_problem]
+empty_group_of_groups = 구성원이 없는 그룹의 그룹: 게임의 for-each가 여기서 충돌합니다(구성원을 추가하거나 삭제하세요).
+extent_missing = 구성원 extent {extent}: 이 값을 가진 오브젝트가 없습니다.
+extent_shared = 구성원 extent {extent}: 오브젝트 {n}개가 이 값을 공유합니다.
+group_cycle = 구성원 그룹 ID {id}이(가) 이 그룹으로 되돌아옵니다(탐색이 끝나지 않음).
+group_missing = 구성원 그룹 ID {id}: 이 ID를 가진 그룹이 없습니다.
+name_too_long = 이름이 게임의 75바이트 버퍼보다 깁니다.
+no_name = 이름이 없습니다(스크립트는 이름으로 그룹을 찾습니다).
+same_id = 다른 그룹이 같은 ID {id}을(를) 가지고 있습니다(스크립트는 그중 마지막 그룹만 찾습니다).
+same_name = 다른 그룹이 같은 이름을 가지고 있습니다(스크립트는 그중 하나만 찾습니다).
+unterminated = 이름이 종결 문자 없이 저장되었습니다(게임이 버퍼 너머까지 읽습니다).
+wall_missing = 구성원 벽 {x},{y}: 그곳에 벽이 없습니다.
+waypoint_missing = 구성원 웨이포인트 {id}이(가) 없습니다.
+
+[editor.groups]
+add_group = 그룹 추가...
+add_group_help = 이 그룹에 대한 스크립트의 for-each는 구성원 그룹을 차례로 돌아봅니다.
+add_group_item = {name}({kind}, ID {id})
+add_selection = 선택 항목 추가
+add_selection_help = 선택한 오브젝트, 웨이포인트 또는 벽(그룹 종류에 맞는 것)이 구성원이 됩니다.
+already_member = 이미 구성원입니다
+being_edited = ({who} 님이 편집 중)
+change_and_clear = 변경하고 비우기
+change_kind_text = {name}에 구성원이 {n}개 있습니다. 종류를 {kind}(으)로 바꾸면 구성원이 모두 지워집니다.
+change_kind_title = 그룹 종류를 바꿀까요?
+col_kind = 종류
+col_members = 구성원
+col_name = 이름
+create = 만들기
+delete = 그룹 삭제
+delete_help = 그룹을 삭제합니다(실행 취소 가능). 구성원은 맵에 남습니다.
+fresh_id = 새 ID 부여
+fresh_id_help = 다른 그룹이 같은 ID를 가지고 있습니다: 스크립트는 그중 마지막 그룹만 찾습니다.
+id = ID
+id_help = 스크립트가 그룹을 찾는 번호입니다(컴파일러가 이름을 이 번호로 바꿉니다). 고유해야 합니다.
+kind = 종류
+kind_groups = 그룹
+kind_groups3 = 그룹(종류 3)
+kind_help = 구성원의 종류. 바꾸면 구성원이 지워집니다(먼저 확인함).
+kind_objects = 오브젝트
+kind_walls = 벽
+kind_waypoints = 웨이포인트
+member_group = 그룹 {id} "{name}"({kind})
+member_group_missing = 그룹 {id}(없음)
+member_help = 클릭하면 맵에 표시합니다.
+member_no_object = #{extent}(해당 오브젝트 없음)
+member_no_wall = (벽 없음)
+member_wall = 벽 {x},{y}
+member_waypoint_missing = 웨이포인트 {id}(없음)
+members_n = 구성원({n})
+name = 이름
+name_help = 스크립트는 이 이름으로 그룹을 찾습니다(ID로 컴파일됨).
+name_too_long = 게임의 75바이트 이름 버퍼보다 깁니다.
+new_kind_help = 구성원의 종류: 오브젝트(extent 기준), 웨이포인트, 벽, 또는 다른 그룹(그룹의 그룹: 스크립트의 for-each가 각각을 돌아봄).
+new_name_help = 스크립트는 이름으로 그룹을 찾습니다(ObjectGroup("name"), WaypointGroup, WallGroup).
+new_name_hint = 새 그룹 이름
+no_member_groups = 구성원 그룹이 없습니다.
+no_members = 구성원 없음: 맵에서 고르세요.
+no_name = (이름 없음)
+none = 아직 그룹이 없습니다.
+not_member = 구성원이 아님
+nothing_fits = 선택 항목 중 이 그룹의 종류에 맞는 것이 없습니다(또는 이미 들어 있음)
+pick = 맵에서 고르기
+pick_help = 맵에서 구성원을 차례로 클릭하세요. Shift+클릭은 하나를 제거합니다. 우클릭이나 Escape로 멈춥니다.
+pick_objects = {group}에 추가할 오브젝트를 클릭하세요(Shift+클릭은 제거)
+pick_walls = {group}에 추가할 벽을 클릭하세요(Shift+클릭은 제거)
+pick_waypoints = {group}에 추가할 웨이포인트를 클릭하세요(Shift+클릭은 제거)
+picking = 고르는 중... (클릭하면 멈춤)
+remove_member_help = 이 구성원을 제거합니다.
+remove_selection = 선택 항목 제거
+search_hint = 그룹 검색
+select_members = 구성원 선택
+select_members_help = 맵에서 구성원을 선택합니다(그리고 화면에 맞춥니다).
+title = 그룹: {name}
+
+[editor.history]
+changes = 변경 {n}개
+dropped = (오래된 변경은 버려짐)
+opened = (열림)
+
+[editor.json]
+at_line = {line}번째 줄: {why}
+char_expected = '{c}'이(가) 필요합니다
+control_char = 문자열 안에 제어 문자가 있습니다(이스케이프로 쓰세요)
+key_twice = 키 "{key}"이(가) 두 번 있습니다
+more_after_value = 값 뒤에 내용이 더 있습니다
+not_a_number = "{text}"은(는) 숫자가 아닙니다
+string_not_closed = 문자열이 닫히지 않았습니다
+too_deep = 64단계보다 깊게 중첩됨
+u_escape_hex = \\u 이스케이프에는 16진수 네 자리가 필요합니다
+unexpected = 예상치 못한 '{c}'
+unknown_escape = 알 수 없는 이스케이프 \\{e}
+value_expected = 값이 필요합니다
+
+[editor.keys]
+also_on = {command}에도 지정됨
+command = 명령
+conflicts = 단축키 충돌 {n}개(목록의 첫 명령이 우선)
+filter_hint = 필터
+menu = 메뉴
+press_new = "{command}"의 새 단축키를 누르세요(Escape는 취소, Backspace는 지우기)
+reset = 초기화
+reset_all = 모두 초기화
+shortcut = 단축키
+
+[editor.layers]
+edges = 바닥 경계
+edges_help = 타일 위에 섞어 그린 경계.
+extents3d = 3D 충돌 범위
+extents3d_help = 충돌 범위를 타입의 높이만큼 올린 사본과 함께 그립니다(충돌 범위 표시 중일 때).
+extents_all = 충돌 범위: 모두
+extents_colliding = 충돌 범위: 충돌하는 것
+extents_help = 오브젝트의 충돌 모양(thing.bin EXTENT).
+extents_hidden = 충돌 범위: 숨김
+facing = 방향 화살표
+facing_help = 생물과 NPC의 방향, 문이 달린 방향, 센트리의 광선.
+floor = 바닥
+floor_help = 바닥 타일.
+grid_cells = 벽 칸
+grid_help = 격자: 벽 칸(23 x 23) 또는 바닥의 마름모.
+grid_tiles = 바닥 타일
+label_extents = extent
+label_script_names = 스크립트 이름
+label_types = 타입 이름
+labels = 라벨
+light_rings = 조명 반경 고리
+light_rings_help = 보이지 않는 각 조명의 반경을 그 색상으로 표시.
+lighting = 조명 미리보기
+lighting_help = 맵의 조명과 주변 색을 게임처럼 비춥니다.
+links = 연결
+links_help = 텔레포터, 엘리베이터, 수직 통로에서 짝으로, 이동 장치에서 웨이포인트와 운반물로, 글리프에서 대상으로, 출구와 구덩이에서 지점으로 이어지는 선.
+live_creatures = 실시간 생물
+live_creatures_help = 세션에서: 실행 중인 게임의 생물과 움직이는 것. 보기 전용.
+live_players = 실시간 플레이어
+live_players_help = 세션에서: 실행 중인 게임의 플레이어 현재 위치(이름, 팀 색상, 원본 또는 NoX Core 클라이언트). 보기 전용.
+lock_floor = 바닥##lock
+lock_objects = 오브젝트##lock
+lock_polygons = 폴리곤##lock
+lock_walls = 벽##lock
+lock_waypoints = 웨이포인트##lock
+locked = 잠긴 레이어
+locked_note = 표시되지만 도구로 고르거나 바꿀 수 없음:
+map = 맵
+mark_disabled = 비활성 오브젝트 표시
+objects = 오브젝트
+overlays = 오버레이
+pending_final = 대기 중인 변경: 최종 모습
+pending_help = 세션에서: 아직 게시되지 않은 벽, 바닥, 클라이언트 전용 오브젝트. 음영: 회색으로, 그것들이 제거하는 것은 빗금 친 반투명으로 표시. 최종 모습: 게시했을 때의 모습. 숨김: 게임에 있는 것만 표시(G로 전환).
+pending_hidden = 대기 중인 변경: 숨김
+pending_shaded = 대기 중인 변경: 음영
+polygons = 폴리곤
+schematic = 설계도
+schematic_help = 맵 위에 단색 표시: 벽은 종류별(비밀 파랑, 파괴 가능 빨강, 창문 청록), 오브젝트는 점.
+see_through = 화면 중앙 근처 벽 투명하게
+see_through_help = 화면 중앙보다 아래의 벽을 게임처럼 모든 것 위에 반투명하게 그립니다. 끄면 모든 벽을 온전히 불투명하게 그립니다.
+special_walls = 특수 벽 색칠
+special_walls_help = 그려진 맵 위에 비밀 벽은 파랑, 파괴 가능한 벽은 빨강, 창문은 청록으로 표시.
+triggers = 트리거와 발판 상자
+triggers_help = 트리거와 압력판의 영역(크기대로, 45도 회전)을 그 색상으로 표시.
+walls = 벽
+waypoints = 웨이포인트
+
+[editor.link.field]
+came_from = 출발한 곳
+carries = 운반물
+elevator = 엘리베이터
+heading_for = 향하는 곳
+light_target = 조명 대상
+member = 구성원
+partner = 짝
+shaft = 수직 통로
+starts_at = 시작 지점
+waypoint_link = 웨이포인트 연결
+
+[editor.map_info]
+about = 맵 정보
+advanced = 고급
+ambient = 주변광
+ambient_help = 화면 중앙(플레이어)이 어떤 폴리곤에도 속하지 않을 때의 맵 조명(AmbientData). 폴리곤 안에서는 게임이 그 폴리곤의 주변광으로 화면 전체를 비추므로, 폴리곤이 플레이 영역을 덮는 맵(대부분의 원본 맵)에서는 이 값이 보이지 않습니다. 조명 미리보기 레이어(L)는 화면 중앙 위치에서 게임이 쓸 조명을 보여 줍니다.
+another_editor = 다른 편집자
+author = 제작자
+author2 = 두 번째 제작자
+authors = 제작자
+being_edited = {who} 님이 편집 중입니다.
+bytes63 = 63바이트.
+centre_in_polygon = 화면 중앙이 폴리곤 {n}({name}) 안에 있습니다: 이곳에는 이 값이 아니라 그 폴리곤의 주변광이 보입니다.
+copyright = 저작권
+copyright_help = 127바이트.
+date = 날짜
+date_help = 자유 텍스트(31바이트).
+description = 설명
+description_help = 게임의 맵 목록에 맵과 함께 표시됩니다(511바이트).
+email = 이메일
+email2 = 두 번째 이메일
+game_types = 게임 타입
+game_types_help = 맵이 제공하는 모드(비트 필드: 개수 제한 없음). 게임의 맵 목록은 이 비트로 거릅니다.
+info_version = 정보 버전
+info_version_help = 버전 2는 권장 플레이어 수를, 버전 3은 대신 퀘스트 소개 제목과 그림을 저장합니다(게임 자체 저장은 3을 씀). 바꿔도 다른 필드는 유지됩니다.
+intro_text = 소개 텍스트(맵 시작 시 표시)
+light_intro = 조명과 소개
+max_players = 최대 플레이어
+max_players_help = 권장값(버전 2에만 저장).
+min_above_max = 최소값이 최대값보다 큽니다.
+min_players = 최소 플레이어
+min_players_help = 권장값으로, 게임의 목록에 표시됩니다(버전 2에만 저장).
+not_named_image = 게임의 이름 있는 이미지가 아닙니다: WarriorChapterBegin8이 표시됩니다.
+picture_too_long = "{name}"은(는) {n}바이트입니다: 퀘스트 그림 이름은 31바이트까지입니다(게임의 32바이트 버퍼)
+pictures = 그림...
+pictures_help = 게임의 그림을 썸네일로 둘러봅니다(클릭하면 필드에 설정).
+players_v2_only = 권장 플레이어 수는 버전 2에만 저장됩니다(게임은 여기서 2 / 16으로 읽음).
+quest_intro = 퀘스트 소개
+quest_intro_help = 퀘스트 소개의 제목(31바이트: 게임이 확인 없이 32바이트 버퍼로 읽음).
+quest_picture = 퀘스트 그림
+quest_picture_help = 퀘스트 소개의 그림: thing.bin의 이름 있는 이미지 중 하나를 이름으로 지정(31바이트: 게임이 확인 없이 32바이트 버퍼로 읽음). 게임에 없는 이름이면 WarriorChapterBegin8이 표시됩니다.
+quest_v3_only = 퀘스트 소개 제목과 그림은 버전 3에만 저장됩니다.
+raw_flags = 원시 플래그: {flags}
+texts = 텍스트...
+texts_help = 게임 텍스트에서 레이블을 고릅니다.
+title = 제목
+title_help = 게임의 맵 목록에 표시되는 이름(63바이트).
+turn_on_lighting = 맵에서 보려면 조명 미리보기 레이어(L)를 켜세요.
+unknown_field = 두 번째 이메일 뒤의 256바이트 필드: 게임이 읽지만 쓰지 않습니다. 저장된 그대로 유지합니다({n}바이트 설정됨).
+unknown_text = 텍스트: {text}
+version = 버전
+version2 = 2: 권장 플레이어 수
+version3 = 3: 퀘스트 소개
+version_help = 맵 자체의 버전 텍스트(15바이트).
+version_players = 버전과 플레이어
+version_stored = {n}(저장된 값)
+
+[editor.markers]
+disable = 비활성화
+enable = 활성화
+flags = 플래그
+new = 새로 만들기
+other_bits = 기타 비트: {bits}(게임은 읽지 않음, 저장된 그대로 유지)
+text_bytes = 맵의 8비트(Windows-1252) 텍스트 바이트 수와 필드 공간.
+text_cut = {n}바이트로 잘림(맵의 필드 공간)
+text_lossy = 맵의 8비트 텍스트에 담을 수 없는 문자가 '?'로 바뀌었습니다
+text_lossy_help = 일부 문자가 맵의 8비트 텍스트에 없습니다: '?'로 저장됩니다.
+text_too_long = 맵의 필드 공간보다 깁니다: 편집이 끝나면 잘립니다.
+
+[editor.markers.game_type]
+arena = 아레나
+chat = 채팅
+ctf = 깃발 뺏기
+elimination = 섬멸전
+flagball = 플래그볼
+kotr = 왕국의 왕
+quest = 퀘스트
+solo = 솔로 / 협동
+
+[editor.markers.game_type.arena]
+help = 아레나(데스매치).
+
+[editor.markers.game_type.chat]
+help = 친목 / 채팅.
+
+[editor.markers.game_type.ctf]
+help = 깃발 뺏기.
+
+[editor.markers.game_type.elimination]
+help = 섬멸전.
+
+[editor.markers.game_type.flagball]
+help = 플래그볼.
+
+[editor.markers.game_type.kotr]
+help = 왕국의 왕.
+
+[editor.markers.game_type.quest]
+help = 퀘스트 모드.
+
+[editor.markers.game_type.solo]
+help = 솔로(또는 협동) 게임용 맵.
+
+[editor.markers.link_class]
+c1 = 경로 클래스 1
+c2 = 경로 클래스 2
+c3 = 경로 클래스 3
+c4 = 경로 클래스 4
+c5 = 경로 클래스 5
+c6 = 경로 클래스 6
+c7 = 경로 클래스 7
+default = 기본(배회, 블링크)
+
+[editor.markers.link_class.c1]
+help = 배회 플래그에 클래스 1이 포함된 생물이 이 연결을 걸을 수 있습니다.
+
+[editor.markers.link_class.c2]
+help = 배회 플래그에 클래스 2가 포함된 생물이 이 연결을 걸을 수 있습니다.
+
+[editor.markers.link_class.c3]
+help = 배회 플래그에 클래스 3이 포함된 생물이 이 연결을 걸을 수 있습니다.
+
+[editor.markers.link_class.c4]
+help = 배회 플래그에 클래스 4가 포함된 생물이 이 연결을 걸을 수 있습니다.
+
+[editor.markers.link_class.c5]
+help = 배회 플래그에 클래스 5가 포함된 생물이 이 연결을 걸을 수 있습니다.
+
+[editor.markers.link_class.c6]
+help = 배회 플래그에 클래스 6이 포함된 생물이 이 연결을 걸을 수 있습니다.
+
+[editor.markers.link_class.c7]
+help = 배회 플래그에 클래스 7이 포함된 생물이 이 연결을 걸을 수 있습니다.
+
+[editor.markers.link_class.default]
+help = 기본 클래스: 배회하는 몬스터와 블링크의 무작위 목적지가 사용합니다(모든 원본 연결에 있음).
+
+[editor.markers.polygon_flag]
+secret = 비밀 구역
+
+[editor.markers.polygon_flag.secret]
+help = 퀘스트의 비밀 구역: 퀘스트의 비밀 총계에 포함되며, 플레이어가 처음 들어갈 때 발견됩니다.
+
+[editor.markers.waypoint_flag]
+enabled = 활성
+registered = 등록됨(실행 중에만)
+
+[editor.markers.waypoint_flag.enabled]
+help = 생물, 이동 장치, 스크립트의 웨이포인트 검색이 사용합니다(스크립트가 켜고 끔).
+
+[editor.markers.waypoint_flag.registered]
+help = 불러올 때 맵 격자에 넣은 웨이포인트에 게임이 붙이는 표시입니다. 맵에 이 값이 저장되어 있으면 웨이포인트가 격자에서 빠져 가장 가까운 웨이포인트 검색에 걸리지 않습니다: 지우세요.
+
+[editor.menu]
+clear_recent = 최근 목록 지우기
+copy_as_text = 텍스트로 복사
+host_session = 세션 호스팅...
+labels = 라벨
+layout_name_hint = 이름
+layouts = 레이아웃
+mod = MOD
+no_layouts = 저장된 레이아웃 없음
+open_recent = 최근 파일 열기
+pending_changes = 대기 중인 변경
+play = 플레이
+save_layout = 레이아웃 저장
+script = 스크립트
+theme = 테마
+theme_help = 에디터 색상: 밝게, 중간(NoX Core의 돌 회색과 금색), 어둡게(거의 검정에 파란 강조색).
+
+[editor.minimap]
+cell_tip = 칸 {x}, {y}(클릭하거나 드래그해 화면 이동)
+go_centre = 중앙으로 이동
+go_centre_help = 주 화면을 맵 중앙(대칭 가이드가 교차하는 곳)으로 옮깁니다.
+guides = 가이드
+guides_help = 두 대각선(예전 에디터의 Divide1 / Divide2): 회전 / 대칭 복사의 축.
+objects = 오브젝트
+pending_walls[other] = 대기 중인 벽 {n}개
+pending_walls_help = 아직 게시되지 않은 새 벽이나 바뀐 벽: NoX Core 플레이어만 볼 수 있고, 게임에서는 아무것도 막지 않습니다.
+polygons = 폴리곤
+removed_walls = {n}개 제거됨, 게임에는 아직 있음
+removed_walls_help = 작업 사본에서 제거한 벽: 게시하기 전까지 게임에는 남아 있습니다(여전히 막음).
+waypoints = 웨이포인트
+zoom = 확대
+zoom_help = 벽 칸당 픽셀 수.
+
+[editor.mod]
+play_map = 플레이 맵
+reload_no_answer = 실행 중인 모드가 다시 불러오기에 응답하지 않았습니다
+reloading = 실행 중인 모드를 다시 불러오는 중...
+the_form = MOD 양식
+zip_filter = Zip 압축 파일
+
+[editor.mod.check]
+defs_error = ; {line}번째 줄: {error}
+defs_failed = 도구 모음의 선언을 불러오지 못했습니다
+failed = 검사 실패: {error}
+unknown_server = nox.{name}은(는) 서버 도구 모음에 없습니다(MOD 참고서에 목록이 있음)
+unknown_ui = nox.{name}은(는) UI API에 없습니다(MOD 참고서에 목록이 있음)
+
+[editor.mod.close]
+text = MOD에 저장하지 않은 변경 사항이 있습니다.
+title = MOD를 닫을까요?
+
+[editor.mod.code]
+analysis_ms = Luau 분석, {ms}ms
+checking = 검사 중...
+empty = MOD 파일에서 파일을 더블 클릭하면 열립니다.
+errors[other] = 오류 {n}개, 경고 {warnings}개(문제 패널)
+held = {name} 님이 이 파일을 편집 중입니다: 놓아줄 때까지 읽기 전용입니다.
+no_errors = 오류 없음
+no_errors_warnings = 오류 없음(경고 {warnings}개)
+not_checked = 아직 검사 안 함
+pending_help = 호스트가 마지막으로 MOD를 게시한 뒤 세션에서 바뀌었습니다(호스트의 MOD 게시가 씁니다).
+viewer = 세션의 MOD를 보는 중입니다: 편집하려면 호스트에게 요청하세요(세션 패널).
+
+[editor.mod.delete]
+file = {path}을(를) 삭제할까요? 되돌릴 수 없습니다.
+folder = {path}와(과) 그 안의 모든 것을 삭제할까요? 되돌릴 수 없습니다.
+title = 삭제할까요?##mod
+
+[editor.mod.err]
+cant_write = {path}에 쓸 수 없습니다
+copy_reference = 참고용 MOD를 복사할 수 없습니다:\n{error}
+create = MOD를 만들 수 없습니다:\n{error}
+doesnt_load = MOD를 불러오지 못했습니다:\n{problem}
+export = MOD를 내보낼 수 없습니다:\n{error}
+export_too_big = MOD가 64MB를 넘어 내보내지 않았습니다.
+open = MOD를 열 수 없습니다:\n{error}
+playtest = MOD의 테스트 플레이가 시작되지 않았습니다:\n{error}
+prefix_not_saved = MOD의 mode.json이 저장되지 않았습니다: 맵 접두어 {prefix}: {why}.
+private_test = MOD의 비공개 테스트가 시작되지 않았습니다:\n{error}
+save_file = MOD의 {path}을(를) 저장할 수 없습니다:\n{error}
+save_manifest = MOD의 mode.json을 저장할 수 없습니다:\n{error}
+
+[editor.mod.file]
+bad_path = 각 부분은 '/'로 구분하며, 비어 있거나 ".."이거나 < > : " \\ | ? *를 포함할 수 없습니다
+new_file = 새 파일('/'로 구분, MOD 안):
+new_folder = 새 폴더:
+rename = {path}의 새 이름:
+title = MOD 파일
+
+[editor.mod.files]
+deleted_pending = {path}(삭제됨, 대기 중)
+new_file = 새 파일
+new_folder = 새 폴더
+new_pending = \s(새것, 대기 중)
+pending = \s(대기 중)
+
+[editor.mod.form]
+back_to_game = 게임으로 돌아가기
+changed = 변경됨: 저장하면 mode.json을 씁니다(실행 중인 테스트는 다음 시작 때 반영).
+description = 설명
+description_help = 목록에 표시할 한 줄(최대 120자).
+folder_mismatch = 폴더는 mods\\{folder}입니다: 게임은 이 모드를 "{id}"(으)로 표시합니다.
+id = ID
+id_help = 모드의 키(a-z, 0-9, _, 최대 24자): 게임은 이 이름으로 모드를 등록합니다. 폴더 이름과 같아야 합니다.
+levels = 레벨
+levels_help = 맵 파일(호스트의 맵), 또는 모드가 직접 생성하는 레벨.
+map_prefix = 맵 접두어
+map_prefix_help = 생성된 맵 이름이 시작하는 대문자 2-3자("DSC": DSC_...). 다른 모드나 MOD가 쓰지 않는 것이어야 합니다. 비우면: 없음.
+map_prefix_problem = 맵 접두어: {why}.
+name = 이름
+name_help = 모드 목록에 표시되는 이름(최대 32자).
+options = 옵션
+options_help = 사용자 지정 호스팅에서 모드 줄 아래에 표시되는 설정. 스크립트는 nox.option(key)로 읽습니다.
+players = 플레이어
+players_help = 최소 및 최대 플레이어 수(1-32).
+plays_as = 플레이 방식
+plays_as_help = 게임과 클라이언트에게 보이는 원본 모드(실제 규칙은 스크립트가 정함).
+save_help = mode.json과 열린 파일을 저장합니다(파일에서 Ctrl+S).
+server_script = 서버 스크립트
+server_script_help = 호스트가 실행하는 스크립트('/'로 구분, 폴더 안).
+session_pending = 세션의 MOD: 저장하면 세션으로 갑니다(대기 중 {n}개)
+stock_clients = 원본 클라이언트
+stock_clients_help = GAME.EXE 플레이어의 참가 허용 여부(끄면 NoX Core 플레이어만 가능하며, 원본 클라이언트는 이유를 안내받고 거절됩니다).
+ui_api = UI API
+ui_api_help = 1: 상자, 윤곽선, 텍스트, 클릭. 2: 이미지, 사운드, 키 등. 3: 선, 툴팁, 오브젝트 위 라벨, HUD 띠, 드래그와 휠. 4: 게임의 주문 아이콘, 히트 영역, 틱, 유지되는 라벨. 5: 상자 밖에 유지되는 게임의 왼쪽 위 아이콘. 6: 게임 자체의 그림과 창 모양, 클리핑, 전체 화면, HUD 덮기. 7: 전역 단축키(각각 이를 실행하는 클라이언트에게만 보내며, 나머지는 텍스트로 받음).
+ui_script = UI 스크립트
+ui_script_help = NoX Core 플레이어에게 보내는 UI(비우면 없음: 모두가 화면 내용을 텍스트로 받음).
+
+[editor.mod.form.levels]
+generated = 생성됨
+map_files = 맵 파일
+
+[editor.mod.form.plays_as]
+arena = 아레나
+ctf = 깃발 뺏기
+own = 자체 방식
+
+[editor.mod.new]
+bad_id = ID는 a-z, 0-9, _로 된 1-24자입니다.
+create = 만들기
+default_name = 내 모드
+id = ID
+id_help = 폴더 이름이자 모드의 키: a-z, 0-9, _, 최대 24자.
+name = 이름
+taken = mods\\{id}이(가) 이미 있습니다.
+text = {path}에 템플릿으로 새 MOD를 만듭니다: mode.json, server/main.luau, ui/main.luau, ui/preview.luau.
+title = 새 MOD
+
+[editor.mod.open]
+doesnt_load = (불러올 수 없음)
+hint = MOD를 더블 클릭하면 열립니다.
+none = 아직 MOD가 없습니다: 새 MOD로 만드세요.
+reference = \s 참고용: 사본으로 열림
+title = MOD 열기
+
+[editor.mod.option]
+add = 옵션 추가
+choices = 선택지
+choices_help = 쉼표로 구분, 1-16개.
+default = 기본값
+key = 키
+key_help = a-z, 0-9, _(nox.option의 키).
+kind = 종류
+label = 라벨
+min_max = 최소, 최대
+new_label = 옵션 {n}
+
+[editor.mod.option.kind]
+choice = 선택
+number = 숫자
+text = 텍스트
+toggle = 켜기/끄기
+
+[editor.mod.play_map]
+open = 열린 맵
+open_help = 에디터에 열린 맵을 플레이가 쓰는 방식대로 써서 사용합니다. 모드가 지정한 맵과 관계없습니다.
+own = 모드 자체 맵
+own_help = 모드의 configure가 지정한 맵(지정하지 않으면 Estate).
+
+[editor.mod.preview]
+assets_error = 에셋: {error}
+no_samples = 없음: ui/preview.luau는 { { name = ..., message = ... } }를 반환합니다
+no_ui = MOD에 UI 스크립트가 없습니다(mode.json의 "ui").
+reload = 다시 불러오기
+reload_help = UI를 새로 실행합니다(UI 파일을 저장하면 자동으로 다시 불러옴).
+running = 실행 중
+sent = {name} 보냄
+stopped = UI가 멈췄습니다:
+test_messages = 테스트 메시지
+test_messages_help = ui/preview.luau의 메시지: 각각 서버가 보내는 것처럼 UI에 보냅니다.
+ui_sent = UI가 보낸 것
+ui_unreadable = {path}을(를) 읽을 수 없습니다.
+view_suffix = \s(보기)
+
+[editor.mod.problems]
+error = 오류
+heading = MOD {name}
+map_prefix = mapPrefix "{prefix}": {why}
+play_at = 모드 플레이: {file} {line}
+play_server = 모드 플레이: 서버
+play_ui = 모드 플레이: UI
+problem = 문제
+warning = 경고
+where = 위치
+
+[editor.mod.project]
+bad_id = ID는 a-z, 0-9, _로 된 1-24자입니다
+bad_prefix = 맵 접두어는 대문자(A-Z) 2-3자입니다
+cant_copy = {file}을(를) 복사할 수 없습니다
+cant_copy_why = {file}을(를) 복사할 수 없습니다: {why}
+cant_write = {file}에 쓸 수 없습니다
+cant_write_why = {file}에 쓸 수 없습니다: {why}
+exists = {path}이(가) 이미 있습니다
+folder_into_itself = 폴더를 자기 안으로 옮길 수 없습니다
+manifest_keeps_name = mode.json은 이름을 유지합니다(게임이 이 이름을 찾음)
+manifest_not_object = mode.json에는 객체 하나만 있어야 합니다
+manifest_stays = mode.json은 MOD 그 자체이므로 남겨 둡니다
+missing = {path}이(가) 없습니다
+no_manifest = {folder}에 mode.json이 없습니다
+outside = "{path}"은(는) MOD 안의 경로가 아닙니다
+prefix_taken_mod = mods\\{folder}도 맵 이름을 {prefix}_로 짓습니다
+prefix_taken_mode = 모드 {mode}이(가) 맵 이름을 {prefix}_...로 짓습니다
+too_big = 게임이 읽는 파일 크기 한도 1MB 초과
+
+[editor.mod.ref]
+click_inserts = (클릭: 열린 파일에 삽입)
+globals = 전역 변수
+hooks = 훅
+server = 서버 도구 모음
+server_help = 서버 스크립트(server/...)가 쓸 수 있는 것: 전역 nox, require, 그리고 테이블에 둘 수 있는 훅.
+ui = UI API
+ui_help = NoX Core 클라이언트에서 UI 스크립트(ui/...)가 쓸 수 있는 것.
+
+[editor.mod.status]
+cant_read = {path}을(를) 읽을 수 없습니다(1MB 초과 또는 파일이 아님)
+changed_by = 그사이 세션에서 변경됨: {files}: 내 편집은 유지됩니다(저장하면 상대의 것을 교체)
+data_failed = 모드의 게임 데이터를 읽을 수 없습니다: {why}
+exported = {name}({n}개 항목)을(를) {path}에 내보냈습니다: noxcore.exe 옆의 mods\\ 폴더에 압축을 푸세요
+no_playtest = 여기서는 테스트 플레이를 쓸 수 없습니다
+not_taken = {files}: 세션에 저장되지 않음(세션 로그 참고). 내 텍스트는 저장되지 않은 채 유지됩니다
+opened = MOD {name}({path})
+playing = MOD {id} 플레이 중: 서버 스크립트를 저장하면 상태를 유지한 채 다시 불러옵니다
+playing_on = {map}에서 MOD {id} 플레이 중: 서버 스크립트를 저장하면 상태를 유지한 채 다시 불러옵니다
+playing_open = 열린 맵에서 MOD {id} 플레이 중: 서버 스크립트를 저장하면 상태를 유지한 채 다시 불러옵니다
+playtest_running = 테스트 플레이가 실행 중입니다: 먼저 중지하세요
+private_test = 세션의 MOD {id}을(를) 별도 창에서 비공개 테스트 중(세션은 여기서 계속됨)
+reference_copy = {mod}은(는) 참고용 MOD입니다: 사본 mods\\{copy}(으)로 열었습니다
+saved = MOD {name} 저장됨
+saved_reload = MOD {name} 저장됨. {reload}
+session_bad_id = 세션의 MOD ID가 잘못되었습니다: 열지 않음
+session_closed = 세션의 MOD가 닫혔습니다
+session_closed_dropped = 세션의 MOD가 닫혔습니다. 저장되지 않은 것은 버려졌습니다: {files}(저장된 것은 사본에 있음)
+session_no_manifest = 세션의 MOD {id}에 열 mode.json이 없습니다
+session_no_mod = 세션에서 MOD 플레이는 세션의 MOD를 플레이합니다(여기서는 MOD가 없음)
+session_opened = 세션의 MOD {id}: 저장하면 세션으로 가며, 호스트가 게시할 때까지 대기합니다
+tab_unsaved = {path}에 저장하지 않은 변경 사항이 있습니다: 먼저 저장하세요(Ctrl+S)
+
+[editor.object]
+back_to_type = 브라우저의 타입으로 돌아가기
+facing = 방향
+facing_format = %.0f도
+facing_help = 새로 놓는 문, 생물, NPC, 센트리가 이 방향을 봅니다(0 동쪽, 90 남쪽). Q와 E로 한 단계씩 돌립니다: 문은 1/4, 생물은 1/8, 센트리는 5도. 선택 도구에서는 Q와 E가 선택 항목을 돌립니다.
+heading = 오브젝트
+new_objects = 새 오브젝트
+new_objects_about = 각각은 방금 만든 오브젝트에 대해 게임 자체 저장이 쓰는 레코드입니다: 타입의 초기 상태(MonsterCreate의 수치와 monster.bin의 솔로 표, 무기의 내구도, 발판의 색상...), 다음 빈 extent, 스크립트 ID 없음(불러올 때 부여됨).
+pick_type = 콘텐츠 브라우저에서 타입을 고르세요(또는 맵으로 드래그하세요).
+place = 배치
+place_about = 클릭하면 배치됩니다(계속 클릭해 여러 개 배치). Alt+클릭은 마우스 아래 타입을 가져옵니다. 오브젝트는 도구 모음의 스냅 설정대로 스냅되며, 문은 예전 에디터처럼 항상 격자에 스냅됩니다. 배치 하나가 변경 하나입니다.
+placing_prefab = 프리팹 {name} 배치 중
+random_from_folder = 폴더에서 무작위
+random_from_folder_help = 클릭할 때마다 브라우저 폴더의 무작위 타입을 배치합니다(예전 에디터의 Randomize).
+right_deletes = 우클릭으로 삭제
+right_deletes_help = 우클릭하면 마우스 아래 오브젝트를 삭제합니다(예전 에디터의 배치 모드 동작).
+scatter_brush = 흩뿌리기 브러시
+
+[editor.object.scatter]
+about = 맵에서 드래그하세요: 한 번의 획이 변경 하나입니다(실행 취소하면 전부 되돌림). 같은 획은 항상 같은 오브젝트를 배치합니다(시드는 시계가 아니라 획 수로 정해짐).
+add_folder = 폴더 추가
+add_folder_help = 브라우저 폴더의 배치 가능한 모든 타입을 각각 가중치 1로 추가합니다(나무, 바위, 꽃...).
+add_type = 브라우저의 타입 추가
+avoid_walls = 벽 피하기
+density = 밀도
+density_format = 타일당 %.2f
+density_help = 반경 안에서 한 번 찍을 때 바닥 타일(46 x 46 마름모)당 배치를 시도하는 오브젝트 수.
+empty = (비어 있음: 브라우저의 타입)
+list = 목록(매번 가중치로 고름):
+only_floor = 바닥 위에만
+radius = 반경
+random_facing = 무작위 방향
+spacing = 간격
+spacing_help = 흩뿌린 오브젝트끼리, 그리고 맵에 이미 있는 오브젝트와의 최소 거리(푸아송 원반).
+
+[editor.object_list]
+col_extent = extent
+col_folder = 폴더
+col_script_name = 스크립트 이름
+col_team = 팀
+col_type = 타입
+count = 오브젝트 {n}/{total}개
+double_click = 더블 클릭: 그 위치로 이동
+go_to = 이동
+in_view = 화면 안
+in_view_help = 맵 패널에 보이는 오브젝트만.
+items_carried = 소지 아이템 {n}개
+search_hint = 검색(타입, 게임 내 이름, 스크립트 이름, 폴더, #extent)
+select_listed = 목록 항목 선택
+
+[editor.objects]
+cant_place = {type}을(를) 배치할 수 없습니다: {error}
+cursor_prefab = 프리팹 {name}
+cursor_random = {folder}에서 무작위
+eyedropper = 스포이트: {type}
+facing_status = 방향 {n}도
+nothing_turns = 선택 항목 중 회전하는 것이 없습니다(문, 생물, NPC, 센트리만 회전)
+pick_something = 콘텐츠 브라우저에서 배치할 것을 고르세요
+scatter_no_types = 흩뿌리기: 목록에 타입을 추가하세요(또는 브라우저에서 하나 고르세요)
+scatter_nothing = 흩뿌리기: 들어갈 자리가 없음(간격, 벽 또는 구멍)
+
+[editor.op]
+add_corner = {polygon}에 꼭짓점 추가
+add_details_of = {type}의 헤더 세부 정보 추가
+add_group = 그룹 {name} 추가
+add_group_members = 그룹 {name}에 구성원 추가
+add_item = {type}의 인벤토리에 {item} 추가
+add_polygon = 폴리곤 {name} 추가
+auto_edge[other] = 타일 {n}개 자동 경계
+change_type[other] = 오브젝트 {n}개를 {type}(으)로 변경
+clear_waypoint_flag[other] = 웨이포인트 {n}개의 플래그 {flag} 해제
+clone_item = {type} 복제
+compile_script = 스크립트 컴파일
+delete[other] = 항목 {n}개 삭제
+delete_group = 그룹 {name} 삭제
+delete_items = 항목 {n}개 삭제
+delete_polygons[other] = 폴리곤 {n}개 삭제
+disable_waypoints[other] = 웨이포인트 {n}개 비활성화
+duplicate[other] = 항목 {n}개 복제
+edit_group = 그룹 {name} 편집
+edit_polygon = {polygon} 편집
+edit_waypoint = 웨이포인트 {id} 편집
+enable_waypoints[other] = 웨이포인트 {n}개 활성화
+equip = {type} 장착
+erase_floor = 바닥 지우기({tiles})
+fill_floor = {floor}(으)로 채우기({tiles})
+floor_unnamed = 바닥
+generator_monster_edit = {label}(생성기 몬스터)
+group_id = 그룹 {name} ID {id}
+group_kind = 그룹 {name} 종류 {kind}
+group_remove_member = 그룹 {name}에서 구성원 하나 제거
+link_chain = 웨이포인트 {n}개를 연쇄 연결
+link_waypoints = 웨이포인트 {from}을(를) {to}에 연결
+link_waypoints_both = 웨이포인트 {from}과(와) {to}를 양방향 연결
+map_ambient = 맵 주변광
+map_info_field = 맵 정보: {field}
+map_info_game_type_add = 맵 정보: 게임 타입 {bit} 추가
+map_info_game_type_remove = 맵 정보: 게임 타입 {bit} 제거
+map_info_max_players = 맵 정보: 최대 플레이어 {n}
+map_info_min_players = 맵 정보: 최소 플레이어 {n}
+map_info_quest_intro = 맵 정보: 퀘스트 소개
+map_info_quest_picture = 맵 정보: 퀘스트 그림
+map_info_quest_picture_name = 맵 정보: 퀘스트 그림 {name}
+map_info_version = 맵 정보: 버전 {n}
+map_intro = 맵 소개 텍스트
+move[other] = 항목 {n}개 이동
+move_corner = {polygon}의 꼭짓점 이동
+move_item = {type}을(를) 슬롯 {n}(으)로 이동
+move_polygons[other] = 폴리곤 {n}개 이동
+move_waypoint = 웨이포인트 {id} 이동
+paint_floor = {floor} 칠하기({tiles})
+paste[other] = 항목 {n}개 붙여넣기
+place_objects = 오브젝트 {n}개 배치
+place_one = {type} 배치
+place_prefab = 프리팹 {name} 배치
+place_walls[other] = 벽 {n}개 배치({name})
+place_waypoint = 웨이포인트 {id} 배치
+place_waypoint_linked = {from}에서 연결된 웨이포인트 {id} 배치
+polygon_ambient = 폴리곤 주변광
+polygon_flag_clear = 폴리곤 플래그 {bit} 해제
+polygon_flag_set = 폴리곤 플래그 {bit} 설정
+polygon_minimap_group = 폴리곤 미니맵 그룹 {n}
+polygon_minimap_none = 폴리곤 미니맵 그룹 없음
+polygon_monster_handler = 폴리곤 몬스터 진입 핸들러 {function}
+polygon_monster_handler_none = 폴리곤 몬스터 진입 핸들러 없음
+polygon_named = 폴리곤 {name}
+polygon_numbered = 폴리곤 {n}
+polygon_player_handler = 폴리곤 플레이어 진입 핸들러 {function}
+polygon_player_handler_none = 폴리곤 플레이어 진입 핸들러 없음
+recompute_edges = 경계 다시 계산({tiles})
+remove_corner = {polygon}의 꼭짓점 제거
+remove_details_of = {type}의 헤더 세부 정보 제거
+remove_group_members = 그룹 {name}에서 구성원 제거
+remove_walls[other] = 벽 {n}개 제거
+rename_group = 그룹 {name} 이름 바꾸기
+rename_polygon = 폴리곤 {name} 이름 바꾸기
+rename_waypoint = 웨이포인트 {id} 이름 바꾸기
+reorder_extents = {extent}부터 extent 재정렬
+reorder_polygon = {polygon}을(를) {n}번째 위치로 이동
+replace_floor = {floor}(으)로 교체({tiles})
+reset_type_data = 타입 데이터 초기화
+rotate_objects[other] = 오브젝트 {n}개 회전
+scatter = 오브젝트 {n}개 흩뿌리기
+set_extent = {type}의 extent를 {extent}(으)로 설정
+set_field_of = {type}의 {field} 설정
+set_field_on = 오브젝트 {n}개의 {field} 설정
+set_link_flags = 연결 {from} - {to}의 플래그를 {flags}(으)로 설정
+set_waypoint_flag[other] = 웨이포인트 {n}개에 플래그 {flag} 설정
+smooth_floor = 바닥 다듬기({tiles})
+snapshot = 스냅샷
+tiles[other] = 타일 {n}개
+unequip = {type} 장착 해제
+unlink_waypoints = 웨이포인트 {from}과(와) {to}의 연결 해제
+wall_unnamed = 벽
+
+[editor.palette]
+hint = 명령 입력
+none = 일치하는 명령이 없습니다.
+
+[editor.pictures]
+count = 그림 {n}개
+every_image = 모든 이름 있는 이미지
+every_image_help = 끄면: 전체 화면 그림(챕터 브리핑, 퀘스트 자체 그림, 메뉴 배경)과 원본 맵이 쓰는 그림. 켜면: thing.bin의 모든 이름 있는 이미지(어느 것이든 되며, 화면 왼쪽 위부터 그려짐).
+filter_hint = 이름으로 필터
+intro = 퀘스트 화면이 이 맵에 대해 표시하는 그림입니다(게임은 thing.bin의 이름 있는 이미지에서 이름으로 불러옴). 클릭하면 퀘스트 그림 필드에 설정됩니다. 그곳에 직접 입력해도 됩니다.
+name_too_long = {n}바이트: 퀘스트 그림 이름은 31바이트까지입니다(게임의 32바이트 버퍼).
+no_game_folder = 게임 폴더 없음: 표시할 그림이 없습니다. 이름은 맵 정보에 직접 입력할 수 있습니다.
+no_image = (이미지 없음)
+no_match = 이름에 "{filter}"이(가) 들어간 그림이 없습니다.
+none = 그림 없음({error}). 이름은 맵 정보에 직접 입력할 수 있습니다.
+now = 현재: {name}
+reading = 게임의 그림을 읽는 중...
+too_long = 너무 김({n}바이트)
+used_by[other] = 원본 맵 {n}개에서 사용
+used_by_maps = 사용하는 원본 퀘스트 맵:
+v3_only = 맵 정보 버전 3만 퀘스트 그림을 저장합니다(맵 정보: 정보 버전).
+
+[editor.play]
+back_to_game = 게임으로 돌아가기
+back_to_game_tip = 테스트 플레이 게임으로 돌아갑니다
+behind_editor = (전체 창, 에디터 뒤)
+click_to_play = (게임을 클릭하면 플레이)
+couldnt_start = {program}을(를) 시작할 수 없습니다: {error}
+edit_f2 = 편집(F2)
+edit_f2_tip = 편집으로 돌아갑니다: 다시 플레이할 때까지 내 캐릭터는 관찰자로 비켜 서 있습니다.
+frees_mouse = ({key}로 마우스 해제)
+game_running = 이미 여기서 게임이 실행 중입니다
+hint_click = 게임을 클릭하면 플레이
+hint_click_stop = 게임을 클릭하면 플레이,  {stop}로 중지
+hint_release = {key}로 마우스 해제
+hint_release_stop = {key}로 마우스 해제,  {stop}로 중지
+hint_session_click = 게임을 클릭하면 플레이,  F2로 편집
+hint_session_release = F2로 편집,  {key}로 마우스 해제
+mod_doesnt_load = MOD {mod}을(를) 불러오지 못했습니다: {why}
+no_mod = {folder}에 MOD {mod}이(가) 없습니다
+pause = 일시정지
+pause_tip = 테스트 플레이 월드를 그 자리에서 멈춥니다
+paused_banner = 일시정지됨
+play = 플레이
+play_tip_full = 창 전체에서 맵을 테스트 플레이합니다(게임에서 F2를 누르면 돌아옴){key}\n게임 모드, 플레이어 사망 가능, 전체 창에서 플레이는 플레이 메뉴에 있습니다.
+play_tip_panel = 맵 패널에서 맵을 테스트 플레이합니다{key}\n게임 모드, 플레이어 사망 가능, 전체 창에서 플레이는 플레이 메뉴에 있습니다.
+playing_in_session = 세션에서 플레이 중
+private_test = 비공개 테스트
+private_test_running = 비공개 테스트가 이미 실행 중입니다(먼저 그 창을 닫으세요)
+private_test_tip = 작업 사본을 별도 창의 나만의 게임에서 테스트합니다: 실제 모드로, 다른 사람 없이, 세션에 영향을 주지 않고
+reload = 다시 불러오기
+reload_tip = 스크립트를 테스트 플레이에 핫 리로드합니다
+resume = 재개
+resume_tip = 테스트 플레이 월드를 다시 진행합니다
+state_paused = 일시정지됨
+state_playing = 플레이 중
+stop = 중지
+stop_tip = 테스트 플레이를 끝냅니다
+
+[editor.polygons]
+add_corner = + 꼭짓점
+ambient = 주변광
+ambient_fill_help = 맵에서 각 폴리곤을 주변광으로 채웁니다.
+ambient_help = 폴리곤의 주변광: 화면 중앙(플레이어)이 이 안에 있는 동안 게임은 화면 전체를 이 색으로 비추며, 들어가는 즉시 바뀝니다(페이드 없음). 폴리곤이 겹치는 곳에서는 먼저 들어간 폴리곤의 조명이 유지되고, 그 외에는 목록의 첫 폴리곤이 적용됩니다. 모든 폴리곤 밖에서는 맵 자체의 주변광(맵 정보)이 적용됩니다.
+ambient_preview = 주변광 미리보기
+ambient_preview_help = 각 폴리곤을 주변광으로 채움: 어두운 것일수록 불투명.
+cancelled = 폴리곤 취소됨
+close = 폴리곤 닫기
+col_group = 그룹
+col_handlers = 핸들러
+col_light = 조명
+col_name = 이름
+col_points = 점
+corner_picked = 꼭짓점 {n} 선택됨(Delete로 제거).
+corners_drawn = 꼭짓점 {n}개 그림
+corners_n = 꼭짓점({n})
+corners_note = 폴리곤 도구로 드래그하세요. 경계선을 Shift+클릭하면 꼭짓점이 추가됩니다.
+count = 폴리곤 {n}개, 게임의 순서대로
+count_help = 목록 순서가 게임의 우선순위입니다: 게임은 점을 포함하는 첫 번째 폴리곤을 쓰므로, 폴리곤이 겹치는 곳에서는 앞의 것이 우선합니다(조명, 핸들러, 미니맵 그룹).
+delete_help = 선택한 폴리곤을 삭제합니다(실행 취소 가능).
+down_help = 선택한 폴리곤을 아래로 옮깁니다.
+draw_first = 폴리곤 그리기: 첫 꼭짓점을 클릭하세요
+draw_more = 꼭짓점 {n}개: Enter, 더블 클릭 또는 첫 꼭짓점으로 닫기. 우클릭은 하나 되돌리기, Escape는 취소
+earlier_help = 목록의 앞쪽: 겹치는 곳에서 뒤의 폴리곤보다 우선합니다.
+edit_corners = 꼭짓점 편집
+edit_corners_help = 폴리곤 도구: 꼭짓점 드래그, 경계선 Shift+클릭, 우클릭으로 꼭짓점 삭제.
+first = 처음
+frame = 화면에 맞추기
+handler_monster = 몬스터: {function}
+handler_player = 플레이어: {function}
+handlers = 핸들러
+info = {name}: 꼭짓점 {corners}개, 위치 {position}/{count}
+keeps_3 = 폴리곤에는 꼭짓점이 최소 3개 있어야 합니다(꼭짓점을 고르지 않고 Delete를 누르면 폴리곤이 삭제됨)
+last = 마지막
+minimap_group = 미니맵 그룹
+minimap_group_help = 안에 있는 벽의 미니맵 그룹(0-255, 100: 없음). 게임의 미니맵은 그룹의 벽 하나를 보면 그 그룹의 벽을 모두 표시합니다.
+mode_draw = 새로 그리기
+mode_draw_help = 꼭짓점을 클릭하세요. Enter, 더블 클릭 또는 첫 꼭짓점 클릭으로 닫힙니다(3개 이상). 목록의 끝에 추가됩니다.
+mode_edit = 편집
+mode_edit_help = 폴리곤 안을 클릭하면 선택합니다(겹치는 곳에서는 게임처럼 목록의 첫 폴리곤). 꼭짓점을 드래그하면 이동하고, 선택한 폴리곤 안을 드래그하면 전체를 이동합니다. 경계선을 Shift+클릭하면 꼭짓점이 추가되고, 우클릭이나 Delete는 고른 꼭짓점을 제거합니다.
+monster_enters = 몬스터 진입
+monster_enters_help = 몬스터가 들어올 때 호출되는 스크립트 함수(몬스터는 핸들러가 있는 폴리곤만 확인함).
+n_polygons = 폴리곤 {n}개
+name = 이름
+name_help = 이름(에디터에 표시됨. 스크립트는 폴리곤을 이름으로 부르지 않음).
+needs_3 = 폴리곤에는 꼭짓점이 최소 3개 필요합니다
+new_help = 맵에 새 폴리곤을 그립니다(폴리곤 도구의 그리기 모드). 목록의 끝에 추가됩니다.
+new_hint = 새 폴리곤: 꼭짓점을 클릭하세요. Enter, 더블 클릭 또는 첫 꼭짓점으로 닫기, Escape는 취소
+no_group = 없음
+no_group_help = 100: 그룹 없음(모든 폴리곤 밖의 벽이 갖는 값).
+open_list = 폴리곤...
+order = 순서
+player_enters = 플레이어 진입
+player_enters_help = 플레이어가 들어올 때 호출되는 스크립트 함수.
+position = 위치 {position}/{count}
+position_help = 게임은 점을 포함하는 목록의 첫 번째 폴리곤을 씁니다: 폴리곤이 겹치는 곳에서는 앞의 것이 우선합니다.
+right_deletes = 우클릭으로 꼭짓점 삭제
+row_help = 클릭하면 맵에서 선택하고, 더블 클릭하면 화면에 맞춥니다.
+search_hint = 이름이나 핸들러로 검색
+secret = 비밀
+select_one = 이름, 조명, 그룹, 핸들러, 플래그를 편집하려면 폴리곤 하나를 선택하세요.
+shift_click_edge = 폴리곤 경계선을 Shift+클릭하면 그곳에 꼭짓점이 추가됩니다
+snap_corners = 다른 폴리곤의 꼭짓점에 스냅
+snap_corners_help = 다른 폴리곤의 꼭짓점 근처로 드래그하거나 그린 꼭짓점은 그 위에 놓입니다(이웃 폴리곤이 틈 없이 경계를 공유). 그 외에는 도구 모음의 격자 스냅을 따릅니다.
+snap_radius = 스냅 반경(픽셀)
+title = 폴리곤: {name}
+up_help = 선택한 폴리곤을 위로 옮깁니다: 겹치는 곳에서는 앞의 폴리곤이 우선합니다.
+
+[editor.prefab]
+kept_session = 프리팹 {name}을(를) 이 세션 동안만 보관합니다(저장할 사용자 폴더 없음)
+links_kept = 서로 간의 연결(텔레포터, 엘리베이터, 이동 장치, 웨이포인트)도 유지됩니다.
+name_hint = 이름
+not_saved = 프리팹이 저장되지 않음: {error}
+saved = 프리팹 {name}(오브젝트 {n}개)을(를) {path}에 저장했습니다
+select_first = 먼저 프리팹에 넣을 것을 선택하세요
+selected = {n}개 선택됨: 서로의 상대 위치를 유지한 채 저장되며,
+title = 프리팹 저장
+
+[editor.problems]
+counts = 오류 {errors}개, 경고 {warnings}개
+error = 오류
+none = 문제 없음: 게임이 이 맵을 불러올 수 있습니다.
+problem = 문제
+save_refused = (오류를 고치기 전까지 저장할 수 없습니다)
+session = 세션
+show_help = 클릭하면 맵에 표시합니다.
+show_object_help = 클릭하면 맵에 오브젝트를 표시합니다.
+warning = 경고
+where = 위치
+
+[editor.prop.book.ability]
+help = 가르치는 능력.
+label = 능력
+
+[editor.prop.book.creature]
+help = 설명하는 생물.
+label = 생물
+
+[editor.prop.book.spell]
+help = 가르치는 주문.
+label = 주문
+
+[editor.prop.class.monster]
+help = 생물과 NPC.
+
+[editor.prop.class.obstacle]
+help = 밀 수 있는 장애물.
+
+[editor.prop.class.pickup]
+help = 주울 수 있는 모든 것.
+
+[editor.prop.cloud.lifetime]
+help = 구름이 지속되는 시간(프레임).
+label = 남은 프레임
+
+[editor.prop.creature.action]
+help = 시작할 때의 행동(MonsterInit이 넣음: 경비, 호위, 배회...).
+label = 시작 행동
+
+[editor.prop.creature.aggression]
+help = 공격하려는 정도: 0 우호적 ... 0.83 적대적(AI 자체 수치는 더 높아짐).
+label = 공격성
+
+[editor.prop.creature.aim]
+help = 발사체와 주문의 조준 정확도, 0-1.
+label = 조준
+
+[editor.prop.creature.bomb]
+help = 폭탄병의 주문(이 주문들의 글리프를 지님).
+
+[editor.prop.creature.bomb1]
+label = 폭탄병 주문 1
+
+[editor.prop.creature.bomb2]
+label = 폭탄병 주문 2
+
+[editor.prop.creature.bomb3]
+label = 폭탄병 주문 3
+
+[editor.prop.creature.color]
+beard = 수염 색상
+hair = 머리카락 색상
+hair2 = 머리카락 2 색상
+sideburns = 구레나룻 색상
+skin = 피부 색상
+skin2 = 피부 2 색상
+
+[editor.prop.creature.delay]
+attack_help = 공격 주문 시전 사이의 프레임: 최소와 최대.
+attack_least = 공격(최소)
+attack_most = 공격(최대)
+counter_help = 대응 주문 시전 사이의 프레임: 최소와 최대.
+counter_least = 대응(최소)
+counter_most = 대응(최대)
+escape_help = 탈출 주문 시전 사이의 프레임: 최소와 최대.
+escape_least = 탈출(최소)
+escape_most = 탈출(최대)
+hold_help = 버티기 주문 시전 사이의 프레임: 최소와 최대.
+hold_least = 버티기(최소)
+hold_most = 버티기(최대)
+self_help = 자신에게 거는 주문 시전 사이의 프레임: 최소와 최대.
+self_least = 자신에게(최소)
+self_most = 자신에게(최대)
+
+[editor.prop.creature.direction]
+help = 시작할 때 바라보는 방향: 8개 격자 방향 중 하나.
+label = 방향
+
+[editor.prop.creature.escort]
+help = 호위 대상의 스크립트 이름(호위 행동과 함께).
+label = 호위 대상
+
+[editor.prop.creature.escort_distance]
+help = 호위 대상과 유지하는 거리.
+label = 호위 거리
+
+[editor.prop.creature.immortal]
+help = 맵의 체력 유지: 호스트가 체력을 전혀 주지 않으므로 죽일 수 없습니다(스토리의 여인과 대장들).
+label = 불사
+
+[editor.prop.creature.look_delay]
+help = 적을 찾는 간격(프레임, 핸들러와 함께 저장됨).
+label = 탐색 간격
+
+[editor.prop.creature.on_collision]
+label = 충돌
+
+[editor.prop.creature.on_death]
+label = 죽음
+
+[editor.prop.creature.on_focus]
+label = 주목 대상 변경
+
+[editor.prop.creature.on_hear]
+label = 적 소리 들음
+
+[editor.prop.creature.on_hit]
+label = 맞음
+
+[editor.prop.creature.on_looking]
+label = 적 찾는 중
+
+[editor.prop.creature.on_lost]
+label = 적 놓침
+
+[editor.prop.creature.on_retreat]
+label = 후퇴
+
+[editor.prop.creature.on_sighted]
+label = 적 발견
+
+[editor.prop.creature.on_waypoint]
+label = 웨이포인트 끝
+
+[editor.prop.creature.poison]
+help = 시작할 때의 중독 수준(0은 없음).
+label = 중독
+
+[editor.prop.creature.polygon]
+help = 저장될 때 있던 폴리곤(0xDEADFACE: 알 수 없음). 게임이 다시 씁니다.
+label = 폴리곤
+
+[editor.prop.creature.resume]
+help = 후퇴를 멈추는 체력 비율(0-1).
+label = 다시 싸우는 체력
+
+[editor.prop.creature.retreat]
+help = 후퇴하는 체력 비율(0-1).
+label = 후퇴하는 체력
+
+[editor.prop.creature.roam]
+class1 = 경로 클래스 1
+class2 = 경로 클래스 2
+class3 = 경로 클래스 3
+class4 = 경로 클래스 4
+class5 = 경로 클래스 5
+class6 = 경로 클래스 6
+class7 = 경로 클래스 7
+default = 기본 경로(0x80)
+default_help = 원본 맵이 모든 웨이포인트에 주는 연결.
+help = 배회할 웨이포인트 연결: 일치하는 연결 플래그(SetRoamFlag).
+label = 배회 경로
+
+[editor.prop.creature.sight]
+help = 볼 수 있는 거리(월드 단위).
+label = 시야 범위
+
+[editor.prop.creature.spell_power]
+help = 주문을 시전하는 레벨(1-5).
+label = 주문 위력
+
+[editor.prop.creature.start_health]
+help = 시작할 때의 체력(최대 체력에 대한 비율).
+label = 시작 체력
+
+[editor.prop.creature.status]
+help = 상태 플래그(시작 시 monster.bin의 STATUS).
+label = 상태
+
+[editor.prop.creature.subclass]
+help = 타입의 값에 더해지는 SUBCLASS 비트(0x180).
+label = 추가 하위 클래스 비트
+
+[editor.prop.creature.unknown1]
+help = 게임이 읽고 버립니다.
+label = 핸들러 뒤의 워드
+
+[editor.prop.creature.voice]
+help = 사운드 세트(soundset.bin).
+label = 목소리
+
+[editor.prop.door.current]
+help = 현재 문이 열린 각도(0..31). 닫힌 문은 닫힘 방향과 같습니다.
+label = 현재 각도
+
+[editor.prop.door.direction]
+half = 16(반 바퀴)
+help = 닫혔을 때 문이 달린 방향(0..31, 8이 1/4 바퀴: 모든 원본 문은 0, 8, 16, 24 중 하나). 닫힘 방향과 현재 각도를 함께 설정합니다.
+label = 방향
+quarter = 8(1/4 바퀴)
+three_quarters = 24(3/4 바퀴)
+
+[editor.prop.door.lock]
+gold = 금 열쇠
+help = 필요한 열쇠(은, 금, 루비, 사파이어). 장치 잠금은 스크립트로만 열립니다(UnlockDoor).
+label = 잠금
+mechanism = 장치(스크립트 전용)
+none = 없음
+ruby = 루비 열쇠
+sapphire = 사파이어 열쇠
+silver = 은 열쇠
+
+[editor.prop.elevator.height]
+help = 현재 높이(실행 상태).
+label = 높이
+
+[editor.prop.elevator.link]
+help = 수직 통로(extent, 0은 없음).
+label = 수직 통로
+
+[editor.prop.elevator.status]
+down = 아래
+going_down = 내려가는 중
+going_up = 올라가는 중
+help = 시작할 때의 위치.
+label = 상태
+up = 위
+
+[editor.prop.exit.map]
+help = 플레이어를 데려가는 맵(게임 버퍼는 79바이트와 NUL을 담음).
+label = 연결된 맵
+
+[editor.prop.exit.point]
+help = 출구 자체의 이동에는 쓰이지 않습니다: 솔로에서는 이 맵으로 돌아올 때 플레이어가 나타나는 곳이고, 퀘스트의 워프 게이트는 플레이어를 이곳에 둡니다.
+label = 복귀 지점
+
+[editor.prop.flag.active]
+help = 월드에 있음: 이 값이 저장된 오브젝트는 불러올 때 배치되지 않습니다.
+
+[editor.prop.flag.dead]
+help = 죽은 생물(시체).
+
+[editor.prop.flag.destroyed]
+help = 이미 파괴됨: 불러올 때 배치되지 않습니다.
+
+[editor.prop.flag.enabled]
+help = 켜짐(문, 조명, 생성기, 트리거...: 스크립트가 켜고 끔).
+
+[editor.prop.flag.equipped]
+help = 지닌 사람이 착용하거나 들고 있음.
+
+[editor.prop.flag.no_auto_drop]
+help = 지닌 사람이 죽어도 떨어뜨리지 않음.
+
+[editor.prop.flag.no_collide]
+help = 아무것도 이것과 충돌하지 않음.
+
+[editor.prop.flag.no_update]
+help = 갱신되지 않음(정지).
+
+[editor.prop.flag.transient]
+help = 소멸 프레임이 지나면 사라짐.
+
+[editor.prop.gen.alive]
+help = 살아 있는 몬스터 수(게임이 셈).
+label = 현재 생존
+
+[editor.prop.gen.last]
+help = 마지막으로 생성한 프레임(실행 상태).
+label = 마지막 생성 프레임
+
+[editor.prop.gen.level]
+high = 높음
+low = 낮음
+normal = 보통
+singular = 단일
+very_low = 매우 낮음
+very_very_low = 아주 매우 낮음
+
+[editor.prop.gen.limit]
+help = 이 슬롯에서 동시에 살아 있을 수 있는 최대 수(gamedata의 GeneratorMaxActiveCreatures: 높음, 보통, 낮음, 단일). 다른 값이면 "최대 생존"을 유지합니다.
+keep = "최대 생존" 유지
+
+[editor.prop.gen.limit1]
+label = 제한, 변형 1
+
+[editor.prop.gen.limit2]
+label = 제한, 변형 2
+
+[editor.prop.gen.limit3]
+label = 제한, 변형 3
+
+[editor.prop.gen.mode]
+help = 아무것도 체크하지 않으면 생성하지 않습니다. 예전 에디터의 "알고리즘" 0-3(3은 1처럼 동작).
+label = 생성 조건
+near = 플레이어가 가까이 있음
+near_help = 300단위 안에 살아 있는 플레이어가 있음(그러면 다음 비트는 무시됨).
+sees = 플레이어가 볼 수 있음
+sees_help = 시야가 트인 한 화면 거리 안의 무작위 플레이어: 몬스터가 그 플레이어 쪽으로 나옵니다.
+
+[editor.prop.gen.most]
+help = 동시에 살아 있을 수 있는 몬스터 최대 수(불러올 때 아래 제한으로 설정됨).
+label = 최대 생존
+
+[editor.prop.gen.on_collide]
+label = 충돌함
+
+[editor.prop.gen.on_die]
+label = 파괴됨
+
+[editor.prop.gen.on_hurt]
+label = 피해 입음
+
+[editor.prop.gen.on_spawn]
+label = 몬스터 생성함
+
+[editor.prop.gen.rate]
+help = 생성 빈도(gamedata의 SpawnRate 값, 퀘스트의 하드코어 스테이지에서는 짧아짐). 퀘스트가 아니면 슬롯 1을 쓰며, 퀘스트에서는 맵을 불러올 때마다 셋 중 하나를 무작위로 고릅니다.
+
+[editor.prop.gen.rate1]
+label = 생성 속도, 변형 1
+
+[editor.prop.gen.rate2]
+label = 생성 속도, 변형 2
+
+[editor.prop.gen.rate3]
+label = 생성 속도, 변형 3
+
+[editor.prop.glyph.direction]
+help = 0-255: 0 동쪽, 64 남쪽, 128 서쪽, 192 북쪽.
+label = 방향
+
+[editor.prop.glyph.target]
+help = 아무것도 닿지 않았을 때 주문이 날아가는 곳. 설정하면 글리프가 그쪽을 향합니다.
+label = 대상
+
+[editor.prop.gold.amount]
+help = 담긴 금화의 양. 0: 맵이 시작될 때 게임이 정합니다(15-30, 숙련된 플레이어는 조금 더).
+label = 양
+
+[editor.prop.group]
+ability_book = 능력 책
+advanced = 고급
+behaviour = 행동
+combat = 전투
+defaults = 기본값
+door = 문
+elevator = 엘리베이터
+elevator_shaft = 엘리베이터 통로
+exit = 출구
+field_guide = 몬스터 도감
+generator = 생성기
+glyph = 글리프
+gold = 금화
+header = 헤더
+item = 아이템
+light = 조명
+light_cone = 조명 원뿔
+look = 외형
+monster = 몬스터
+mover = 이동 장치
+npc = NPC
+obelisk = 오벨리스크
+pit = 구덩이
+pressure_plate = 압력판
+quest_reward = 퀘스트 보상
+readable = 읽을거리
+script_handlers = 스크립트 핸들러
+sentry = 센트리
+shop = 상점
+slots = 슬롯
+spell_book = 주문서
+spell_delays = 주문 간격
+spell_pedestal = 주문 받침대
+spells = 주문
+teleporter = 텔레포터
+toxic_cloud = 독구름
+trigger = 트리거
+
+[editor.prop.header.decay]
+help = TRANSIENT 오브젝트가 사라지기까지 남은 프레임(헤더 버전 0x40). 0 이하: 없음. (예전 에디터의 기본값 0xFFFFFFFB는 그냥 -5입니다.)
+label = 소멸 프레임
+
+[editor.prop.header.details]
+help = 레코드가 헤더 세부 정보(예전 에디터의 "Extra Bytes")를 저장하는지 여부: 스크립트 이름, 팀, 플래그, 핸들러, 인벤토리. 없으면 오브젝트는 타입의 플래그를 씁니다.
+label = 헤더 세부 정보
+
+[editor.prop.header.extent]
+help = 맵에서 이 오브젝트의 번호: 연결(텔레포터, 엘리베이터, 이동 장치)과 오브젝트 그룹이 이 번호로 가리킵니다. 바꾸면 이 번호를 가리키던 모든 연결과 그룹 구성원이 다시 쓰입니다. 고유해야 합니다.
+label = extent
+
+[editor.prop.header.flags]
+help = 오브젝트의 플래그. 게임 저장은 제작용 비트(마스크 0x11408162)만 씁니다. 불러올 때 저장된 값을 통째로 OR하므로, 맵에 저장된 실행 전용 비트도 설정됩니다. 알 수 없는 비트는 유지됩니다.
+label = 생성 플래그
+
+[editor.prop.header.on_pickup]
+help = 플레이어가 주울 때 호출되는 스크립트 함수(헤더 버전 0x3F부터).
+label = 줍기 핸들러
+
+[editor.prop.header.position]
+help = 서 있는 위치(월드 단위, 벽 칸 하나가 23).
+label = 위치
+
+[editor.prop.header.script_id]
+help = 스크립트가 쓰는 핸들. 0: 맵을 불러올 때 게임이 부여합니다(에디터가 쓰는 모든 맵의 새 오브젝트는 0). 게임이 다시 씁니다.
+label = 스크립트 ID
+
+[editor.prop.header.script_name]
+help = 스크립트가 찾는 이름(Object("name")). 게임이 맵 이름을 앞에 붙입니다. 최대 255바이트.
+label = 스크립트 이름
+
+[editor.prop.header.team]
+help = 팀: 팀의 플레이어는 같은 팀의 것을 해치거나 작동시킬 수 없습니다. 팀 전용 아이템. 0은 없음.
+label = 팀
+
+[editor.prop.header.type]
+help = thing.bin 타입. 바꾸면 위치, extent, 헤더는 유지한 채 새 타입의 초기 데이터(게임이 새 오브젝트에 주는 값: monster.bin의 수치, 발판의 색상...)를 받습니다.
+label = 타입
+
+[editor.prop.header.xstatus]
+help = 오브젝트의 상태 비트(예전 에디터의 "AnimFlags"). 저장은 비트 0x5E를 쓰고, 불러올 때 저장된 값을 OR합니다.
+label = 상태(xStatus)
+
+[editor.prop.hole.fall]
+help = 떨어진 것이 나오는 곳(월드 단위).
+label = 떨어지는 곳
+
+[editor.prop.hole.opens_at]
+help = 실행 상태: 열리는 프레임(0을 쓰세요).
+label = 열리는 프레임
+
+[editor.prop.hole.script]
+help = 닫혀 있는 동안 무언가가 처음 밟았을 때 호출됩니다.
+label = 밟힘
+
+[editor.prop.hole.stepped]
+help = 실행 상태: 밟힌 적이 있음.
+label = 밟힘(상태)
+
+[editor.prop.hole.timeout]
+help = 처음 밟힌 뒤 열리기까지의 프레임(초당 30). 0: 시간으로는 열리지 않음.
+label = 열리기까지
+
+[editor.prop.item.charge_percent]
+help = 충전 퍼센트(0-100).
+label = 재충전 퍼센트
+
+[editor.prop.item.charges]
+help = 현재 충전량.
+label = 충전량
+
+[editor.prop.item.charges_max]
+help = 담을 수 있는 최대량.
+label = 최대 충전량
+
+[editor.prop.item.count]
+help = 담긴 개수.
+label = 개수
+
+[editor.prop.item.durability]
+help = 내구도(최대값 이하. 네트워크 게임은 modifier.bin의 값을 씀).
+label = 내구도
+
+[editor.prop.item.flags]
+label = 아이템 플래그
+outfit = 복장 아이템
+outfit_help = 부활 복장의 아이템(퀘스트 상점에서 1에 팔림).
+
+[editor.prop.item.mod]
+effectiveness = 효율
+enchantment1 = 인챈트 1
+enchantment2 = 인챈트 2
+help = 이 아이템에 붙을 수 있는 modifier.bin의 수식어(ALLOWED_WEAPONS / ALLOWED_ARMOR). 비우면 없음.
+material = 재질
+
+[editor.prop.item.most]
+label = 최대
+
+[editor.prop.light.anim]
+aims = 대상을 향함
+aims_help = 원뿔이 대상 오브젝트(extent)를 향합니다. 전방향 조명은 원뿔이 됩니다. 키가 필요합니다(아래).
+color_loops = 색상 반복
+color_loops_help = 색상 순서가 첫 키로 돌아갑니다(끄면 거꾸로 되돌아감).
+cone_loops = 원뿔 반복
+cone_loops_help = 원뿔 너비 키가 반복됩니다.
+help = 무엇이 어떻게 움직이는지.
+intensity_loops = 밝기 반복
+intensity_loops_help = 밝기 키가 반복됩니다(끄면 거꾸로 되돌아감: 맥동).
+label = 애니메이션
+rotates = 회전
+rotates_help = 원뿔이 돕니다(전방향 조명 제외). 조명에 색상, 밝기, 원뿔 키가 하나 이상 있어야 회전, 조준, 너비 변경이 됩니다.
+sweeps = 회전 왕복
+sweeps_help = 원래 방향에서 최대값까지 돈 뒤 원래 방향으로 돌아갑니다(끄면 한 바퀴 내내 돎).
+
+[editor.prop.light.anti]
+help = 대신 어둡게 합니다(클라이언트가 색을 반전해 씀). 원뿔에는 쓸 수 없습니다: 게임의 원뿔은 항상 밝힙니다.
+label = 반조명
+
+[editor.prop.light.color]
+help = 조명의 색상.
+label = 색상
+
+[editor.prop.light.color_step]
+help = 한 색상 키에서 다음 키까지의 프레임(초당 30).
+label = 색상 간격
+
+[editor.prop.light.cone]
+help = 방향 양쪽으로 비추는 범위(원뿔의 절반). 0, 또는 180도 이상이면 아무것도 비추지 않습니다.
+label = 원뿔 너비
+
+[editor.prop.light.cone_step]
+help = 한 원뿔 키에서 다음 키까지의 프레임.
+label = 원뿔 간격
+
+[editor.prop.light.direction]
+help = 원뿔이 향하는 곳.
+label = 방향
+
+[editor.prop.light.intensity]
+help = 밝기(0..63). 조명이 닿는 거리를 정합니다(반경은 게임과 같은 방식으로 계산됨). 음수: 반조명(어둠).
+label = 밝기
+
+[editor.prop.light.intensity_step]
+help = 한 밝기 키에서 다음 키까지의 프레임.
+label = 밝기 간격
+
+[editor.prop.light.omni]
+help = 원뿔 없음: 전방향으로 비춤(0xFFFF로 저장). 원뿔의 애니메이션과 회전이 꺼집니다.
+label = 전방향
+
+[editor.prop.light.radius]
+help = 저장된 도달 거리(월드 단위). 밝기가 이 값을 정합니다.
+label = 반경
+
+[editor.prop.light.rotation_max]
+help = 왕복하는 각도("회전 왕복"과 함께), 0 이상.
+label = 최대 회전
+
+[editor.prop.light.rotation_speed]
+help = 초당 각도, -32768에서 32767: 양수는 한쪽으로, 음수(-30)는 반대쪽으로 돕니다. 0은 돌지 않습니다.
+label = 회전 속도
+
+[editor.prop.light.target]
+help = 원뿔이 향하는 오브젝트("대상을 향함"과 함께): 고정 오브젝트의 extent.
+label = 대상
+
+[editor.prop.light.type]
+coloured = 색상
+help = 0 없음, 1 흰색, 2 색상.
+label = 타입
+none = 없음
+white = 흰색
+
+[editor.prop.light.unused]
+help = 저장되지만(기본값 0x80) 읽히지 않습니다.
+label = 미사용 바이트
+
+[editor.prop.link]
+member = 구성원
+waypoint_link = 연결
+
+[editor.prop.monster.color]
+help = 여인의 색상.
+
+[editor.prop.monster.from_type]
+help = 체크하면: 생성될 때 게임이 맵이 아니라 monster.bin에서 이 값을 가져옵니다.
+resume = 재전투 체력을 타입에서
+retreat = 후퇴 체력을 타입에서
+spells = 주문을 타입에서
+status = 상태를 타입에서
+
+[editor.prop.monster.health]
+help = 체력(새로 만든 것은 monster.bin의 값).
+label = 체력
+
+[editor.prop.monster.shop_buy]
+help = 아이템 가치에 대한 비율로 지불하는 가격.
+label = 매입가
+
+[editor.prop.monster.shop_greeting]
+help = 인사말: 문자열 표의 키.
+label = 인사말
+
+[editor.prop.monster.shop_sell]
+help = 아이템 가치의 배수로 요구하는 가격.
+label = 판매가
+
+[editor.prop.monster.voice2]
+help = 부상당한 NPC의 사운드 세트(soundset.bin).
+
+[editor.prop.mover.carries]
+help = 옮기는 오브젝트(extent).
+label = 운반물
+
+[editor.prop.mover.previous]
+help = 실행 상태: 출발한 웨이포인트.
+label = 출발한 곳
+
+[editor.prop.mover.speed]
+help = 속도: 1당 프레임마다 월드 단위 1/4.
+label = 속도
+
+[editor.prop.mover.speed_base]
+help = 오브젝트의 속도(실행 상태).
+label = 기본 속도
+
+[editor.prop.mover.speed_current]
+label = 현재 속도
+
+[editor.prop.mover.state]
+done = 완료
+help = 준비: 활성화되면 첫 웨이포인트로 향합니다. 연결 없는 웨이포인트에서는 완료되고, 연결이 하나면 따라가며, 여럿이면 온 길을 제외하고 무작위로 고릅니다.
+label = 상태
+moving = 이동 중
+paused = 일시정지됨
+ready = 준비
+
+[editor.prop.mover.target]
+help = 실행 상태: 향하고 있는 웨이포인트.
+label = 향하는 곳
+
+[editor.prop.mover.waypoint]
+help = 처음 향하는 웨이포인트.
+label = 시작 지점
+
+[editor.prop.npc.color]
+help = 색상(setNPCColor).
+
+[editor.prop.npc.experience]
+help = 처치했을 때 얻는 값.
+label = 경험치
+
+[editor.prop.npc.health]
+help = 현재 체력.
+label = 체력
+
+[editor.prop.npc.health_max]
+help = 최대 체력.
+label = 최대 체력
+
+[editor.prop.npc.speed]
+help = 속도 능력치: 기본 속도 = 이 값 / 2 + 1.7.
+label = 속도
+
+[editor.prop.npc.strength]
+help = 힘(플레이어처럼: 피해와 들 수 있는 양).
+label = 힘
+
+[editor.prop.obelisk.known]
+help = 처음부터 미니맵에 표시됩니다.
+label = 미니맵에 표시
+
+[editor.prop.obelisk.mana]
+help = 담긴 마나(예전 에디터는 255로 제한했지만 필드는 더 담을 수 있음).
+label = 마나
+
+[editor.prop.pedestal.spell]
+help = 주는 주문(ID 기준).
+label = 주문
+
+[editor.prop.readable.text]
+help = 내용: 게임이 찾아보는 문자열 표의 키("file:name"). 없는 키면 키 자체가 표시됩니다.
+label = 텍스트
+
+[editor.prop.reward.chance]
+always = 항상
+help = 무언가를 만들 확률(게임의 100 중 굴림).
+label = 확률
+
+[editor.prop.reward.flags]
+always = 항상 배치
+always_help = 레벨이 보상을 고를 때 빠지지 않습니다.
+chosen = 선택됨(실행 중)
+chosen_help = 레벨이 고르는 동안 설정됩니다.
+label = 플래그
+
+[editor.prop.reward.kinds]
+ability_book = 능력 책
+armour = 갑옷
+field_guide = 몬스터 도감
+gold = 금화 또는 보석
+gold2 = 금화 또는 보석(2)
+gold2_help = 퀘스트 앙크의 후보이기도 합니다.
+help = 만들 수 있는 보상 종류(이 순서대로 가중치 16/2/2/24/16/23/16/1).
+label = 줄 수 있는 것
+potion = 물약
+spell_book = 주문서
+weapon = 무기
+
+[editor.prop.reward.lists]
+abilities = 능력
+field_guides = 몬스터 도감
+help = 책은 아래 목록에서 나옵니다(아니면 스테이지의 표에서).
+label = 맵의 목록 사용
+spells = 주문
+
+[editor.prop.sentry.angle]
+help = 시작할 때 광선이 향하는 곳.
+label = 광선 각도
+
+[editor.prop.sentry.current]
+help = 실행 상태: 저장될 때의 광선 각도.
+label = 현재 각도
+
+[editor.prop.sentry.speed]
+help = 프레임당 라디안(0.0105는 20초에 한 바퀴).
+label = 회전 속도
+
+[editor.prop.shaft.link]
+help = 엘리베이터(extent, 0은 없음).
+label = 엘리베이터
+
+[editor.prop.spell_use]
+attack = 공격
+counter = 대응
+counter_help = 날아오는 주문에 맞서 시전합니다.
+escape = 탈출
+hold = 버티기
+hold_help = 버티는 동안 쓰는 소환과 방어.
+self = 자신에게
+self_help = 자신에게 거는 강화.
+
+[editor.prop.status.bit4]
+help = 사용되지 않음.
+
+[editor.prop.status.destroy_when_dead]
+help = 시체가 사라집니다.
+
+[editor.prop.status.injured]
+help = 이 프레임에 다침(실행 중).
+
+[editor.prop.status.morphed]
+help = 상자로 변한 미믹.
+
+[editor.prop.team]
+black = 7(검정)
+blue = 2(파랑)
+cyan = 4(청록)
+green = 3(초록)
+none = 없음
+orange = 9(주황)
+red = 1(빨강)
+violet = 6(보라)
+white = 8(흰색)
+yellow = 5(노랑)
+
+[editor.prop.transporter.target]
+help = 보내는 대상 텔레포터(extent, 0은 없음).
+label = 연결 대상
+
+[editor.prop.treasure.gold]
+help = 이 아이템에는 금화가 없습니다. Gold(주머니), QuestGoldPile, QuestGoldChest에 양이 담깁니다: 그중 하나를 배치하고 양을 설정하세요.
+label = 금화
+nothing = 없음: 가치 없음, 주울 수 있는 일반 아이템
+worth = 없음: 상점에서 금화 {gold}에 매입
+
+[editor.prop.trigger.allowed]
+help = 누를 수 있는 것: 아무것도 체크하지 않으면 질량이 있는 모든 것, 아니면 이 클래스 중 하나를 가진 오브젝트만.
+label = 누를 수 있는 클래스
+
+[editor.prop.trigger.allowed_team]
+help = 0: 모든 팀, 아니면 그 팀만.
+label = 누를 수 있는 팀
+
+[editor.prop.trigger.anim]
+help = 그림: 0 올라감, 1 내려감.
+label = 내려간 모양
+
+[editor.prop.trigger.back]
+help = 발판의 두 번째 윤곽선, 1픽셀 오른쪽(그림자).
+label = 그림자 색상
+
+[editor.prop.trigger.edge]
+help = 먼저 그리는 발판의 윤곽선(PressurePlateDraw는 마름모를 두 번 그리며 채우지 않음). 색상 바이트 6개가 모두 0이면 발판이 그려지지 않습니다.
+label = 윤곽선 색상
+
+[editor.prop.trigger.flags]
+help = 1회용만 설계 설정이고, 나머지는 실행 상태입니다.
+initialised = 초기화됨(실행 중)
+initialised_help = 비활성 상태일 때 지워지므로, 활성화되면 다시 작동 준비가 됩니다.
+label = 트리거 플래그
+one_shot = 1회용
+one_shot_help = 한 번 해제되면 비활성화했다가 다시 활성화할 때까지 사용 완료 상태(상태 5)로 남습니다.
+pressed = 눌림(실행 중)
+pressed_help = 이 프레임에 무언가가 누르는 동안 설정됩니다.
+pressed_last = 이전 프레임에 눌림(실행 중)
+
+[editor.prop.trigger.ignored]
+help = 절대 누르지 않는 것: 이 클래스 중 하나라도 가진 오브젝트.
+label = 무시할 클래스
+
+[editor.prop.trigger.ignored_team]
+help = 0: 없음, 아니면 그 팀은 절대 누르지 않음.
+label = 무시할 팀
+
+[editor.prop.trigger.on_collided]
+help = 닿을 때마다 호출됩니다. 0을 반환하면 그 접촉은 누른 것으로 치지 않습니다(필터).
+label = 접촉(필터)
+
+[editor.prop.trigger.on_pressed]
+help = 눌렸을 때 호출됩니다.
+label = 눌림
+
+[editor.prop.trigger.on_released]
+help = 놓였을 때 호출됩니다(누르던 것이 떠난 뒤).
+label = 놓임
+
+[editor.prop.trigger.size_x]
+help = 한 대각선 방향의 상자 변(월드 단위, 게임은 최대 60).
+label = 너비
+
+[editor.prop.trigger.size_y]
+help = 상자의 다른 변(최대 60).
+label = 높이
+
+[editor.prop.trigger.state]
+help = 상태: 올라감, 눌림, 또는 사용 완료(해제된 1회용).
+label = 상태
+pressed = 눌림
+up = 올라감
+used_up = 사용 완료
+used_up_help = 모든 접촉을 무시합니다.
+
+[editor.prop.trigger.unknown2]
+help = 저장되고 유지되지만, 트리거 코드는 읽지 않습니다.
+label = 상태 뒤의 바이트
+
+[editor.prop.xstatus]
+bit40 = 비트 0x40
+bit40_help = 저장되지만 의미는 알려지지 않았습니다.
+dialog = 대화 있음
+dialog_help = 대화가 있는 NPC.
+open = 열림
+open_help = ... 열림.
+opening = 여는 중
+opening_help = ... 여는 중.
+shut = 닫힘
+shut_help = 상자, 파괴 가능물, 함정 문의 상태: 닫힘.
+
+[editor.props]
+add = 추가
+add_item_help = 이름으로 아이템을 추가합니다.
+add_type = {type} 추가
+add_type_help = 콘텐츠 브라우저에서 선택한 타입을 추가합니다(또는 썸네일을 목록으로 드래그하세요).
+advanced = 고급
+advanced_help = 의미가 일부만 알려진 필드, 또는 게임이 유지하는 실행 상태(저장된 그대로 표시됨. 주의해서 편집하세요).
+browse_strings_help = 게임의 문자열(nox.csf)을 둘러봅니다.
+degrees = 도
+dial_help = 바늘을 드래그하세요(5도 단위, Ctrl: 자유). 0은 동쪽, 1/4 바퀴는 남쪽입니다(월드의 y는 아래로 커짐).
+drop_item = 여기에 아이템을 놓으세요
+enum_value = 값 {n}
+filter_hint = 필터
+go = 이동
+header_versions = {folder}  |  {xfer} v{xfer_version}  |  헤더 v{header_version}
+linked_from = 연결된 곳({n})
+lists_single = 목록(인벤토리, 주문, 상점, 템플릿...)은 한 번에 오브젝트 하나만 편집합니다.
+map_name_help = 또는 맵 이름을 입력하세요(maps 폴더에 있는 것. 게임 버퍼는 79바이트).
+mixed = (여러 값)
+mixed_help = (선택한 오브젝트들의 값이 서로 다릅니다.)
+mixed_types = (여러 타입: 고르면 모두 바뀜)
+n_objects = 오브젝트 {n}개
+no_extent = extent {n}인 오브젝트가 없습니다
+no_match = "{filter}"와(과) 일치하는 항목이 없습니다
+no_such_key = (그런 키 없음: 게임은 키 자체를 표시함)
+no_waypoint = 웨이포인트 {n} 없음
+none = (없음)
+only_type = {type}만
+pick = 고르기
+pick_help = 맵에서 고르세요(우클릭이나 Escape는 취소).
+pick_object = {field}에 쓸 오브젝트를 클릭하세요
+pick_point = {field}에 쓸 지점을 클릭하세요
+pick_waypoint = {field}에 쓸 웨이포인트를 클릭하세요
+radians = {value} rad
+raw_record = 이 레코드는 게임의 타입별 레이아웃보다 오래되었습니다(xfer 버전 {version}): 타입 데이터는 저장된 바이트 그대로 유지되며 편집할 수 없습니다.
+remove_it = 제거합니다.
+runtime_bits = 설정된 실행 비트: {bits}
+shared_fields = 공통 필드. 값이 다르면 "-"로 표시됩니다. 편집하면 하나의 작업으로 모두에 적용됩니다.
+show_runtime_bits = 실행 전용 비트 표시
+show_runtime_bits_help = 게임이 플레이 중에 설정하고 저장하지 않는 비트. 이 값을 저장한 맵은 불러올 때 설정됩니다(불러오기가 저장된 워드를 OR함).
+unknown_name = "{name}"은(는) 알려진 이름이 아닙니다: 게임이 무시합니다
+unnamed_bits = \s (이름 없는 비트 {bits} 유지)
+upgrade = 최신으로 갱신
+upgrade_help = 레코드가 이전 버전입니다: 새 버전이 추가한 필드(저장된 경우에만 표시)가 없습니다. 게임이 현재 쓰는 버전으로 다시 쓰며, 새 필드는 초기값이 됩니다.
+use_browser_type = 브라우저의 타입 사용: {type}
+
+[editor.props.buffs]
+about = 시작할 때 걸린 인챈트(게임이 불러오기 끝에 겁니다).
+heading = 인챈트({n})
+level_help = 레벨.
+shield_help = 보호막의 체력.
+time_help = 지속되는 프레임(초당 30, 0은 영구).
+
+[editor.props.dir]
+e = E
+n = N
+ne = NE
+nw = NW
+s = S
+se = SE
+sw = SW
+w = W
+
+[editor.props.generator]
+about = 변형마다 몬스터 최대 4개, 생성할 때마다 무작위로 하나를 고릅니다. 퀘스트가 아니면 게임은 변형 1을 쓰며, 퀘스트에서는 맵을 불러올 때마다 변형을 무작위로 고릅니다.
+add_help = 이 변형에 몬스터를 추가합니다.
+drop = 여기에 몬스터를 놓으세요
+fields = 필드
+fields_help = 이 몬스터 자체의 필드(생성기가 복사하는 템플릿).
+heading = 몬스터
+hide = 숨기기
+unreadable = (레코드를 읽을 수 없음)
+variant = 변형 {k}({n})
+
+[editor.props.glyph]
+heading = 글리프 주문({n})
+too_many = 게임의 글리프는 주문 5개를 담습니다: 그보다 많으면 다른 데이터를 덮어씁니다.
+
+[editor.props.inventory]
+adds_details = (아이템을 추가하면 인벤토리를 담는 헤더 세부 정보가 생깁니다)
+click_help = 클릭: 이 아이템 자체의 필드를 여기에 표시.
+clone = 복제
+heading = 인벤토리({n})
+worn = 착용
+worn_help = 착용(EQUIPPED): 생물이 착용하거나 들고 있습니다.
+
+[editor.props.light]
+add_key = 키 추가
+colour_sequence = 색상 순서
+colour_sequence_help = 색상 간격마다 차례로 바뀌는 색상들. 검정이 목록의 끝입니다. 2개 미만이면 애니메이션 없음.
+cone = 원뿔: 방향 {facing}, 양쪽 {width}
+cone_dark = 원뿔: 방향 {facing}, 양쪽 {width}(아무것도 비추지 않음)
+cone_keys = 원뿔 키
+cone_keys_help = 원뿔 간격마다 차례로 바뀌는 원뿔 너비(도). 0이 목록의 끝입니다. (예전 에디터는 이것을 반경 키로 여겼습니다.)
+heading = 조명 키
+intensity_keys = 밝기 키
+intensity_keys_help = 밝기 간격마다 차례로 맥동하는 밝기 값. 0이 목록의 끝입니다.
+key_help = 키(우클릭: 제거)
+no_keys = 색상, 밝기, 원뿔 키가 없으면 회전하거나 조준하지 않습니다.
+now = 현재: 색상 {r} {g} {b}, 밝기 {intensity}, 거리 {reach}
+now_anti = 현재: 색상 {r} {g} {b}, 밝기 {intensity}, 거리 {reach}(반조명)
+
+[editor.props.link]
+both_ways = 양방향 연결
+both_ways_help = 짝을 고르면 그쪽에서도 이것으로 연결됩니다(텔레포터 쌍, 엘리베이터와 통로).
+go_group_help = 그룹 패널에서 그룹을 엽니다(맵에서 구성원이 강조됨).
+go_help = 선택하고 화면 중앙에 둡니다(Shift: 선택에 추가).
+go_to = 이동
+group = 그룹 "{name}"
+heading = 연결
+in_owner = {owner}의 {item}
+member_help = 이 오브젝트는 그룹의 구성원입니다.
+names_help = 그쪽의 "{label}"이(가) 이 오브젝트를 가리킵니다({field}).
+pick_elevator = 엘리베이터를 클릭하세요
+pick_partner = 짝 고르기...
+pick_shaft = 엘리베이터 통로를 클릭하세요
+pick_teleporter = 연결할 텔레포터를 클릭하세요
+waypoint = 웨이포인트 {n}
+waypoint_named = 웨이포인트 {n} "{name}"
+
+[editor.props.op]
+add_details = 헤더 세부 정보 추가
+add_enchantment = 인챈트 {name} 추가
+add_generator_monster = 생성기 몬스터 {type} 추가
+add_glyph_spell = 글리프 주문 {name} 추가
+add_shop_item = 상점 아이템 {type} 추가
+add_spell = 주문 {name} 추가
+add_to_list = {list}에 추가
+link = 연결
+move_shop_item = 상점 아이템 이동
+remove_colour_key = 조명 색상 키 제거
+remove_details = 헤더 세부 정보 제거
+remove_enchantment = 인챈트 제거
+remove_from_list = {list}에서 제거
+remove_generator_monster = 생성기 몬스터 제거
+remove_glyph_spell = 글리프 주문 제거
+remove_item = 인벤토리에서 {type} 제거
+remove_shop_item = 상점 아이템 제거
+remove_spell = 주문 제거
+set_colour_key = 조명 색상 키 설정
+set_cone_keys = 원뿔 키 설정
+set_enchantment = 인챈트 설정
+set_enchantment_level = 인챈트 레벨 설정
+set_enchantment_time = 인챈트 시간 설정
+set_generator_field = 생성기 몬스터의 {field} 설정
+set_generator_monster = 생성기 몬스터를 {type}(으)로 설정
+set_glyph_spell = 글리프 주문 설정
+set_intensity_keys = 밝기 키 설정
+set_light_key = 조명 키 설정
+set_shield_health = 보호막 체력 설정
+set_shop_book = 상점 책 설정
+set_shop_count = 상점 개수 설정
+set_shop_item = 상점 아이템 설정
+set_shop_modifier = 상점 아이템 수식어 설정
+set_spell = 주문 설정
+set_spell_use = 주문 용도 설정
+turn = {n}도 회전
+upgrade = 레코드를 최신으로 갱신
+
+[editor.props.overlay]
+return_point = 복귀 지점
+turn_degrees = {n}도
+
+[editor.props.rewards]
+abilities = 능력
+about = "맵의 목록 사용"에서 종류를 체크하면 책은 이 목록에서 나옵니다.
+field_guides = 몬스터 도감
+heading = 보상 목록
+spells = 주문
+
+[editor.props.shop]
+add_help = 판매 목록에 아이템을 추가합니다.
+count_help = 보유 개수(1-255).
+heading = 상점 아이템({n})
+slot_effectiveness = 효율
+slot_enchantment1 = 인챈트 1
+slot_enchantment2 = 인챈트 2
+slot_material = 재질
+
+[editor.props.spells]
+add_hint = 주문 추가(공격용)
+from_type = "주문을 타입에서"가 체크되어 있습니다: 게임은 이것이 아니라 타입의 주문을 씁니다.
+heading = 주문({n})
+spell = 주문
+used_for = 용도
+
+[editor.props.status]
+change_type_failed = 타입 변경: {error}
+text_cut = {field}: {n}바이트로 잘림
+text_lossy = {field}: 게임 텍스트에 담을 수 없는 문자가 '?'로 바뀌었습니다
+
+[editor.props.template]
+inventory_help = 이 몬스터가 지닌 것. 생성기가 만드는 몬스터는 모두 이것의 사본을 받습니다(NPC는 착용한 것을 입음).
+items_unreadable = (아이템 레코드를 읽을 수 없음: 저장된 그대로 유지)
+worn_help = 착용(EQUIPPED): 몬스터가 착용하거나 들고 있습니다(생성기가 만드는 NPC도 착용).
+
+[editor.script]
+allow_noxcore = NoX Core 전용 스크립트 기능 허용
+allow_noxcore_help = 에디터 설정 > "NoX Core 전용 스크립트 기능 허용(오브젝트 변수)"을 켭니다. 이 기능을 쓰는 맵은 원작 게임을 충돌시키며 NoX Core 서버가 필요합니다.
+another_editor = 다른 편집자
+decompile_not_identical = 디컴파일한 소스가 맵의 바이트와 똑같이 다시 컴파일되지 않습니다
+handler_undefined = {where}이(가) 함수 {name}을(를) 지정하지만, 스크립트에 정의되어 있지 않습니다
+handler_undefined_more = {where}이(가) 함수 {name}을(를) 지정하지만, 스크립트에 정의되어 있지 않습니다(외 핸들러 {n}개)
+object_vars_banner = 스크립트가 NoX Core 전용 기능인 오브젝트 변수를 씁니다: 원작 게임은 이 때문에 충돌하며, 이 맵에는 NoX Core 서버가 필요합니다. 에디터 설정에서 꺼져 있으므로 컴파일러가 이를 거부합니다(문제 패널 참고).
+read_only_memory_tricks = 이 맵의 스크립트는 NoX Core가 실행하지 않는 원작 게임의 메모리 트릭을 씁니다(내장 함수 {id}을(를) 호출합니다). 소스는 읽기 전용으로 표시되고 맵의 스크립트는 그대로 유지됩니다.
+read_only_object_vars = 이 맵의 스크립트는 NoX Core 전용 기능인 오브젝트 변수를 씁니다: 원작 게임은 이 때문에 충돌하며, 이 맵에는 NoX Core 서버가 필요합니다. 에디터 설정에서 꺼져 있으므로 소스는 읽기 전용으로 표시되고 맵의 스크립트는 그대로 유지됩니다. 편집하고 컴파일하려면 "NoX Core 전용 스크립트 기능 허용(오브젝트 변수)"을 켜세요.
+unreadable = 맵의 스크립트를 읽을 수 없습니다: {error}
+
+[editor.script.args]
+class_bit = 클래스 비트 {bit}
+class_bit_types[other] = 클래스 비트 {bit}, 오브젝트 타입 {n}개
+did_you_mean = ; {list}을(를) 의도하셨나요?
+effect_burst = (x1, y1)에서 폭발, x2는 크기
+effect_leftover = 원작은 남은 좌표로 보냅니다(OB-055). NoX Core는 아무것도 보내지 않습니다
+effect_not_sent = 게임의 효과 목록에는 있지만 Effect가 보내지 않습니다
+effect_point = (x1, y1) 지점
+effect_quake = (x1, y1) 주변 화면 흔들림, x2는 세기
+effect_ray = (x1, y1)에서 (x2, y2)까지의 광선
+empty_name = 빈 {kind} 이름은 아무것과도 일치하지 않습니다
+empty_slot = 빈 슬롯
+empty_text = (빈 텍스트)
+enchant_from = {spell}에서
+enchant_no_spell = 이것을 주는 주문 없음
+list_or = \s또는\s
+portrait = 초상화
+portrait_animated = 움직이는 초상화
+problem_class = {name}(이)라는 클래스가 없습니다(대소문자 구분): 그러면 HasClass가 아무것도 반환하지 않습니다(원작 버그)
+problem_dialog = {name}(이)라는 대화 타입이 없습니다(대소문자 구분): NORMAL로 취급됩니다
+problem_effect = {name}(이)라는 효과가 없어 아무것도 표시되지 않습니다
+problem_effect_inert = Effect가 {name}을(를) 보내지 않아 아무것도 표시되지 않습니다({why})
+problem_enchant = {name}(이)라는 인챈트가 없어(대소문자 구분) 아무 일도 일어나지 않습니다
+problem_journal = 문자열 표(nox.csf)에 일지 텍스트 Journal:{name}이(가) 없습니다: 항목이 누락된 텍스트로 표시됩니다
+problem_object = 맵에 {name}(이)라는 오브젝트가 없습니다
+problem_object_group = 맵에 {name}(이)라는 오브젝트 그룹이 없습니다
+problem_portrait = {name}(이)라는 초상화 이미지가 없습니다(대소문자 구분): 대화에 그림이 표시되지 않습니다
+problem_sound = {name}(이)라는 사운드가 없어 아무것도 재생되지 않습니다
+problem_spell = {name}(이)라는 주문이 없어(대소문자 구분) 아무 일도 일어나지 않습니다
+problem_subclass = {name}(이)라는 하위 클래스가 없습니다(대소문자 구분): 그러면 HasSubclass가 아무것도 반환하지 않습니다(원작 버그)
+problem_text = 문자열 표(nox.csf)에 {name}(이)라는 텍스트가 없습니다: 게임은 대신 MISSING:'{name}'을(를) 표시합니다
+problem_thing = {name}(이)라는 오브젝트 타입이 없어(대소문자 구분) 아무것도 만들어지지 않습니다
+problem_trap_spell = {name}(이)라는 주문이 없습니다(대소문자 구분): 슬롯이 비어 있게 됩니다
+problem_unknown = 알려진 값이 아닙니다
+problem_wall_group = 맵에 {name}(이)라는 벽 그룹이 없습니다
+problem_waypoint = 맵에 {name}(이)라는 웨이포인트가 없습니다
+problem_waypoint_group = 맵에 {name}(이)라는 웨이포인트 그룹이 없습니다
+sound = 사운드 {id}
+sound_range = 사운드 {id}, {range}단위까지 들림
+sound_silent = 사운드 {id}, 사운드 파일 없음: 아무것도 재생하지 않음
+subclass_bit = {what} 하위 클래스, 비트 {bit}
+variants = (변형 {n}개)
+
+[editor.script.args.set_name]
+class = 클래스
+dialog_type = 대화 타입
+effect = 효과
+enchant = 인챈트
+journal_entry = 일지 항목
+object = 오브젝트
+object_group = 오브젝트 그룹
+portrait = 초상화
+sound = 사운드
+spell = 주문
+subclass = 하위 클래스
+text_key = 텍스트 키
+thing_type = 오브젝트 타입
+trap_spell = 주문
+value = 값
+wall_group = 벽 그룹
+waypoint = 웨이포인트
+waypoint_group = 웨이포인트 그룹
+
+[editor.script.args.set_title]
+class = 클래스 이름(HasClass의 표)
+dialog_type = 대화 타입
+effect = 효과 이름(Effect가 보내는 것)
+enchant = 인챈트 이름
+journal_entry = 일지 항목(nox.csf의 Journal: 텍스트)
+object = 이 맵의 오브젝트(스크립트 이름)
+object_group = 이 맵의 오브젝트 그룹
+portrait = 초상화(thing.bin의 이름 있는 이미지)
+sound = 사운드 이름(게임의 사운드 표)
+spell = 주문 이름
+subclass = 하위 클래스 이름(HasSubclass의 표)
+text_key = 텍스트 키(문자열 표, nox.csf)
+thing_type = 오브젝트 타입(thing.bin)
+trap_spell = 주문 이름, 또는 빈 슬롯은 NULL
+values = 값
+wall_group = 이 맵의 벽 그룹
+waypoint = 이 맵의 웨이포인트
+waypoint_group = 이 맵의 웨이포인트 그룹
+
+[editor.script.bar]
+back_to_game = 게임으로 돌아가기
+compile = 컴파일
+compiles = 컴파일 성공
+compiles_warnings = 컴파일 성공(경고 {warnings}개)
+errors[other] = 오류 {n}개, 경고 {warnings}개
+focus_game = 게임으로 포커스
+goto_function = 함수로 이동...
+held = {name} 님이 스크립트를 편집 중입니다: 멈출 때까지 읽기 전용입니다.
+not_compiled = 아직 컴파일 안 함
+play = 플레이
+playing = 플레이 중
+running = 테스트 플레이 실행 중: Ctrl+S 또는 Ctrl+R로 핫 리로드합니다.
+running_last = 테스트 플레이 실행 중: Ctrl+S 또는 Ctrl+R로 핫 리로드합니다.  마지막: {summary}
+stop = 중지
+take_over = 넘겨받기
+take_over_help = 지금 스크립트를 넘겨받습니다(상대가 입력하고 아직 보내지 않은 내용은 버려짐).
+tests = 테스트
+
+[editor.script.builtin]
+copy_name = 이름 복사
+favourite = 즐겨찾기에 추가
+info_help = 전체 설명: 매개변수, 반환값, 예외 상황, 관련 내장 함수, 예제.
+insert = 삽입
+priority = 우선순위
+priority_hint = 우선순위로 목록 정렬: 즐겨찾기가 먼저, 낮음이 마지막.
+tip_click = 클릭: 커서 위치에 삽입. 우클릭: 함수 정보, 우선순위.
+tip_facts = {category}, 내장 함수 {id}. {usage}
+unfavourite = 즐겨찾기에서 제거
+
+[editor.script.builtins]
+favourites_only = 즐겨찾기만
+no_favourites = 즐겨찾기 없음: 내장 함수를 우클릭해 즐겨찾기에 추가하세요.
+no_match = 일치하는 내장 함수가 없습니다.
+sort = 정렬
+sort_help = 우선순위: 즐겨찾기 먼저, 다음은 높음, 보통, 낮음 순이며 각각 이름순(내장 함수를 우클릭해 우선순위 설정). 원본 맵 사용 빈도: 가장 많이 호출된 것 먼저.
+
+[editor.script.class]
+conjurer = 소환사
+warrior = 전사
+wizard = 마법사
+
+[editor.script.compile]
+arg_count[other] = {name}은(는) 인수 {n}개를 받습니다({got}개가 아님)
+arg_count_range = {name}은(는) 인수를 {min}~{n}개 받습니다({got}개가 아님)
+arg_type = {name}의 인수 {n}은(는) {other}이(가) 아니라 {type}입니다
+arg_type_function = {name}의 인수 {n}은(는) {other}이(가) 아니라 {type}(함수 이름)입니다
+array_init = 배열에는 초기화식을 둘 수 없습니다
+array_length_min = 배열의 길이는 1보다 커야 합니다
+array_length_number = 배열의 길이는 숫자여야 합니다
+array_unindexed = 배열 {name}에는 인덱스가 필요합니다
+assert_args = assert는 조건과, 선택적으로 메시지(문자열 리터럴)를 받습니다
+assert_message = assert의 메시지는 문자열 리터럴이어야 합니다
+assert_value = assert는 값이 아니라 문장입니다
+assign_read_only = {name}에 대입할 수 없습니다
+assign_target = 변수나 배열 요소에만 대입할 수 있습니다
+assign_type = {type} {name}에 {other}을(를) 대입할 수 없습니다
+break_outside = 반복문이나 switch 밖의 break
+built_string_global = {what}에 보관된 생성 문자열: 게임은 다음 핸들러가 끝날 때 이를 버리고 그 ID를 다음에 만드는 문자열에 주므로, {name}은(는) 그 뒤 다른 문자열을 읽게 됩니다(OB-201)
+built_string_local = {function}의 지역 변수 {name}은(는) 생성 문자열을 받으며, 이 호출이 값을 넣기 전에 읽힐 수 있습니다: 지역 변수는 호출 사이에 값을 유지하고, 게임은 다음 핸들러가 끝날 때 생성 문자열을 버리고 그 ID를 다음에 만드는 문자열에 주므로, {name}은(는) 그 뒤 다른 문자열을 읽게 됩니다(OB-201)
+built_string_local_wait = {function}의 지역 변수 {name}은(는) 생성 문자열을 받으며, 이 호출이 값을 넣기 전에 읽힐 수 있습니다(Wait가 호출을 끝냄): 지역 변수는 호출 사이에 값을 유지하고, 게임은 다음 핸들러가 끝날 때 생성 문자열을 버리고 그 ID를 다음에 만드는 문자열에 주므로, {name}은(는) 그 뒤 다른 문자열을 읽게 됩니다(OB-201)
+builtin_needs_call = 내장 함수 {name}을(를) 호출하려면 ( )가 필요합니다
+callback_returns = 함수 {name}이(가) 값을 반환합니다: 게임은 타이머나 대화의 함수를 값을 받지 않고 호출하므로, 원본 서버에서는 그 값이 스택에 남아 이후의 모든 핸들러를 막습니다(OB-204, NoX Core는 버림). void로 선언하세요
+caller_builtin = {builtin}이(가) {name}을(를) 호출합니다
+caller_entry_point = 게임이 진입점 {name}을(를) 호출합니다
+case_outside_switch = switch 자신의 블록 밖에 있는 {label}
+case_type = case는 {type}인데 switch의 값은 {other}입니다
+condition_type = {what}의 조건은 {type}이(가) 아니라 int여야 합니다
+continue_outside = 반복문 밖의 continue
+declared_not_defined = 함수 {name}이(가) 선언되었지만 정의되지 않았습니다
+do_while = do ... while은 이 언어에 없습니다(while을 쓰세요)
+else_without_if = 'if' 없는 'else'
+entry_returns = 진입점 {name}이(가) 값을 반환합니다: 게임은 값을 받지 않고 호출하므로, 원본 서버에서는 그 값이 스택에 남아 이후의 모든 핸들러를 막습니다(OB-204, NoX Core는 버림). void로 선언하세요
+escape_octal_range = 8진 이스케이프가 범위를 벗어났습니다
+escape_unknown = 알 수 없는 이스케이프 \\{c}
+escape_x_digits = \\x 뒤에는 16진수가 필요합니다
+expected_body = 함수 매개변수 뒤에 '{' 또는 ';'이(가) 와야 하는데 {found}이(가) 있습니다
+expected_declaration = 선언(타입: int, float, string, object 또는 void)이 와야 하는데 {found}이(가) 있습니다
+expected_expression = 식이 와야 하는데 {found}이(가) 있습니다
+expected_name = 이름이 와야 하는데 {found}이(가) 있습니다
+expected_param_type = 매개변수의 타입이 와야 하는데 {found}이(가) 있습니다
+expected_punct = '{what}'이(가) 와야 하는데 {found}이(가) 있습니다
+float_range = float {text}이(가) 범위를 벗어났습니다
+for_declaration = for의 첫 부분에는 선언을 쓸 수 없습니다(반복문 앞에서 변수를 선언하세요)
+found_end = 파일의 끝
+found_number = 숫자 {text}
+found_string = 문자열
+function_as_value = 함수 {name}이(가) 값으로 쓰였습니다(내장 함수의 함수 인수만 함수를 받음)
+function_global = GLOBAL은 스크립트 자체의 첫 두 함수의 이름입니다
+function_mismatch = 함수 {name}이(가) 앞선 선언과 맞지 않습니다
+function_name_length = 함수 이름은 1~1023바이트여야 합니다
+function_object_name = 함수 이름을 object.{name}(으)로 지을 수 없습니다
+function_twice = 함수 {name}이(가) 두 번 정의되었습니다
+function_unused = 함수 {name}은(는) 호출되지도, 내장 함수에 전달되지도, 맵에서 지정되지도 않습니다
+global_redeclared = 전역 변수 {name}이(가) 다른 타입으로 다시 선언되었습니다
+global_two_inits = 전역 변수 {name}에 초기화식이 두 개 있습니다
+global_unread = 전역 변수 {name}은(는) 한 번도 읽히지 않습니다
+hex_no_digits = 16진수는 0x 뒤에 숫자가 필요합니다
+hex_too_big = 숫자가 32비트에 비해 너무 큽니다
+index_non_array = 배열 변수만 인덱스를 쓸 수 있습니다
+index_type = 배열 인덱스는 {type}이(가) 아니라 int여야 합니다
+init_type = {type} {name}을(를) {other}(으)로 초기화할 수 없습니다
+internal_check = 내부 오류: 생성된 코드가 검사를 통과하지 못함: {why}
+label_twice = 레이블 {label}이(가) 두 번 정의되었습니다
+label_unused = 레이블 {label}은(는) 한 번도 쓰이지 않습니다
+local_unread = {function}의 지역 변수 {name}은(는) 한 번도 읽히지 않습니다
+many_strings = 문자열 상수 {n}개: 게임의 문자열 1024개 중 실행 중에 만들 문자열이 얼마 남지 않습니다
+must_return = 함수 {name}은(는) {type}을(를) 반환해야 합니다
+name_builtin = '{name}'은(는) 내장 함수의 이름입니다
+name_function = '{name}'은(는) 함수의 이름입니다
+name_global = '{name}'은(는) 이미 전역 변수입니다
+name_keyword = '{name}'은(는) 키워드입니다
+name_language = '{name}'은(는) 언어에서 쓰는 이름입니다
+name_local = '{name}'은(는) 이 함수에서 이미 선언되었습니다
+negate_type = {type}에는 부호를 바꿀 수 없습니다
+never_returns = 함수 {name}이(가) 값을 반환하지 않습니다
+no_function = {name}(이)라는 함수가 없습니다
+no_function_quoted = "{name}"(이)라는 함수가 없습니다
+no_label = {function}에 레이블 {label}이(가) 없습니다
+no_object = {function}이(가) object.{used}를 쓰지만, {caller}이(가) 오브젝트(self) 없이 호출합니다: 그곳에서는 오브젝트 변수가 0으로 읽히고 저장한 값은 사라지며, GAME.EXE는 충돌합니다
+no_object_var = 오브젝트 변수 object.{name}이(가) 없습니다(최상위에서 선언하세요: int object.{name};)
+no_value = {name}은(는) 값을 반환하지 않습니다
+no_variable = {name}(이)라는 변수가 없습니다
+no_variable_or_function = {name}(이)라는 변수나 함수가 없습니다
+not_array = {name}은(는) 배열이 아닙니다
+nox_builtin = {name}은(는) NoX Core 내장 함수입니다: 게임을 호스팅하는 Luau 모드(nox.onMapCall)를 호출하며, NoX Core 모드용으로 만든 맵을 위한 것입니다. 원본 게임은 이 함수에서 충돌합니다
+number_suffix = 숫자 {text}의 접미사가 잘못되었습니다
+number_too_big = 숫자 {text}이(가) 32비트에 비해 너무 큽니다
+object_offset_zero = {name}에 저장하면 오브젝트가 아니라 함수 자신의 첫 지역 변수로 갑니다: 오브젝트 변수의 오프셋 0에 있고 VM이 그 오프셋을 0으로 부호 반전하기 때문입니다(다른 변수 뒤에 선언하거나 //@raw_object_vars를 빼세요)
+object_use_in = {name}({function} 안)
+object_var_in_function = 오브젝트 변수는 함수 밖의 최상위에서 선언합니다
+object_var_in_global = 전역 변수 초기화식 안의 object.{name}: GLOBAL은 오브젝트 없이 실행됩니다
+object_var_init = 오브젝트 변수에는 초기화식을 둘 수 없습니다: 모든 오브젝트의 값은 0에서 시작합니다
+object_var_twice = object.{name}이(가) 두 번 선언되었습니다
+object_var_unread = 오브젝트 변수 object.{name}은(는) 한 번도 읽히지 않습니다
+object_vars_core_only = 오브젝트 변수는 NoX Core에서만 동작합니다: GAME.EXE는 오브젝트에 저장 공간을 주지 않으므로, 이를 읽거나 쓰는 스크립트는 그곳에서 게임을 충돌시킵니다(docs/original_bugs.md)
+object_vars_how = 맵 에디터에서는 에디터 설정 > "NoX Core 전용 스크립트 기능 허용(오브젝트 변수)", noxscript에서는 --allow-object-vars
+object_vars_off = object.{name}: 오브젝트 변수가 꺼져 있습니다(NoX Core 전용 기능. 허용 방법은 첫 번째 오류에 있음)
+object_vars_off_first = object.{name}: 오브젝트 변수는 NoX Core 전용 기능이며 꺼져 있습니다. 원작 게임은 오브젝트에 저장 공간을 주지 않아 이를 쓰는 스크립트에서 충돌하므로, 이를 쓰는 맵에는 NoX Core 서버가 필요합니다. 허용하려면: {how}
+octal_digit = 8진수 {text}에 잘못된 숫자가 있습니다
+operand_types = '{op}'의 피연산자가 {left}와(과) {right}입니다
+operator_type = '{op}'은(는) {type}에 쓸 수 없습니다
+param_array = 매개변수는 배열일 수 없습니다
+raw_object_index = //@raw_object_vars로 {name}의 요소를 읽음: 이 경우 VM의 IndexInt가 오브젝트 변수 아래를 읽으므로 0이 읽힙니다(읽으려면 플래그를 빼세요)
+return_type = 함수 {name}은(는) {other}이(가) 아니라 {type}을(를) 반환합니다
+switch_block = switch에는 { block }이(가) 필요합니다
+switch_two_defaults = default가 두 개인 switch
+switch_type = switch의 값은 {type}이(가) 아니라 int여야 합니다
+timer_arg_lost = {builtin}이(가) {name}에 인수를 주지만 {name}은(는) 인수를 받지 않습니다: 게임은 인수가 있는 함수에만 타이머의 인수를 넘기므로 값이 사라집니다({plain}을(를) 쓰거나 {name}에 매개변수를 주세요)
+timer_no_arg_many = {name}은(는) 인수 {n}개를 받지만 {builtin}은(는) 인수를 주지 않습니다: {param}은(는) 0으로, 나머지는 스택에 있는 아무 값이나 읽습니다({builtin}WithArg를 쓰세요)
+timer_no_arg_one = {name}은(는) 인수 하나를 받지만 {builtin}은(는) 인수를 주지 않습니다: {param}은(는) 0으로 읽힙니다({builtin}WithArg를 쓰세요)
+timer_one_arg = {name}은(는) 인수 {n}개를 받지만 {builtin}은(는) 하나만 줍니다: 나머지는 스택에 있는 아무 값이나 읽습니다
+too_deep = 너무 깊게 중첩됨(문장과 식이 {n}단계 초과)
+too_many_strings = 문자열 상수 {n}개: 게임의 문자열 표는 1024개까지 담습니다
+unary_plus = 단항 +에는 int나 float가 필요합니다
+unary_type = '{op}'에는 {type}이(가) 아니라 int가 필요합니다
+unexpected_char = 예상치 못한 문자 '{c}'
+unknown_flag = 알 수 없는 컴파일 플래그 //@{name}
+unterminated_comment = 닫히지 않은 /* 주석
+unterminated_string = 닫히지 않은 문자열
+variable_not_function = {name}은(는) 함수가 아니라 변수입니다
+void_returns = void 함수 {name}은(는) 값을 반환할 수 없습니다
+void_variable = 변수는 void일 수 없습니다
+wait_args = Wait는 인수 하나를 받습니다: 기다릴 프레임(int)
+wait_not_test = Wait(frames)는 테스트에서만 동작합니다: 인수 없는 {prefix}* 이름의 void 함수(테스트 실행기가 프레임이 지난 뒤 다시 호출함)
+wait_type = Wait의 프레임은 {type}이(가) 아니라 int여야 합니다
+wait_value = Wait는 값이 아니라 문장입니다
+what_global = 전역 변수 {name}
+what_object_var = 오브젝트 변수 {name}
+
+[editor.script.complete]
+header = {title}  {n}{more}  (Enter/Tab 삽입, Esc 닫기)
+no_match = "{typed}"(으)로 시작하거나 이를 포함하는 {kind}이(가) 없습니다.
+none_on_map = 이 맵에는 없습니다.
+
+[editor.script.decompile]
+count_differs = 함수 개수가 다릅니다
+no_compile = 컴파일되지 않음: {error}
+strings_differ = 문자열 상수가 다릅니다
+
+[editor.script.err]
+cant_write = {path}에 쓸 수 없습니다
+import = {path}을(를) 가져올 수 없습니다:\n{error}
+map_write = 테스트 플레이 맵을 쓸 수 없습니다:\n{error}
+playtest_compile = 스크립트가 컴파일되지 않습니다: 테스트 플레이 전에 오류(문제 패널)를 고치세요.
+playtest_start = 테스트 플레이가 시작되지 않았습니다:\n{error}
+private_compile = 스크립트가 컴파일되지 않습니다: 비공개 테스트 전에 오류(문제 패널)를 고치세요.
+private_start = 비공개 테스트가 시작되지 않았습니다:\n{error}
+
+[editor.script.filter]
+all = 모든 파일
+obj = 컴파일된 NoxScript
+
+[editor.script.find]
+hint = 찾기(Enter: 다음, Shift+Enter: 이전)
+match_case = 대소문자 구분
+matches = {n}개 일치
+next = 다음 찾기(F3)
+not_found = 찾을 수 없음: {text}
+previous = 이전 찾기(Shift+F3)
+
+[editor.script.fn]
+create = 만들기
+help = 이 핸들러가 호출하는 스크립트 함수(컴파일된 스크립트에서). 우클릭: 그 함수로 이동.
+new = 새 함수...
+new_text = 이 핸들러를 위해 스크립트에 새 void 함수를 만듭니다:
+new_title = 새 함수
+none = (없음)
+not_in_script = {name}  (스크립트에 없음)
+
+[editor.script.goto_line]
+line = 줄
+title = 줄로 이동
+
+[editor.script.handler]
+change_focus = 주목 대상 변경
+collide = 충돌
+collided = 충돌함
+collision = 충돌
+death = 죽음
+die = 파괴
+end_of_waypoint = 웨이포인트 끝
+enemy_sighted = 적 발견
+enter = 진입
+hear_enemy = 적 소리 들음
+hurt = 피해
+is_hit = 맞음
+leave = 나감
+looking_for_enemy = 적 찾는 중
+lost_enemy = 적 놓침
+pickup = 줍기
+pressed = 눌림
+released = 놓임
+retreat = 후퇴
+spawn = 생성
+stepped_on = 밟힘
+
+[editor.script.hover]
+builtin = (내장 함수 {id}. 우클릭하면 함수 정보)
+function = {type} {name}  {line}번째 줄(F12 / Ctrl+클릭으로 이동)
+global = 전역 {type} {name}  {line}번째 줄
+object_var = 오브젝트 변수 {type} object.{name}  {line}번째 줄(오브젝트마다 따로 가짐, NoX Core 전용)
+
+[editor.script.info]
+alias = {facts}(커뮤니티 도구의 {alias})
+back_help = 이전에 보던 내장 함수로 돌아갑니다.
+copy = 복사
+copy_example = 예제 복사
+copy_help = 원형을 복사합니다.
+description = 설명
+edge = 예외 상황
+example = 예제
+facts = {category}, 내장 함수 {id}
+facts_bare = 내장 함수 {id}
+insert_example = 커서 위치에 삽입
+insert_example_help = 스크립트 패널의 커서 위치에 예제를 입력합니다.
+no_doc = 이 내장 함수에는 아직 설명이 없습니다.
+no_params = 없음.
+parameters = 매개변수
+priority_help = 우선순위: 스크립트 참고서의 내장 함수를 우선순위로 정렬하면 즐겨찾기가 먼저 나옵니다.
+related = 관련 항목
+returns = 반환값
+star_help = 즐겨찾기에 추가합니다.
+stock_maps = 원본 맵에서
+unstar_help = 즐겨찾기: 클릭하면 즐겨찾기에서 뺍니다.
+values = 값
+values_heading = 값
+values_help = 매개변수가 받는 모든 값의 목록으로 이동합니다(인수를 입력할 때나 Ctrl+Space로도 제시됨).
+
+[editor.script.migrated]
+bad_mark = 사이드카에 기록된, 소스가 저장된 언어 버전 표시({mark})가 숫자가 아닙니다: 소스는 저장된 그대로 표시되며 예전 인수 순서(호출의 첫 인수가 함수의 마지막 매개변수로 감)에 맞춰 뒤집지 않았습니다. 그 순서로 작성되었다면 인수가 둘 이상인 스크립트 자체 함수 호출은 이제 반대로 연결되므로 컴파일하기 전에 확인하세요
+failed = 저장된 소스는 예전 인수 순서(호출의 첫 인수가 함수의 마지막 매개변수로 감)로 작성되었고, 같은 컴파일 결과가 나오도록 뒤집을 수 없었습니다: 저장된 그대로 표시되므로 인수가 둘 이상인 스크립트 자체 함수 호출은 이제 반대로 연결됩니다. 컴파일하기 전에 확인하세요
+same[other] = 저장된 소스는 예전 인수 순서(호출의 첫 인수가 함수의 마지막 매개변수로 감)로 작성되었습니다: 스크립트 자체 함수 호출 {n}개의 인수를 매개변수 순서대로 읽히도록 뒤집었습니다. 같은 바이트로 컴파일됩니다
+skipped[other] = 구문 분석되지 않는 코드에 있는, 인수가 둘 이상인 스크립트 자체 함수 호출 {n}개는 저장된 그대로(예전 인수 순서) 두었습니다: 이제 반대로 연결됩니다
+type_errors[other] = 저장된 소스는 예전 인수 순서(호출의 첫 인수가 함수의 마지막 매개변수로 감)로 작성되었습니다: 스크립트 자체 함수 호출 {n}개의 인수를 맵이 실행하는 대로 읽히도록 뒤집었고, 일부는 컴파일되지 않습니다: 예전 순서가 값을 다른 타입의 매개변수에 넣었습니다. 수정하세요(오류 참고). 그때까지 맵의 스크립트는 그대로 유지됩니다
+unchecked[other] = 저장된 소스는 예전 인수 순서(호출의 첫 인수가 함수의 마지막 매개변수로 감)로 작성되었고 컴파일되지 않아 변경을 확인할 수 없습니다: 스크립트 자체 함수 호출 {n}개의 인수를 매개변수 순서대로 읽히도록 뒤집었습니다. 살펴보세요
+unparsed = 저장된 소스는 예전 인수 순서(호출의 첫 인수가 함수의 마지막 매개변수로 감)로 작성되었고 구문 오류가 있습니다: 파서가 각 오류 뒤에서 건너뛰는 코드는 읽히지 않으므로, 그곳에 있는 인수가 둘 이상인 스크립트 자체 함수 호출은 저장된 그대로 남아 이제 반대로 연결됩니다. 각 구문 오류 주변의 코드를 확인하세요
+
+[editor.script.mode]
+arena = 아레나
+ctf = 깃발 뺏기
+elimination = 섬멸전
+flagball = 플래그볼
+kotr = 왕국의 왕
+quest = 퀘스트
+solo = 솔로
+
+[editor.script.op]
+add_function = 함수 {name} 추가
+changed_on_disk = 디스크에서 스크립트가 변경됨
+decompile = 스크립트 디컴파일
+edit = 스크립트 편집
+import = 스크립트 가져오기
+
+[editor.script.play]
+class = 캐릭터 직업
+game_mode = 게임 모드
+map_class = 맵 설정({class})
+map_own_mode = 맵 자체 모드({mode})
+maps = 맵 설정
+player_class = 플레이어 자신의 직업
+quest_help = 솔로 퀘스트처럼 플레이하는 퀘스트: 채팅 맵에서 시작해 OTQuest.rul이 퀘스트를 시작하며, 퀘스트의 유일한 맵이 이 맵입니다(저장 파일은 테스트 플레이 폴더에).
+solo_help = 캠페인의 솔로 게임: 메인 메뉴의 솔로처럼 맵을 호스팅하며, 아래에서 고른 직업의 새 캐릭터로 플레이합니다(저장 파일은 테스트 플레이 폴더에).
+
+[editor.script.problems]
+at = 스크립트 {line}:{col}
+decompiler = 디컴파일러
+error = 오류
+heading = 스크립트
+hot_reload = 핫 리로드
+info = 정보
+map = 스크립트(맵)
+pass = 통과
+passed = 통과함
+problem = 문제
+saved_source = 저장된 소스
+stopped = 중지됨: 너무 오래 실행되었습니다(끝나지 않는 반복문?)
+test = 테스트 {name}
+tests = 테스트
+tests_start = 테스트: 맵 시작
+warning = 경고
+where = 위치
+
+[editor.script.ref]
+builtins = 내장 함수
+compile_for_functions = 함수 목록을 보려면 스크립트를 컴파일하세요.
+compile_for_globals = 전역 변수 목록을 보려면 스크립트를 컴파일하세요.
+disassembly = 디스어셈블
+disassembly_hint = 스크립트를 컴파일하고 커서를 함수 안에 두세요.
+disassembly_of = {name}(함수 {index})
+function_tip = {line}번째 줄, 함수 {index}
+functions = 함수
+globals = 전역 변수
+
+[editor.script.reload]
+hot = 핫 리로드: {summary}
+not = 다시 불러오지 않음: {why}
+restart = 스크립트 다시 시작: {summary}
+
+[editor.script.status]
+cant_write = {path}에 쓸 수 없습니다
+compiled = 스크립트 컴파일됨
+compiled_warnings = 스크립트 컴파일됨(경고 {n}개)
+decompiled = 맵의 스크립트를 디컴파일했습니다
+decompiled_identical = 맵의 스크립트를 디컴파일했습니다(같은 바이트로 다시 컴파일됨)
+export_errors = 스크립트에 오류가 있습니다: 내보내지 않음
+exported = {path} 내보냄
+favourite = {name}: 즐겨찾기
+imported = {path} 가져옴(함수 {n}개)
+is_builtin = {prototype}은(는) 내장 함수입니다
+lock_lost = {name} 님이 스크립트를 가져갔습니다: 마지막으로 보내지 않은 입력은 버려졌습니다
+mouse_on_game = 그곳으로 이동하려면 맵 패널의 게임 위에 마우스를 두세요
+no_definition = {name}의 정의가 없습니다(이름을 알려면 스크립트를 컴파일하세요)
+no_obj = 아직 가져온 .obj가 없습니다
+no_playtest = 여기서는 테스트 플레이를 쓸 수 없습니다
+no_private_test = 여기서는 비공개 테스트를 쓸 수 없습니다
+no_source = 컴파일할 스크립트 소스가 없습니다
+no_test_running = 실행 중인 테스트 플레이가 없습니다
+no_values = 여기에는 값 목록이 없습니다: 커서가 알려진 집합(효과, 사운드, 오브젝트 타입...)에서 이름을 받는 인수 안에 있지 않습니다
+not_compiled[other] = 스크립트에 오류가 {n}개 있습니다: 컴파일하지 않음(문제 패널 참고)
+nothing_to_decompile = 맵에 디컴파일할 컴파일된 스크립트가 없습니다
+noxcore_allowed = NoX Core 전용 스크립트 기능 허용됨(에디터 설정): 이를 쓰는 맵에는 NoX Core 서버가 필요합니다
+object_vars_refused = 컴파일하지 않음: 스크립트가 에디터 설정에서 허용하지 않는 오브젝트 변수(NoX Core 전용)를 씁니다
+player_put = 테스트 플레이: 플레이어를 {where}에 둠
+playing = 테스트 플레이: {mode}
+playing_cant_die = {status}, 플레이어 사망 불가
+playing_class = {status}, {class}
+playing_from = {status}, 시작 위치 {x}, {y}
+playing_full = {status}(게임에서 F2를 누르면 돌아옴)
+playing_panel = {status}({keys}로 마우스 해제)
+playtest_ended = 테스트 플레이가 끝났습니다
+priority = {name}: 우선순위 {priority}
+private_test = 작업 사본 비공개 테스트: {mode}, 별도 창에서(세션은 여기서 계속됨)
+read_only = 스크립트가 읽기 전용입니다: 에디터 설정에서 허용하지 않는 오브젝트 변수를 씁니다
+session_restart = 세션에서는 게시하면 맵이 다시 시작됩니다
+tests = 스크립트 테스트: {passed}개 통과, {failed}개 실패
+tests_errors = 스크립트에 오류가 있습니다: 테스트를 실행하지 않음
+tests_failed = 스크립트 테스트가 실행되지 않았습니다: {error}
+watching = {path} 감시 중
+
+[editor.script.usage]
+examples = {usage}, 예: {maps}
+none = 어떤 원본 맵에서도 쓰이지 않습니다.
+used[other] = 원본 맵 스크립트 {scripts}개 중 {maps}개에서 사용(호출 {n}회)
+
+[editor.script.values]
+about = 받는 모든 값(게임 자체 데이터). 더블 클릭하거나, 하나를 고르고 커서 위치에 삽입하세요.
+about_map = 받는 모든 값(게임 자체 데이터와 이 맵의 이름). 더블 클릭하거나, 하나를 고르고 커서 위치에 삽입하세요.
+argument = 인수 {n}
+copy = 복사##value
+copy_help = 고른 값을 복사합니다.
+count = \s{n}/{total}
+groups[other] = 그룹 {n}개
+groups_share_name = 그룹 {n}개가 이 이름을 가지고 있습니다
+insert_help = 고른 값을 스크립트 패널의 커서 위치에 입력합니다: 커서가 이 값을 받는 문자열 안에 있으면 그 안에, 아니면 따옴표로 묶어 넣습니다.
+none_on_map = 아직 이 맵에는 없습니다.
+objects[other] = 오브젝트 {n}개
+objects_share_name = 오브젝트 {n}개가 이 이름을 가지고 있습니다
+search_hint = 값과 메모 검색
+unavailable = 사용할 수 없음: 게임 데이터가 로드되지 않았습니다.
+walls[other] = 벽 {n}개
+waypoint_at = 웨이포인트 {id}, 위치 {x}, {y}
+waypoints[other] = 웨이포인트 {n}개
+waypoints_share_name = 웨이포인트 {n}개가 이 이름을 가지고 있습니다
+
+[editor.script.where]
+object = {type}(extent {extent}): {field}
+object_gone = 오브젝트: {field}
+polygon = 폴리곤 {n}: {field}
+polygon_named = 폴리곤 {n}({name}): {field}
+
+[editor.select_tool]
+box45 = 45° 상자
+copy_area = 영역 복사
+copy_area_button = 영역 복사
+copy_area_help = 복사한 내용은 시스템 클립보드에도 들어가므로 다른 맵에 붙여넣을 수 있습니다(Ctrl+V).
+copy_area_note = 드래그한 상자 안에서 체크한 레이어의 모든 것을 가져옵니다:
+copy_floor = 바닥##ca
+copy_objects = 오브젝트##ca
+copy_walls = 벽##ca
+copy_waypoints = 웨이포인트##ca
+drag_box = 맵에서 상자를 드래그하세요...
+gizmos = 이동과 회전 기즈모는 속성 패널과 함께 제공됩니다(P2d).
+help = 클릭하면 선택, Shift+클릭은 추가 또는 전환, Ctrl+클릭은 제거합니다. 맵의 빈 곳을 드래그하면 영역 선택, 선택한 항목을 드래그하면 선택 항목을 이동합니다. 가운데 또는 오른쪽 버튼 드래그는 화면 이동, 휠은 확대/축소입니다.
+move = 이동
+move_help = 화살표는 1단위, Shift+화살표는 한 칸 이동합니다. 오브젝트와 웨이포인트는 도구 모음의 스냅 설정대로 스냅되며, 벽과 바닥 타일은 격자를 유지한 채 칸 단위로 움직입니다.
+
+[editor.selinfo]
+counts = 벽 {walls}개, 바닥 타일 {tiles}개, 오브젝트 {objects}개, 웨이포인트 {waypoints}개, 폴리곤 {polygons}개, 그룹 {groups}개
+edge_over = {floor} 위의 {edge}, 방향 {direction}
+edges = 경계
+floor = 바닥
+groups = 그룹...
+keep_objects = 오브젝트만 남기기
+map = 맵: {title}
+map_info = 맵 정보...
+n_objects = 오브젝트 {n}개
+n_polygons = 폴리곤 {n}개
+n_tiles = 바닥 타일 {n}개
+n_walls = 벽 {n}개
+n_waypoints = 웨이포인트 {n}개
+nothing = 선택된 것이 없습니다.
+one_kind = 속성은 한 번에 한 종류만 편집합니다: 오브젝트, 벽, 웨이포인트, 폴리곤 중 하나만 선택하세요.
+tile = 타일
+variant = 변형
+
+[editor.session]
+always = 항상
+always_tip = 승인하고, 이 플레이어가 참가할 때마다 편집할 수 있게 합니다.
+an_edit = 편집
+and_creatures = ...생물도 함께
+approve = 승인
+approve_always = 이 플레이어는 항상
+approve_once = 이 세션만
+asked_edit_rights = 호스트에게 편집 권한을 요청했습니다
+asked_hot_reload = 게임의 모두에게 스크립트를 핫 리로드하도록 호스트에게 요청했습니다
+asked_restart = 게임의 모두에게 스크립트를 다시 시작하도록 호스트에게 요청했습니다
+asking_to_edit = 편집 요청 중
+asks_to_edit = 편집 요청
+asks_to_edit_status = {name} 님이 편집을 요청합니다
+auto_publish = 오브젝트 자동 게시
+auto_publish_changes = 오브젝트 변경 자동 게시
+auto_publish_mark = \s |  오브젝트 변경 자동 게시됨
+auto_publish_tip = 오브젝트 변경은 나중에 참가하는 플레이어를 위해 기록됩니다. 벽, 바닥, 스크립트는 전체 게시를 기다립니다.
+cancel = 취소
+cant_die_sandbox = 플레이어 사망 불가(샌드박스)
+cant_die_tip = 편집하는 동안 모두가 샌드박스에서 맵을 플레이합니다. 테스트 플레이 라운드에서는 죽을 수 있게 할 수 있습니다.
+cant_host = "{name}"을(를) 호스팅할 수 없습니다: {why}
+cant_host_stock = "{name}"을(를) 호스팅할 수 없습니다: 게임에 포함된 맵입니다
+cant_prepare = 세션의 맵 {name}을(를) 준비할 수 없습니다:\n{error}
+catching_up = 세션을 따라잡는 중...
+choose_map = 시작할 맵을 고르세요.
+client_stock = 원본
+col_client = 클라이언트
+col_doing = 하는 일
+col_name = 이름
+col_role = 역할
+creatures_too = 생물도
+deny = 거부
+diag_line = {line}번째 줄: {text}
+edit_rights = 편집 권한
+editing_tip = 맵 편집 중(게임에서 연필 표시가 그 캐릭터를 나타냄)
+edits_itself = {name} 자체를 편집합니다: 게시하면 덮어씁니다.
+end_round = 테스트 플레이 끝내기
+ended = 세션이 끝났습니다: 맵은 저장되지 않은 사본으로 여기에 남습니다(다른 이름으로 저장하면 보관)
+floor_cells = {n} x {n}칸
+floored_area = 바닥 영역
+floored_area_tip = 맵 가운데의 정사각형 바닥(맵 전체는 256 x 256 벽 칸)과 플레이어 시작 지점.
+follow = 따라가기
+follow_tip = 카메라가 게임에서 이 플레이어를 따라갑니다(화면 이동이나 Escape로 멈춤).
+followed_left = 따라가던 플레이어가 게임을 나갔습니다
+following = {name} 따라가는 중(화면 이동이나 Escape로 멈춤)
+following_click = {name} 따라가는 중(화면 이동이나 Escape로 멈춤, 우클릭: 여기로 들어가기)
+force_release = 강제 해제
+game_list = 게임 목록
+host = 호스팅
+host_role_text = 호스트: {text}
+host_says = 세션: {text}
+idle_mark = \s (대기 중)
+in_session = 세션 중: {map}
+in_step = 세션과 동기화됨: {map}
+joined_notice = 이 게임은 맵 에디터 세션입니다: F2로 에디터를 엽니다(/edit로 호스트에게 편집 권한을 요청).
+joining = 세션에 참가하는 중...
+jump_in = 들어가기
+jump_in_help = 내 캐릭터를 게임 속 이 플레이어 옆에 넣고 플레이합니다(F2로 돌아옴).
+jump_in_here = 여기로 들어가기
+jump_in_tip = 내 캐릭터를 게임 속 이 플레이어 옆에 넣고 플레이합니다(F2로 돌아옴)
+jumping_in = {name} 옆으로 들어가는 중
+let_edit = 편집 허용
+let_go[other] = 항목 {n}개 해제됨: 다른 사람이 편집 중
+live_view = 실시간 보기
+locks = 잠금
+log = 세션 로그
+map_name = 세션 맵 이름
+map_name_tip = 세션이 게시하는 맵으로, 내 maps 폴더에 있습니다. 원본 맵은 이 이름으로 복사됩니다.
+map_version = 맵: {map}   버전 {version}
+mode_arena = 아레나
+mode_ctf = 깃발 뺏기
+mode_elimination = 섬멸전
+mode_flagball = 플래그볼
+mode_kotr = 왕국의 왕
+more_requests = (+{n}개 더: 세션 패널)
+n_more = {n}개 더
+name_clash = 이 이름의 맵이 있습니다: 호스팅하면 교체됩니다.
+new_blank_map = 새 빈 맵
+no_floor = 바닥 없음
+no_map_chosen = 시작할 맵을 고르지 않았습니다.
+no_map_in = {folder}에 맵 {map}이(가) 없습니다
+no_map_in_either = {folder}에도 {game_folder}에도 맵 {map}이(가) 없습니다
+no_maps = 맵을 찾지 못했습니다.
+no_match = 일치하는 맵이 없습니다.
+not_hosted = 편집 세션이 호스팅되지 않았습니다: {error}
+only_editors_reload = 편집자만 세션의 스크립트를 다시 불러올 수 있습니다
+only_host_publishes = 세션의 호스트만 게시할 수 있습니다
+only_me = 나만
+others_approve = 내가 승인한 다른 사람
+password = 게임 비밀번호
+password_tip = 참가하는 모두에게 묻습니다(원본 클라이언트는 게임 자체의 입력창). 비우면 없음.
+people = 사람
+play_test_mode = 테스트 플레이 모드
+play_test_mode_tip = 테스트 플레이 라운드를 실행할 모드(맵이 허용해야 함).
+player_limit = 플레이어 수 제한
+players_can_die = 플레이어 사망 가능
+players_can_die_state = 플레이어 사망 가능
+players_cant_die = 플레이어 사망 불가
+playing_from = {where}에서 세션 플레이 중
+problem = 세션 문제: {text}
+publish_heading = 게시
+publish_map = 게시(맵 변경)
+publish_objects = 오브젝트만
+publish_objects_tip = 맵 변경 없이 작업 중인 오브젝트를 나중에 참가하는 플레이어를 위해 기록합니다(게임에는 이미 있음).
+published = 버전 {version} 게시됨: 모두의 맵이 바뀝니다
+published_auto = 나중에 참가하는 플레이어를 위해 오브젝트 게시됨(자동)
+publishing = 게시 중: 모두의 맵이 바뀝니다(원본 클라이언트는 다운로드함)
+reason_hint = 이유(선택)
+refused = 호스트가 거부함: {why}
+renamed_copy = {name}은(는) 원래 이름으로 게시할 수 없습니다({why}): 세션이 새 이름으로 복사합니다.
+request_edit = 편집 요청
+revoke = 취소
+round_heading = 테스트 플레이 라운드
+round_mode = 모드
+round_running = 테스트 플레이 라운드 진행 중: 편집은 대기합니다
+sandbox_cant_die = 샌드박스: 플레이어 사망 불가
+script = 스크립트
+script_status = 스크립트: {summary}
+search_maps = 맵 검색
+settings = 설정
+setup_map = 맵
+setup_title = 맵 에디터 세션 호스팅
+show_live_players = 에디터에 실시간 플레이어 표시
+start_round = 테스트 플레이 시작
+start_round_tip = 대기 중인 것을 게시한 뒤 모두에게 맵의 실제 모드를 시작합니다. 끝날 때까지 편집은 대기합니다.
+stock_copied = \s  (원본: 새 이름으로 복사됨)
+stock_mark = \s [원본]
+stock_name = {name}은(는) 게임에 포함된 맵입니다: 새 이름을 고르세요
+stop_following = 따라가기 중지
+stopped_following = {name} 따라가기를 멈췄습니다
+thats_you = 본인입니다
+the_game = 게임
+undone = 실행 취소됨(다른 사람의 편집이 먼저 도착함): {why}
+unfollow = 따라가기 해제
+who_may_edit = 편집 가능한 사람
+who_may_edit_tip = NoX Core 플레이어가 편집을 요청하면 한 명씩 승인합니다(한 번만, 또는 그 플레이어는 항상).
+writes = {name}\\{name}.map을 씁니다
+you_editor = 나: {name}(편집자)
+you_host = 나: {name}(호스트)
+you_viewer = 나: {name}(관전자: 편집 요청 가능)
+
+[editor.session.activity]
+editing = 편집 중
+idle = 대기 중
+playing = 플레이 중
+
+[editor.session.role]
+editor = 편집자
+host = 호스트
+player = 플레이어
+viewer = 관전자
+
+[editor.settings]
+autosave = 자동 저장(분)
+autosave_help = 설정 폴더에 복구 사본을 만듭니다(파일 > 자동 저장 열기). 0이면 꺼집니다.
+floating = 떠 있는 패널 허용
+floating_help = 패널의 탭이나 제목 표시줄을 창 밖으로 드래그하면 별도 창이 되어 다른 모니터로 옮길 수 있습니다. 떠 있는 패널은 레이아웃과 함께 위치가 유지됩니다. 맵 패널은 주 창에 남습니다. 끄면 패널이 주 창 안에 머뭅니다.
+floating_unsupported = (이 시스템에서는 불가: 예를 들어 Wayland는 창 위치를 지정할 수 없음)
+folder = 설정: {folder}
+noxcore_script = NoX Core 전용 스크립트 기능 허용(오브젝트 변수)
+noxcore_script_help = 스크립트에서 오브젝트 변수(int object.hp;)를 선언하고 쓸 수 있게 합니다. 이를 쓰는 맵은 원작 게임을 충돌시키며 NoX Core 서버가 필요합니다. 끄면 컴파일러가 거부하고, 스크립트에 이미 이를 쓰는 맵은 읽기 전용으로 표시됩니다.
+noxcore_script_note = 이를 쓰는 맵은 원작 게임을 충돌시키며 NoX Core 서버가 필요합니다.
+scripting = 스크립트
+theme = 테마##settings
+theme_help = 밝게, 중간(NoX Core의 돌 회색과 금색), 어둡게(거의 검정에 파란 강조색). 메뉴 표시줄 오른쪽 끝에도 있습니다.
+ui_scale = 인터페이스 배율
+ui_scale_help = 디스플레이 자체 배율 위에 추가로 적용됩니다.
+
+[editor.status]
+autosave_failed = 자동 저장 실패: {error}
+autosaved = 복구 사본을 자동 저장했습니다
+cant_draw = 맵을 그릴 수 없습니다: {error}
+cant_redo = 다시 실행할 수 없음: {why}
+cant_redo_held = 다시 실행할 수 없음: {who} 님이 {element}을(를) 편집 중
+cant_undo = 실행 취소할 수 없음: {why}
+cant_undo_held = 실행 취소할 수 없음: {who} 님이 {element}을(를) 편집 중
+copied_area = 영역 복사함: 벽 {walls}개, 타일 {tiles}개, 오브젝트 {objects}개, 웨이포인트 {waypoints}개
+copied_area_skipped = ({n}개 건너뜀: 다른 사람이 편집 중)
+copied_extents = extent 복사함: {list}
+copied_items[other] = 항목 {n}개 복사함
+copied_text = {text} 복사함
+copied_waypoints = 웨이포인트 ID 복사함: {list}
+copy_area = (영역 복사)
+copy_area_armed = 영역 복사: 맵에서 상자를 드래그하세요(Escape는 취소)
+copy_area_cancelled = 영역 복사 취소됨
+copy_area_empty = 영역 복사: 체크한 레이어의 항목이 없음
+cut_items[other] = 항목 {n}개 잘라냄
+drag_cancelled = 드래그 취소됨
+edges_unchanged = 경계: 바꿀 것 없음
+editor_n = 편집자 {n}
+failed = {action} 실패: {error}
+held_by = {who} 님이 {element}을(를) 편집 중입니다
+held_other = 다른 편집자가 편집 중
+layout_loaded = 레이아웃 {name}
+layout_saved = 레이아웃을 {name}(으)로 저장했습니다
+layout_unreadable = 레이아웃 {name}을(를) 읽을 수 없습니다
+new_map = 새 맵
+new_map_floor = 새 맵 시작({n} x {n}칸 바닥)
+new_map_no_floor = 새 맵 시작(바닥 없음)
+no_autosave = 복구할 자동 저장이 없습니다
+no_unsaved = 저장하지 않은 변경 없음
+nothing_to_copy = 복사할 선택 항목이 없습니다
+nothing_to_duplicate = 복제할 선택 항목이 없습니다
+nothing_to_paste = 붙여넣을 것이 없습니다
+nothing_to_redo = {action}에서 더 다시 실행할 것이 없음: {note}
+nothing_to_show = {where}: 맵에 표시할 것이 없습니다
+nothing_to_undo = {action}에서 더 실행 취소할 것이 없음: {note}
+open_failed = 열기 실패: {error}
+opened = {path} 열림
+opened_rename = {path} 열림(이름이 게임의 8자 제한에 맞지 않음: 저장할 때 새 이름을 물음)
+opened_stock = {path} 열림(원본 맵: 저장할 때 새 이름을 물음)
+pick_cancelled = 고르기 취소됨
+pick_nothing = 그곳에 그런 종류가 없습니다: {prompt}
+pick_prompt = {prompt}(우클릭이나 Escape는 취소)
+recovered = {path} 복구함: 저장할 때 이름을 물음
+redid = {action} 다시 실행함
+redid_note = {action} 다시 실행함({note})
+redo_failed = 다시 실행 실패: {error}
+refused = {action} 거부됨: {why}
+refused_held = {action} 거부됨: {who} 님이 {element}을(를) 편집 중
+save_cleanup = {path}에 저장했습니다. 남은 임시 저장 파일은 {folder}에 있습니다.
+save_failed = 저장 실패
+saved = {path} 저장함
+sending = ({n}개 보내는 중)
+session = 세션 {name}
+session_map = 세션에서는 맵이 세션의 것입니다(다른 맵을 열려면 게임을 나가세요)
+showing_published = 게시된 맵 표시 중(G: 작업 사본)
+showing_working = 작업 사본 표시 중(G: 게시된 맵)
+sidecar_ignored = 사이드카 무시됨: {error}
+skipped[other] = 항목 {n}개 건너뜀: 다른 사람이 편집 중
+the_host = 호스트
+tile_cell = 타일 {x},{y}
+took_over = {element} 넘겨받음
+took_over_from = {who} 님에게서 {element} 넘겨받음
+under_breakable = 파괴 가능
+under_edges = 경계:
+under_floor = 바닥 {name} 변형 {variant}
+under_links = 연결 {n}개
+under_off = (꺼짐)
+under_secret = 비밀
+under_wall = 벽 {material} 방향 {direction} 변형 {variant}
+under_waypoint = 웨이포인트 {id}
+under_window = 창문
+undid = {action} 실행 취소함
+undid_note = {action} 실행 취소함({note})
+undo_failed = 실행 취소 실패: {error}
+unsaved = 저장하지 않은 변경 사항
+validating = 검사 중...
+wall_cell = 벽 {x},{y}
+
+[editor.summary]
+action = 행동
+aggression = 공격성
+amount = 양
+beam = 광선
+beam_value = {position} rad, 속도 {speed}
+direction = 방향
+durability = 내구도
+facing = 방향
+facing_value = {n}도(Q / E로 회전)
+folder = 폴더
+health = 체력
+intensity = 밝기
+intensity_value = {intensity}, 색상 {r} {g} {b}
+kinds = 종류
+links_to = 연결 대상
+lock = 잠금
+lock_gold = 금
+lock_mechanism = 장치
+lock_none = 없음
+lock_ruby = 루비
+lock_sapphire = 사파이어
+lock_silver = 은
+mana = 마나
+map = 맵
+modifiers = 수식어
+pressed = 눌림
+radius = 반경
+shop = 상점
+shop_items = 아이템 {n}개
+sight = 시야
+size = 크기
+spells = 주문
+spells_type = (타입의 것)
+templates = 템플릿
+text = 텍스트
+type = 타입
+voice = 목소리
+xfer = Xfer
+
+[editor.theme]
+dark = 어둡게
+light = 밝게
+medium = 중간
+
+[editor.title]
+copy = {name}(사본)
+map = {name} - NoX Core 맵 에디터
+session = [편집] {name}(세션) - NoX Core 맵 에디터
+untitled = 제목 없음
+
+[editor.tool]
+edge = 경계
+floor = 바닥
+object = 오브젝트
+polygon = 폴리곤
+select = 선택
+wall = 벽
+waypoint = 웨이포인트
+
+[editor.toolbar]
+box = 상자
+box45 = 45° 상자
+lasso = 올가미
+new = 새로 만들기
+pick = 선택 대상:
+pick_objects = 오브젝트
+pick_tiles = 타일
+pick_walls = 벽
+pick_waypoints = 웨이포인트
+play_f2 = 플레이(F2)
+play_f2_help = 실행 중인 게임으로 돌아갑니다(에디터는 대기, F2로 돌아옴).
+publish = 게시
+publish_help = 작업 사본을 세션 맵의 새 버전으로 쓰고 맵을 그것으로 바꿉니다(벽, 바닥, 스크립트 바이트코드가 게임에 반영되며, 원본 클라이언트는 다운로드함).
+request_edit = 편집 요청
+request_edit_help = 호스트에게 편집 권한을 요청합니다(또는 게임 채팅에 /edit <이유>를 입력).
+role_editor = 편집자
+role_host = 호스트
+role_viewer = 관전자
+snap = 스냅:
+snap_custom = 사용자 지정
+snap_grid = 격자(23)
+snap_half = 반 격자
+snap_help = 드래그한 오브젝트와 웨이포인트가 놓이는 위치. 벽과 바닥 타일은 항상 칸 단위로 움직입니다.
+validate = 검사
+
+[editor.tools]
+browse_edges_help = 콘텐츠 브라우저의 경계 폴더에서 썸네일을 보며 고릅니다.
+browse_floors_help = 콘텐츠 브라우저의 바닥 폴더에서 썸네일을 보며 고릅니다.
+browse_walls_help = 콘텐츠 브라우저의 벽 폴더에서 썸네일을 보며 고릅니다.
+edge_item = {name}  (모양 {n}개)
+edge_rules_button = 경계 규칙...
+edge_rules_help = 어느 바닥이 어느 바닥 위에 어떤 경계로 겹치는지(기본값은 원본 맵에서 가져옴).
+filter_hint = 필터
+floor_item = {name}  ({cols}x{rows})
+floor_item_animated = {name}  ({cols}x{rows}, 애니메이션)
+none = (없음)
+
+[editor.tools.edges]
+add = 추가
+add_help = 타일을 클릭하세요: 아래의 경계가 그 타일의 경계 맨 위에 놓입니다.
+auto = 자동
+auto_help = 클릭하거나 드래그하세요: 타일에 자동 경계를 다시 적용합니다(바닥 도구의 경계 옵션 사용).
+custom_count = 직접 편집한 타일 {n}개
+direction = 방향(모양 {n}개, {rows}x{cols}):
+floor = 섞이는 바닥:
+forget = 표시 지우기
+heading = 경계
+mark_custom = 직접 편집한 타일 표시
+mark_custom_help = 경계를 직접 바꾼 타일은 브러시의 자동 경계가 건드리지 않습니다(맵의 .nxe에 보관).
+mouse_hint = 우클릭은 마지막 경계 제거(Shift: 세트 전체), Alt+클릭은 하나 가져오기.
+remove = 제거
+remove_help = 타일을 클릭하세요: 마지막 경계가 제거됩니다(Shift: 아래 세트의 모든 경계).
+set = 경계 세트:
+whole_tile = \s(타일 전체 이미지: 자동 경계에는 쓰이지 않음)
+
+[editor.tools.eyedropper]
+edge = 스포이트: {name} 방향 {direction}
+floor_variant = 스포이트: {name} 변형 {variant}
+no_edge = 스포이트: 그곳에 경계 없음
+no_floor = 스포이트: 그곳에 바닥 없음
+no_wall = 스포이트: 그곳에 벽 없음
+picked = 스포이트: {name}
+wall_full = 스포이트: {name}(방향, 변형, 종류 포함)
+wrong_tool = 스포이트는 벽, 바닥, 경계 도구에서 동작합니다
+
+[editor.tools.facing]
+0 = 0  SW-NE
+1 = 1  NW-SE
+10 = 10 모서리 NW SW
+11 = 11 창문 SW-NE
+12 = 12 창문 NW-SE
+2 = 2  십자
+3 = 3  T (NW NE SW)
+4 = 4  T (NW NE SE)
+5 = 5  T (NE SE SW)
+6 = 6  T (NW SW SE)
+7 = 7  모서리 NW NE
+8 = 8  모서리 NE SE
+9 = 9  모서리 SE SW
+
+[editor.tools.floor]
+add_hole_trim = 구멍 가장자리 추가
+aligned = 정렬
+aligned_help = 텍스처 블록을 대각선을 따라 타일링하며, 맵에 있는 같은 바닥 타일과 맞춥니다(원본 맵처럼).
+auto_edge = 자동 경계
+auto_edge_help = 끄면: 경계를 건드리지 않고 타일을 놓거나 제거합니다(예전 에디터의 Place/Remove).
+cover = 바닥으로 덮기(겹침으로 표시):
+diamond = 마름모
+diamond_help = 마름모: 바닥의 대각선을 따라 N x N 타일(예전 에디터의 브러시).
+edges_only = 경계만
+edges_only_help = 브러시 아래의 경계만 다시 계산하고 바닥은 그대로 둡니다.
+erase = 지우기
+erase_help = 타일을 제거합니다(원본 맵의 빈 공간처럼 검은 구멍).
+exclude = 제외할 바닥(그 타일은 경계 유지):
+fill = 채우기
+fill_help = 클릭한 타일의 바닥(또는 구멍) 영역을 벽으로 둘러싸인 범위까지 채웁니다.
+fixed = 고정
+hardness_format = 경도 %.2f
+hardness_help = 1: 또렷한 모양. 낮을수록: 부드러운 가장자리가 되며 노이즈로 들쭉날쭉해집니다.
+heading = 바닥 브러시
+hole_trim = 구멍 옆 가장자리:
+laps_back = 칠한 것 위로 {b}이(가) 겹칩니다
+laps_over = {a}이(가) {b} 위로 겹칩니다
+mouse_hint = 우클릭은 브러시 아래 타일 지우기, Alt+클릭은 바닥 가져오기(Shift: 변형까지). [와 ]로 브러시 크기 조절.
+no_hole_trim = 구멍 가장자리 없음
+no_lap = {a}와(과) {b}은(는) 겹치지 않습니다
+noise_format = 노이즈 %.2f
+noise_help = 부드러운 가장자리가 들쭉날쭉한 정도(획마다 시드: 같은 획은 같게 칠함).
+on_top = 칠한 바닥을 위로
+on_top_help = 이 획의 바닥이 우선순위와 상관없이 이웃 위로 겹칩니다(예전 브러시의 규칙).
+only = 이 바닥만 겹침(다른 경계는 유지):
+paint = 칠하기
+paint_help = 바닥을 칠합니다. 주변 경계가 따라 바뀝니다(자동 경계).
+random = 무작위
+replace = 교체
+replace_help = 고른 바닥의 타일 위에만 칠합니다.
+replacing = 교체 대상:
+round = 원형
+shape = 모양
+size_format = 크기 %d타일
+smooth = 다듬기
+smooth_help = 각 타일이 주변 3 x 3 칸에서 가장 많은 바닥을 따릅니다: 얼룩이 사라집니다.
+square = 사각형
+variants = 변형
+wall_block = 벽 차단
+wall_block_help = 벽이 서 있는 경계선을 넘어 겹치지 않습니다.
+
+[editor.tools.op]
+add_edge = {name} 경계 추가
+make_breakable = 파괴 가능하게
+make_secret = 비밀 벽으로
+make_window = 창문으로
+no_window = 창문 아님
+not_breakable = 파괴 불가
+not_secret = 비밀 벽 아님
+remove_edge = 경계 제거
+remove_edges = {name} 경계 제거
+secret_flags = 비밀 벽 플래그
+secret_opening = 비밀 벽 열림 정도
+secret_state = 비밀 벽 상태
+secret_timer = 비밀 벽 타이머
+secret_wait = 비밀 벽 대기
+wall_facing = 벽 방향
+wall_group = 벽 미니맵 그룹
+wall_group_polygons = 폴리곤에서 벽 미니맵 그룹
+wall_material = 벽 재질 {name}
+wall_outline = 벽 윤곽(벽 {n}개)
+wall_variant = 벽 변형
+
+[editor.tools.props]
+cell = 칸
+from_polygons = 폴리곤에서
+from_polygons_help = 각 벽을 둘러싼 폴리곤이 그룹을 정합니다(게임 저장과 같음), 없으면 100.
+n_walls = 벽 {n}개
+variant = 변형
+wall = 벽
+
+[editor.tools.rules]
+about = 이 목록에서 위에 있는 바닥이 아래 바닥 위로 겹칩니다. 기본값은 원본 맵에서 가져옵니다(어느 바닥이 어느 바닥 위로 겹치는지, 각 쌍에서 가장 많이 쓰인 경계). 변경 사항은 맵의 .nxe에 저장됩니다.
+add_floor = 목록에 없는 바닥 추가(맨 아래에):
+blend = 경계로 섞기
+down = 아래로
+floor_lapping = 바닥 겹침:
+never = 겹치지 않음
+never_short = 안 겹침
+now_laps = 현재: 겹침, {edge}
+now_no_lap = 현재: 안 겹침, {edge}
+over_floor = 아래 바닥:
+overrides = 쌍별 예외
+priority = 우선순위(높은 것부터)
+reset = 원본 규칙으로 초기화
+seed = 측면 시드
+seed_help = 측면 변형을 고르는 시드(같은 시드: 같은 경계).
+set_override = 예외 설정
+top = 맨 위로
+trim = 경계로 다듬기
+up = 위로
+
+[editor.tools.secret]
+advanced = 고급
+heading = 비밀 벽
+how_far = 열린 정도
+moves = 스스로 움직임
+moves_help = 대기 시간이 지나면 다시 닫힙니다(또는 다음 플래그와 함께라면 다시 열림).
+scripted = 스크립트용
+scripted_help = 스크립트용으로 표시(엔진 효과 없음).
+seen_by = 본 사람
+seen_by_help = 열린 것을 본 플레이어(플레이어당 비트 하나). 열린 채로 시작하는 벽은 0xFFFFFFFF.
+state = 상태
+state0 = 0(예전 맵: 플래그 8 기준)
+state1 = 1 닫힘
+state2 = 2 닫히는 중
+state3 = 3 열림
+state4 = 4 열리는 중
+state_help = 시작 상태: 닫힘 또는 열림(원본 맵이 열린 벽을 저장하는 방식처럼, 완전히 열리고 모두가 본 상태).
+timer = 타이머로 열림
+timer_frames = 타이머(프레임)
+timer_help = '스스로 움직임'과 함께: 닫혀 있으면 타이머가 엽니다. 또한: 상태가 없는 예전 맵의 벽은 열린 채로 시작합니다.
+timer_tool_help = '스스로 움직임'과 함께: 열려 있을 때 닫는 대신, 닫혀 있을 때 타이머가 엽니다.
+touched = 닿으면 열림
+touched_help = 플레이어나 몬스터가 걸어 들어가면 열립니다(경로도 이곳을 지나감).
+wait = 대기(초)
+
+[editor.tools.shape]
+e_point = E 꼭짓점
+n_point = N 꼭짓점
+ne_nw = NE+NW
+ne_se = NE+SE
+ne_side = NE 변
+nw_side = NW 변
+s_point = S 꼭짓점
+se_side = SE 변
+se_sw = SE+SW
+sw_nw = SW+NW
+sw_side = SW 변
+w_point = W 꼭짓점
+
+[editor.tools.status]
+edge_there = 그 경계는 이미 타일에 있습니다
+layer_locked = 그 레이어는 잠겨 있습니다(레이어 패널)
+no_direction = {name}에는 방향 {n}이(가) 없습니다
+no_tile = 그곳에는 경계를 놓을 타일이 없습니다
+not_yet = 이 도구는 P2d에서 제공됩니다(선택은 1)
+objects_not_drawn = 오브젝트를 그릴 수 없습니다: {error}
+outline_open = 윤곽: 구멍이나 벽으로 둘러싸인 바닥 영역 안을 클릭하세요(열린 맵에는 윤곽이 없음)
+variant_cancelled = 벽 변형 취소됨
+walls_error = 벽: {error}
+
+[editor.tools.wall]
+auto_facing = 자동 방향
+auto_facing_help = 그리기, 직선, 사각형, 윤곽으로 만든 벽은 이웃에 맞는 모양이 되고, 이웃도 이어지도록 방향이 다시 맞춰집니다.
+auto_variation = 자동 변형
+auto_variation_help = 직선 벽은 범위 안에서 변형을 고르고(획마다 시드), 모서리와 교차점은 0을 씁니다.
+breakable = 파괴 가능
+draw = 그리기
+draw_help = 드래그해서 벽을 그립니다. 각 벽은 이웃에 맞춰 방향이 정해집니다(자동 방향). Shift: 스마트 그리기.
+edges = 벽에서 바닥 경계 다시 계산
+edges_help = 벽을 놓거나 제거하면 그 벽에 닿은 바닥 타일의 자동 경계를 다시 계산합니다(벽 차단: 벽을 넘어 겹치는 경계 없음). 직접 편집한 타일은 유지됩니다.
+erase = 지우기
+erase_help = 드래그해서 벽을 제거합니다. 이웃의 방향이 다시 맞춰집니다.
+facing = 방향
+facing_now = 방향 {facing}
+facing_now_lone = 방향 {facing}(홀로 선 벽)
+group = 미니맵 그룹
+group_auto = 폴리곤에서 미니맵 그룹
+group_auto_help = 벽을 둘러싼 폴리곤이 미니맵 그룹을 정합니다(게임 저장과 같음), 없으면 100.
+heading = 벽
+kind = 종류
+line = 직선
+line_help = 드래그해서 곧은 벽 줄을 그립니다(대각선을 따라).
+material = 재질
+mouse_hint = 우클릭은 벽 제거, Alt+클릭은 가져오기(Shift: 모든 속성).
+outline = 윤곽
+outline_help = 바닥 영역 안을 클릭하세요: 그 가장자리를 벽으로 두릅니다(페인트 통).
+place = 배치
+place_help = 클릭해서 아래에서 고른 방향 그대로 벽 하나를 놓습니다. 이웃은 건드리지 않습니다.
+placing = 배치
+properties = 속성
+properties_help = 벽을 클릭하면 속성에서 편집합니다(Shift는 추가). Alt+클릭은 모든 모드에서 스포이트입니다.
+rect = 45° 사각형
+rect_help = 변이 대각선을 따르는 사각형을 드래그합니다.
+reface = 지울 때 이웃 방향 다시 맞추기
+reface_help = 제거한 벽의 이웃이 여전히 이어진 것에 맞는 모양이 됩니다(예전 에디터는 그대로 두었음).
+replace = 기존 벽 교체
+secret = 비밀
+smart_draw = 스마트 그리기
+smart_draw_help = 이번 획의 벽만 이웃으로 칩니다: 이미 있던 벽은 모양에 영향을 주지도, 바뀌지도 않습니다(Shift를 누르고 있어도 됨).
+starts_open = 열린 채 시작
+use_it = 사용
+use_it_help = 재질의 thing.bin 변형 수: 벽 주문의 직선 벽은 x mod 이 값을 씁니다.
+variant_from = %d부터
+variant_to = %d까지
+variants = 이 방향의 변형 {n}개, 게임 자체 범위 {game}
+variation = 변형
+window = 창문
+window_help = 시야가 통과합니다. 직선 벽(방향 0 또는 1)은 창문 그림을 그리고, 나머지는 평범하게 보입니다.
+
+[editor.undo_note]
+left[other] = {n}개는 그대로 둠: {list}
+more = {list} 외 {n}개
+skip = {what}({why})
+skip_by = {what}({who} 님에 의해 {why})
+
+[editor.undo_skip]
+changed = 이후 변경됨
+deleted = 이후 삭제됨
+extent_taken = 그 extent를 이제 다른 오브젝트가 씀
+in_group = 이후 그룹 {name}에 들어감
+items_added = 이후 아이템이 들어감
+link_target_deleted = 연결된 웨이포인트가 이후 삭제됨
+linked = 이후 웨이포인트 {id}이(가) 연결됨
+made_again = 이후 다시 만들어짐
+moved = 이후 이동됨
+owner_deleted = 소유자가 이후 삭제됨
+
+[editor.validate]
+cant_write = 쓸 수 없음: {error}
+debug_key = 키가 79바이트보다 깁니다
+debug_value = 값이 255바이트보다 깁니다
+edge = 경계 {n}이(가) thing.bin에 없습니다
+edge_direction_images = 경계 방향 {n}이(가) {name}의 이미지 {images}개를 넘습니다(게임이 그 너머를 읽음)
+edge_direction_shapes = 경계 방향 {n}이(가) {name}의 모양 {shapes}개를 넘습니다(다른 프레임의 이미지를 그림)
+edge_floor = 경계 바닥 {n}이(가) thing.bin에 없습니다
+empty_floor_records = 타일이 없는 바닥 레코드 {n}개. 게임은 건너뜁니다. 쌍을 편집할 때까지 저장된 그대로 유지합니다
+exit_map_name = 맵 이름이 게임의 79바이트보다 깁니다(출구의 지점을 덮어씀: OB-207)
+extent_shared = 오브젝트 {n}개가 이 값을 공유합니다(연결과 그룹은 extent로 가리킴)
+generator_item = {type}(생성하는 몬스터)이(가) 타입 ID {id}의 아이템을 지니지만, 그런 타입이 없습니다
+glyph_spells = 글리프 주문이 5개를 넘음: 게임의 글리프는 5개를 담으며 나머지는 데이터를 덮어씁니다(OB-024)
+group_empty = 비어 있는 그룹의 그룹: 게임의 for-each가 여기서 충돌합니다
+group_member_extent = 구성원 extent {n}은(는) 오브젝트가 아닙니다
+group_member_group = 구성원 그룹 ID {id}은(는) 그룹이 아닙니다
+group_member_wall = 구성원 벽 {x},{y}에 벽이 없습니다
+group_member_waypoint = 구성원 {n}은(는) 웨이포인트가 아닙니다
+group_name_long = 이름이 75바이트보다 깁니다
+group_name_unterminated = 이름이 NUL 없이 저장됨(예전 에디터의 그룹): 게임은 버퍼에서 그 뒤에 오는 것까지 읽습니다. 그룹 이름을 바꾸면 올바르게 저장됩니다
+group_same_id = ID {id}을(를) 다른 그룹도 씁니다: 스크립트는 그중 하나만 찾습니다
+list_no_wall = {x},{y}의 항목에 벽이 없습니다
+map_name_ascii = 맵 이름에는 공백 없는 출력 가능한 ASCII 문자만 씁니다
+map_name_chars = 맵 이름에는 \\ / : * ? " < > |를 쓸 수 없습니다
+map_name_device = {name}은(는) Windows가 장치용으로 예약한 이름입니다
+map_name_dot = 맵 이름은 '.'으로 시작하거나 끝날 수 없습니다
+map_name_empty = 맵에는 이름이 필요합니다
+map_name_long = 맵 이름은 게임과 같이 최대 8자입니다: 더 긴 이름은 게임의 맵 목록에서 잘려 맵을 찾지 못합니다
+map_name_solo = wiz, war, con 뒤에 숫자가 오면 솔로 맵 이름이 됩니다: 게임의 맵 목록에서 빠집니다
+map_name_stock = {name}은(는) 게임에 포함된 맵입니다: 편집 내용은 새 이름으로 저장하세요
+no_player_start = PlayerStart 없음: 아무도 참가할 수 없습니다
+object_header_version = 헤더 버전 {n}
+object_owner_gone = 인벤토리 소유자가 없습니다
+object_script_name = 스크립트 이름이 255바이트보다 깁니다
+polygon_corner = 꼭짓점 {id}은(는) 점이 아닙니다
+quest_picture = 퀘스트 소개의 그림이 31바이트보다 깁니다
+quest_title = 퀘스트 소개의 제목이 31바이트보다 깁니다
+script_memory_tricks = NoX Core는 이 맵을 실행하지 않습니다: 스크립트가 원작 게임의 메모리 트릭을 씁니다(내장 함수 {id}을(를) 호출합니다)
+script_object_vars = 이 맵에는 NoX Core 서버가 필요합니다: 스크립트가 원작 게임을 충돌시키는 NoX Core 전용 기능인 오브젝트 변수를 씁니다(OB-210)
+script_unparsed = 게임이 해석할 수 없습니다: {error}
+spawn_mode = 생성 모드가 0입니다: 생성하지 않습니다
+spawn_rate = 생성 속도가 4를 넘음: 게임이 주소를 간격으로 읽어 생성하지 않습니다(OB-206)
+tile_edges = 경계가 255개를 넘습니다
+tile_floor = 바닥 {n}이(가) thing.bin에 없습니다
+tile_pair_differ = 한 타일 쌍에 서로 다른 타일의 바닥 레코드가 두 개 있습니다. 게임은 나중 것을 쓰며(각 타일은 그 타일을 가진 마지막 레코드에서), 에디터도 그렇게 표시합니다. 쌍을 편집하면 하나로 저장됩니다
+tile_pairs_agree = 타일 쌍 {n}개에 한 쌍당 바닥 레코드가 두 개 있습니다(같은 타일: 예전 에디터의 결과물). 게임은 나중 것을 씁니다. 쌍을 편집할 때까지 저장된 그대로 유지합니다
+trigger_size = 크기가 60을 넘거나(서버는 60을 쓰고, 클라이언트는 저장된 대로 그림) 0보다 작습니다
+type_data_differs = 타입 데이터를 다시 읽으면 같지 않습니다
+type_data_error = 타입 데이터: {error}
+version_0 = 버전 0(게임은 1 이상을 읽음)
+version_past = 버전 {v}(게임은 {limit}까지 읽음)
+wall_direction = 방향 {n}에 해당하는 이미지가 {name}에 없습니다
+wall_material = 재질 {n}이(가) thing.bin에 없습니다
+wall_odd = x + y가 홀수: 게임의 벽 조회가 찾지 못합니다
+wall_x_255 = x 255는 벽 목록을 끝냅니다
+waypoint_bit1 = 플래그 비트 1이 설정됨: 게임이 맵 격자에 넣지 않습니다(검색에서 누락)
+waypoint_link_missing = 없는 웨이포인트 {id}(으)로의 연결
+waypoint_links = 연결이 255개를 넘습니다
+waypoint_same_id = 두 웨이포인트가 같은 ID를 씁니다
+
+[editor.view]
+client_noxcore = [NoX Core]
+client_stock = [원본]
+copy_area_hint = 영역 복사: 상자를 드래그하세요(Escape는 취소)
+copy_coords_here = 이곳 좌표 복사
+following = {name} 따라가는 중  (화면 이동이나 Escape로 멈춤)
+held_tip = {who} 님이 편집 중
+observing = (관찰 중)
+paste_here = 여기에 붙여넣기
+pick_hint = {prompt}  (우클릭이나 Escape는 취소)
+play_from_here = 여기서 플레이
+
+[editor.waypoints]
+add_link = 연결 추가...
+add_link_help = 맵에서 웨이포인트를 고르세요. 새 연결은 웨이포인트 도구의 연결 클래스를 받습니다.
+add_link_prompt = 웨이포인트 {id}을(를) 연결할 웨이포인트를 클릭하세요(Shift: 양방향)
+all_disabled = 모든 웨이포인트가 이미 비활성입니다
+all_enabled = 모든 웨이포인트가 이미 활성입니다
+already_linked = 이미 이 플래그로 연결되어 있습니다
+both_ways = 양방향
+both_ways_help = 연결(과 연결 해제)이 양방향으로 적용됩니다: 각 웨이포인트가 서로 연결됩니다.
+both_ways_note = (양방향)
+chain = 연쇄 연결
+chain_help = 각각을 ID 순서대로 다음 것에 연결합니다(도구의 양방향이 켜져 있으면 양방향), 도구의 연결 클래스를 씁니다.
+clear_flag2 = 0x2 해제
+col_classes = 클래스
+col_id = ID
+col_links = 연결
+col_name = 이름
+col_on = 켬
+col_to = 대상
+connect_hint = 연결: 웨이포인트를 클릭하세요(Shift+클릭은 연결 해제)
+counts = 웨이포인트 {n}개, 활성 {enabled}개, 연결 {links}개
+default_classes = 기본값
+default_classes_help = 0x80: 배회하는 몬스터와 블링크가 쓰는 클래스(모든 원본 연결에 있음).
+delete_listed = 목록 항목 삭제
+delete_listed_help = 목록의 모든 웨이포인트와 그것으로의 연결을 삭제합니다(실행 취소 가능).
+disable_all = 모두 비활성화
+disable_listed_help = 목록의 모든 웨이포인트를 끕니다.
+enable_all = 모두 활성화
+enable_all_help = 모든 웨이포인트를 켭니다.
+enable_listed_help = 목록의 모든 웨이포인트를 켭니다(검색이 없으면 모든 웨이포인트). 예전 에디터의 같은 이름 버튼은 모두 삭제했습니다.
+enabled = 활성
+enabled_help = 생물, 이동 장치, 스크립트의 웨이포인트 검색은 활성 웨이포인트만 씁니다.
+flag2_warning = 플래그 0x2는 게임의 실행 중 표시입니다: 저장되어 있으면 웨이포인트가 검색에서 빠집니다.
+flags_all = 플래그(전체에)
+go_to = 이동
+go_to_help = 연결된 웨이포인트를 선택하고 표시합니다.
+incoming_help = 웨이포인트 {id}에서 오는 연결(클래스 {classes}): 클릭하면 그곳으로 이동합니다.
+link_classes = 이 연결의 경로 클래스
+link_classes_help = 연결의 경로 클래스: 클릭해서 바꿉니다.
+linked_from = 연결된 곳:
+links = 연결
+links_from = 웨이포인트 {id}에서 연결을 시작합니다.
+links_from_these = 이 웨이포인트들에서 나가는 연결 {n}개
+links_n = 연결({n})
+links_start = 웨이포인트 {id}에서 연결을 시작합니다: 다음 것을 클릭하세요
+mode_connect = 연결
+mode_connect_help = 웨이포인트를 클릭하세요: 선택된 것이 클릭한 것에 연결되고, 클릭한 것이 선택되어 연쇄적으로 이어집니다. Shift+클릭은 선택된 것에서 클릭한 것으로의 연결을 제거합니다.
+mode_place = 배치 / 선택
+mode_place_help = 맵의 빈 곳을 클릭하면 웨이포인트를 놓습니다(활성, 비어 있는 가장 낮은 번호). 웨이포인트를 클릭하면 선택하고, 드래그하면 선택 항목을 이동합니다. Shift+클릭은 추가 또는 제거, Ctrl+클릭은 제거합니다.
+n_waypoints = 웨이포인트 {n}개
+name = 이름
+name_help = 스크립트는 이름으로 웨이포인트를 찾습니다(Waypoint("name")). 맵은 이름을 8비트 텍스트로 저장합니다.
+new_link_classes = 새 연결의 클래스
+no_link = {from}에서 {to}(으)로의 연결이 없습니다
+on = 켬
+open_list = 웨이포인트...
+place_linked = 연결하며 배치
+place_linked_help = 놓는 웨이포인트마다 선택된 웨이포인트에서 연결됩니다(클릭할 때마다 경로가 이어짐).
+position = 위치
+remove_link = 제거
+remove_link_help = 이 연결을 제거합니다(한 방향만: 반대 방향 연결이 있으면 남음).
+right_deletes = 우클릭으로 삭제
+right_deletes_help = 웨이포인트를 우클릭하면 삭제합니다(그 외에는 우클릭이 맵 메뉴를 엶).
+route_classes = 제공하는 경로 클래스(자신의 연결과 들어오는 연결): {classes}
+route_classes_help = 게임은 각 웨이포인트에 자신의 연결과 그것을 가리키는 연결의 클래스를 줍니다. 검색은 클래스가 원하는 것과 맞는 웨이포인트를 고릅니다(배회하는 몬스터와 블링크는 0x80을 원함).
+row_help = 더블 클릭하면 이동, Ctrl / Shift로 여러 개 선택.
+search_hint = 번호나 이름으로 검색
+select_listed = 목록 항목 선택
+title = 웨이포인트 {id}
+tool_note = 스냅: 도구 모음 설정. Delete는 선택한 웨이포인트(와 그것으로의 연결)를 제거합니다.
+
+[editor.window]
+content_browser = 콘텐츠 브라우저
+edge_rules = 경계 규칙
+editor_settings = 에디터 설정
+function_info = 함수 정보
+game_texts = 게임 텍스트
+groups = 그룹
+history = 기록
+keyboard_shortcuts = 단축키
+layers = 레이어
+map = 맵
+map_info = 맵 정보
+minimap = 미니맵
+mod = MOD
+mod_code = MOD 코드
+mod_files = MOD 파일
+mod_preview = MOD 미리보기
+mod_reference = MOD 참고서
+object_list = 오브젝트 목록
+polygons = 폴리곤
+problems = 문제
+properties = 속성
+quest_pictures = 퀘스트 그림
+script = 스크립트
+script_reference = 스크립트 참고서
+session = 세션
+tool_options = 도구 옵션
+waypoints = 웨이포인트
+
+[game.chat]
+team = 팀
+
+[game.cursor]
+grab = 잡기
+identify = 감정
+pickup = 줍기
+repair = 수리
+shopkeeper = 상인
+talk = 대화
+use = 사용
+
+[game.data]
+hosting_other = 여기서 이미 다른 게임을 호스팅하고 있습니다
+
+[game.edit_session]
+asked_rights = 호스트에게 편집 권한을 요청했습니다.
+
+[game.join]
+couldnt_join = {host}에 참가할 수 없습니다
+couldnt_join_log = {host}에 참가할 수 없습니다(noxcore-log.txt 참고)
+couldnt_join_why = {host}에 참가할 수 없습니다: {why}
+left = {host}에서 나왔습니다
+needs_password = {host}에 참가할 수 없습니다: 비밀번호가 필요합니다
+packs_differ = {host}에 참가할 수 없습니다: 그 서버의 콘텐츠 팩({packs})이 오브젝트 타입을 추가하는데, 내 팩은 다른 타입을 추가합니다. 참가하려면 mods 폴더에 같은 팩을 설치하세요.
+packs_missing = {host}에 참가할 수 없습니다: 그 서버의 콘텐츠 팩({packs})이 오브젝트 타입을 추가합니다. 참가하려면 mods 폴더에 같은 팩을 설치하세요.
+wrong_password = {host}에 참가할 수 없습니다: 비밀번호가 틀렸습니다
+
+[game.leaving]
+notice[other] = 게임을 나가는 중: 서버가 응답하지 않습니다.\n\n확인을 최대 20초까지 기다리는 중...\n\n{n}초 남음
+
+[game.load_failed]
+error_other = {error}\n\n게임 폴더: {folder}\n보통 설치되는 위치에서 Nox를 찾지 못했습니다. GAME.EXE와 thing.bin이 있는 폴더를 --game-dir로 지정하세요(또는 NOX_DATA를 설정하세요).
+error_windows = {error}\n\n게임 폴더: {folder}\nnoxcore.exe(와 그 파일들)를 GAME.EXE와 thing.bin이 있는 Nox 폴더에 넣거나, 그 폴더를 --game-dir로 지정하세요(또는 NOX_DATA를 설정하세요).
+no_game = Nox를 찾지 못했습니다.\n\nnoxcore.exe(와 그 파일들)를 GAME.EXE와 thing.bin이 있는 Nox 폴더에 넣거나, 그 폴더를 --game-dir로 지정하세요(또는 NOX_DATA를 설정하세요).
+title = NoX Core: 불러오기 실패
+
+[game.map_vote]
+drawing = 그리는 중...
+failed = 투표가 무산되었습니다
+next_map = 다음 맵: {map}
+no_votes = 투표 없음: 맵 순환이 계속됩니다
+not_here = 이 컴퓨터에 없음
+time_left = {n}초 남음 - 맵을 클릭하거나 채팅에 번호를 입력하세요
+title_called = 맵 투표: 과반수가 찬성하면 지금 맵이 바뀝니다
+title_next = 다음 맵 투표
+votes[other] = {n}표
+
+[game.pad.button]
+bottom = 아래 버튼
+circle = 원
+cross = 엑스
+dpad_down = 방향 패드 아래
+dpad_left = 방향 패드 왼쪽
+dpad_right = 방향 패드 오른쪽
+dpad_up = 방향 패드 위
+left = 왼쪽 버튼
+right = 오른쪽 버튼
+square = 네모
+top = 위 버튼
+triangle = 세모
+
+[game.pad.prompt]
+cancel = 취소
+move = 이동
+pickup = 줍기
+place = 놓기
+remove = 제거
+talk = 대화
+trade = 거래
+use = 사용
+
+[game.quit_menu]
+vote_map = 맵 투표
+
+[game.save]
+failed = 게임을 저장하지 못했습니다.
+
+[game.screenshot]
+failed = 스크린샷: {path}에 쓸 수 없습니다
+saved = 스크린샷: {path}
+
+[hud.quickbar]
+spell_set = 주문 세트 {n}
+trap_set = 함정 세트 {n}
+
+[input]
+noxcore_section = NoX Core
+replay_keep = 이 게임의 리플레이 보관
+
+[input_mode]
+controller = 컨트롤러
+later = 게임 컨트롤러가 연결되었습니다: 선택하려면 게임 메뉴를 여세요.
+mouse = 마우스와 키보드
+text = 게임 컨트롤러가 연결되었습니다. 무엇으로 플레이하시겠습니까?
+title = 게임 컨트롤러
+
+[item.name]
+book = {book_of} {title}
+lore_scroll = {creature} {lore_scroll}
+order = [{quality} ][{material} ]{item}[ {enchant}][ {enchant2}]
+
+[lobby.browser]
+ping_failed = 핑 {to}: {error}
+udp_error = UDP: {error}
+xwis_closed_early = XWIS: 연결이 일찍 끊겼습니다
+xwis_error = XWIS: {error}
+xwis_games = XWIS: 게임 {n}개
+xwis_logging_in = XWIS: {nick}(으)로 로그인 중
+xwis_timed_out = XWIS: 시간 초과
+
+[lobby.login]
+go_tip = XWIS에 로그인합니다(새 이름이면 이 비밀번호로 새 계정이 만들어짐)
+help = XWIS 계정으로 로그인하세요. 새 이름은 입력한 비밀번호로 계정이 됩니다. xwis.net에 등록한 이름이라면 xwis.net/ga의 게임 비밀번호를 쓰세요. 로그인 건너뛰기를 누르면 이름 없이 플레이합니다(호스팅한 게임은 자동 생성된 이름으로 표시됨).
+skip = 로그인 건너뛰기
+skip_tip = 로그인 이름 없이 게임 목록으로 갑니다(호스팅한 게임은 XWIS에 자동 생성된 이름으로 표시됨)
+
+[lobby.xwis]
+cant_connect = {name}에 접속할 수 없습니다
+cant_connect_why = {name}에 접속할 수 없습니다: {error}
+cant_reach = XWIS에 연결할 수 없습니다({why})
+cant_resolve = {name}의 주소를 찾을 수 없습니다
+chat_unresolved = {name}: 채팅 서버 {chat}을(를) 알려 주었지만 주소를 찾을 수 없습니다
+closed_before_list_end = {name}: 목록이 끝나기 전에 연결을 끊었습니다
+connecting_straight = XWIS: {name}에 직접 접속 중
+failed_all = XWIS: 실패({why}), 더 시도할 곳이 없습니다
+failed_asking = XWIS: 실패({why}), servserv {name}에 문의 중
+gave_chat_server = XWIS: {name}이(가) 채팅 서버 {chat}을(를) 알려 주었습니다
+lost_connection = {name}과(와)의 연결이 끊겼습니다
+no_answer_ms = {name}: {n}ms 동안 응답 없음
+no_answer_s = {name}: {n}초 동안 응답 없음
+no_chat_server = {name}: 채팅 서버를 알려 주지 않았습니다
+no_chat_server_language = {name}: 게임 언어에 맞는 채팅 서버를 알려 주지 않았습니다
+not_open = {name}: {n}초 안에 열리지 않음
+servserv_failed = XWIS: servserv 실패({why}), {name} 사용
+skipped = XWIS: {name} 건너뜀(방금 문의한 주소)
+
+[menus.browser]
+cannot_read_saved = 저장된 서버를 읽을 수 없습니다: {error}
+closed_mark = \s(닫힘)
+col_from = 출처
+col_map = 맵
+col_mode = 모드
+col_name = 이름
+col_ping = 핑
+col_players = 플레이어
+from_list = 목록
+from_saved = 저장됨
+keys_hint = \s    Enter / 더블 클릭: 참가     R: 새로 고침     Esc: 나가기
+list_and = \s및\s
+list_comma = ,\s
+noxcore_only_mark = \s(NoX Core 전용)
+ping_ms = {ms}ms
+place_lan = LAN
+place_server_list = 내 서버 목록
+refresh_to_retry = {status}. 다시 시도하려면 새로 고침하세요.
+searching = 검색 중...
+searching_places = {places} 검색 중...
+server_count = 서버 {n}개
+status_checking = 확인 중...
+status_no_response = 응답 없음
+status_not_found = 주소를 찾을 수 없음
+status_online = 온라인
+title = Nox 게임
+update_needed_mark = \s(업데이트 필요)
+
+[menus.browser.mode]
+arena = 아레나
+chat = 채팅
+coop = 협동
+ctf = 깃발 뺏기
+custom = 사용자 지정
+elimination = 섬멸전
+flagball = 플래그볼
+kotr = 왕국의 왕
+quest = 퀘스트
+
+[menus.characters]
+coop_own = 게임 기본 캠페인
+coop_place = 협동 · {campaign}
+last_played = 최근 플레이: {places}
+only = {place}만
+place_note = {place} · {note}
+show_all = 모두 표시
+
+[menus.common]
+cancel = 취소
+close = 닫기
+wip_suffix = \s- 개발 중
+
+[menus.dialog]
+client_too_old = 이 게임에 참가하기에는 NoX Core 버전이 너무 오래되었습니다.
+
+[menus.host_listing]
+note_lan_only = 이 세션은 LAN의 플레이어만 볼 수 있습니다: {why} 때문에 온라인 목록에 표시되지 않습니다. 온라인 목록에 표시하려면 메인 메뉴로 돌아가 Online > Westwood Online을 선택해 로그인한 뒤 다시 호스팅하세요.
+note_unlisted = 목록에 표시 안 됨: 로컬 세션(주소로 참가).
+note_xwis = 온라인(XWIS)에 {nick}의 게임으로, 그리고 LAN에 표시됩니다. 내 네트워크 밖의 플레이어가 참가하려면 UDP 포트 18590을 이 컴퓨터로 포워딩해야 합니다(UPnP가 자동 설정을 시도함).
+why_no_xwis = 여기서는 XWIS가 꺼져 있기(--no-xwis)
+why_not_logged_in = XWIS에 로그인하지 않았고(Online > Network), XWIS는 호스트의 로그인 이름으로 게임을 표시하기
+
+[menus.main]
+game_modes = 게임 모드
+
+[menus.modes]
+built_in_name = {name}(기본 제공)
+campaign_mark_row = {mode}: {description}
+campaign_own = 게임 기본 캠페인
+campaign_row = 친구들과 함께하는 {campaign}입니다.
+campaign_settings_heading = {name} 설정: {campaign}
+col_description = 설명
+col_levels = 레벨
+col_mode = 모드
+col_players = 플레이어
+col_stock_clients = 원본 클라이언트
+didnt_load_heading = {name}을(를) 불러오지 못했습니다
+didnt_load_row = 불러오지 못함: {why}
+editor_about_hosted = 맵 에디터: 맵, 편집 가능한 사람, 샌드박스는 캐릭터를 고른 뒤 세션 대화 상자에서 정합니다.
+editor_about_local = 맵 에디터: 이 컴퓨터에서 내 맵을 다룹니다. 파일 > 세션 호스팅으로 다른 사람과 함께 편집할 수 있습니다.
+editor_description_hosted = 다른 사람과 함께 맵을 만듭니다.
+editor_description_local = 내 맵을 만들고 편집합니다.
+editor_name = 맵 에디터
+first_options = (처음 {n}개)
+host = 호스팅
+levels_generated = 생성됨
+levels_map_files = 맵 파일
+no = 아니요
+no_settings = {name}: 여기서 고를 설정이 없습니다.
+open_mods_folder = MOD 폴더 열기
+option_off = 끔
+option_on = 켬
+quest_about = 퀘스트: 게임 본연의 퀘스트입니다. 설정은 언제나처럼 게임 안에서 고릅니다.
+quest_description = 스테이지를 하나씩 넘어가는 원작 퀘스트.
+quest_name = 퀘스트
+refresh = 새로 고침
+settings_heading = {name} 설정
+start = 시작
+yes = 예
+
+[menus.replays]
+button = 리플레이
+confirm_delete = 이 리플레이를 삭제할까요? 되돌릴 수 없습니다.
+delete = 삭제
+keep = 보관
+kept_mark = 보관됨
+more_maps[other] = +맵 {n}개
+newer = 더 새로운 NoX Core로 녹화됨
+none = 아직 리플레이가 없습니다: 옵션(더 보기)에서 게임 녹화를 켜세요.
+players[other] = 플레이어 {n}명
+recorded_with = 녹화 버전: {build}
+source_build = 소스 빌드
+title = 리플레이
+unkeep = 보관 해제
+unreadable = 이 버전에서 읽을 수 없는 리플레이
+watch = 보기
+
+[menus.restore]
+button = 백업 복원...
+confirm = 이 사본으로 저장을 바꾸시겠습니까? 지금의 저장은 먼저 사본으로 보관됩니다.
+deleted = 삭제된 캐릭터
+failed = 사본을 복원하지 못했습니다. 저장은 그대로입니다.
+label = 백업 복원
+level = 레벨 {level}
+restore = 복원
+slot = 저장 {slot}
+
+[menus.save_failed]
+body = 저장 폴더에 쓸 수 있는지, 여유 공간이 있는지 확인하세요. 자세한 내용은 로그를 참고하세요.
+title = 저장 실패
+
+[menus.servers]
+add = 추가
+add_remove = 추가/제거
+add_remove_tip = 저장된 서버 주소를 추가하거나 제거합니다
+added = 서버를 추가했습니다.
+address_not_found_refresh = 주소를 찾을 수 없습니다. 다시 시도하려면 새로 고침하세요.
+address_tip = 호스트 이름 또는 IPv4 주소, 선택적으로 :포트(기본값 18590)
+address_too_long = 주소가 너무 깁니다. 호스트 이름이나 IPv4 주소를 붙여 넣으세요(포트는 선택).
+already_saved = 이미 저장되어 있습니다.
+bad_address = 호스트 이름이나 IPv4 주소를 입력하세요. 포트는 선택이며 1-65535입니다.
+confirm_add = 이 서버를 추가할까요?
+confirm_remove = 저장된 주소를 제거할까요?
+dialog_title = 서버 추가/제거
+host_custom = 사용자 지정 호스팅
+info_saved_server = 저장된 서버
+info_server = 서버
+no_saved = 저장된 주소 없음
+read_failed = servers.txt를 읽을 수 없습니다. 닫고 다시 시도하세요.
+remove = 제거
+removed = 저장된 주소를 제거했습니다.
+select_saved = 저장된 주소 선택
+write_failed = servers.txt를 바꿀 수 없습니다. 쓰기 가능한지 확인하고 다시 시도하세요.
+
+[menus.solo]
+campaign_line = 캠페인: {campaign}
+
+[mode_ui]
+hotkey_no_button = {button}은(는) 버튼이 아닙니다
+hotkey_no_key = {key}은(는) 키가 아닙니다
+hotkey_other = 단축키 "{title}"
+hotkey_refused = {mod}: 단축키 "{title}"이(가) 지정되지 않았습니다: {why}. 옵션의 입력 설정에서 키를 지정하세요.
+hotkey_taken = {key}은(는) 이미 {user}에서 사용 중입니다
+hotkey_user_game = 게임
+hotkey_user_macro = 채팅 매크로
+hotkey_user_modifier = 보조 버튼
+hotkey_user_strip = 능력 막대
+
+[modes.coop]
+campaign = 캠페인
+class_conjurer = 소환사
+class_warrior = 전사
+class_wizard = 마법사
+description = 친구들과 함께하는 스토리 캠페인입니다.
+difficulty = 난이도
+difficulty_easy = 쉬움
+difficulty_hard = 어려움
+difficulty_nightmare = 악몽
+difficulty_normal = 보통
+name = 협동 캠페인
+
+[modes.coop.chapter]
+waiting = {of}명 중 {n}명이 챕터 화면을 마치기를 기다리는 중입니다.
+waiting_host = {of}명 중 {n}명이 챕터 화면을 마치기를 기다리는 중 (?skip 입력 시 진행)
+
+[modes.coop.class]
+conjurer = 소환사
+warrior = 전사
+wizard = 마법사
+
+[modes.coop.join]
+class_only = 이 협동 캠페인은 {class} 캐릭터만 참가할 수 있습니다.
+class_refused = 이 협동 캠페인에는 이 직업의 캐릭터로 참가할 수 없습니다.
+
+[modes.delve]
+description = 끝없이 생성되는 레벨을 돌파하세요.
+
+[modes.delve.blessing]
+held = 보유 중: {n}
+subtitle = 남은 탐험 동안 유지될 축복 하나를 고르세요
+title = 제단의 축복
+
+[modes.delve.campfire]
+spell_number = 주문 {n}
+subtitle = 주문 하나를 무료로 강화: 이 모닥불에서 한 번
+title = 모닥불의 온기
+
+[modes.delve.map]
+act = {n}막: {biome}
+act_left = {n}막: {biome} - 왼쪽 관문
+act_right = {n}막: {biome} - 오른쪽 관문
+biome_freezing = {biome} (혹한: 둔화)
+biome_scorching = {biome} (작열: 화상)
+button = 맵
+left_gate = 왼쪽 관문 - {n}막
+record = 기록: 깊이 {depth}
+record_beaten = 기록: 깊이 {depth} - 경신!
+right_gate = 오른쪽 관문 - {n}막
+title = Delve - 깊이 {depth}
+
+[modes.delve.mystery]
+champion = 챔피언
+obelisk = 오벨리스크
+purse = 돈주머니
+shrine = 성소
+skirmish = 교전
+stash = 은닉처
+
+[modes.delve.objective]
+done = 보너스 달성: {objective}
+lost = 보너스 실패: {objective}
+open = 보너스: {objective}
+
+[modes.delve.records]
+button = 순위
+class_conjurer = 소환사
+class_multiclass = MultiClass
+class_warrior = 전사
+class_wizard = 마법사
+full_leaderboard = 전체 순위표는 noxhub.net에서
+member = {name} ({class})
+row = {rank}.  깊이 {depth}  ({act}막)
+title = 가장 깊은 탐험
+
+[modes.delve.room]
+blessing = 축복
+campfire = 모닥불
+elite = 정예
+fight = 전투
+guardian = 수호자
+mystery = 미스터리
+shop = 상점
+
+[modes.tide]
+description = 끝없이 몰려오는 언데드를 버텨 내세요.
+
+[modes.tide.ask]
+cancel = 취소
+hint = 하나를 클릭하거나 1-4를 누르세요 (Enter: 표시된 것). 여기 있는 모두가 함께 갑니다.
+row = {n}.  {difficulty}
+row_set = {n}.  {difficulty}   (현재 설정)
+title = 어떤 난이도로 런을 시작할까요?
+
+[modes.tide.cards]
+hint = 하나를 클릭하거나 1-{n}을 누르세요   ({s}초 후 첫 번째)
+level_up = 레벨 {from} > {to}
+new = 신규!
+new_weapon = 새 무기!
+nothing_left = 더 배울 것이 없음
+title = 레벨 {n}!  하나를 고르세요
+
+[modes.tide.game_over]
+question = 이번 런에서 탈락했습니다. 확인: 끝날 때까지 다른 플레이어 관전. 종료: 게임 나가기.
+title = 물결에 휩쓸렸습니다
+
+[modes.tide.pick]
+heal = 치유
+heal_text = 체력을 모두 회복합니다.
+
+[modes.tide.results]
+dawn_breaks = 새벽이 밝았다!
+elites[other] = 정예 {n}마리 처치
+fell = {time}에 쓰러짐
+guardian_falls = 수호자가 쓰러졌다!
+guardian_never_came = 밤의 수호자는 오지 않았다
+guardian_slain = 밤의 수호자 처치
+guardian_slain_named = 밤의 수호자 처치 ({name})
+guardian_stands = 밤의 수호자가 아직 건재하다
+guardian_stands_named = 밤의 수호자가 아직 건재하다 ({name})
+level = 레벨
+line = {lasted}   {elites}
+line_stage = 스테이지 {stage}   {lasted}   {elites}
+ok = 확인
+player = 플레이어
+slain = 처치
+survived = {time} 생존
+tide_takes_all = 물결이 모두를 삼켰다
+weapons = 무기
+
+[modes.tide.strip]
+guardian_and_dawn = 수호자 {time}   새벽 {dawn}
+guardian_at_dawn = 밤의 수호자는 새벽에 온다, {time}
+guardian_slain = 수호자 처치: 새로운 땅으로
+guardian_walks_dawn = 밤의 수호자가 나타났다!   새벽 {dawn}
+guardian_walks_slay = 밤의 수호자가 나타났다! 처치해야 나아갈 수 있다.
+level = 레벨 {n}
+slain = {n} 처치
+stage = 스테이지 {n}
+
+[options]
+controller = 컨트롤러
+interface_size = HUD x{size}
+language = 언어
+language_restart = 다시 시작하면 적용됩니다
+mouse_speed = 마우스 x{speed}
+mouse_speed_3d = 3D 마우스 x{speed}
+text_size = 글자 x{size}
+
+[options.display]
+fullscreen = 전체 화면
+fullscreen_windowed = 전체 화면 창 모드
+windowed = 창 모드
+
+[options.label]
+display = 화면
+smoothing = 움직임 보정
+weather = 날씨 효과
+
+[options.smoothing]
+match_server = 서버에 맞춤
+movement = 부드러운 이동
+network = 부드러운 네트워크
+off = 끔
+
+[options.switch]
+bloom = 블룸
+colour_blind = 색각 이상 색상
+exact_maths = 원작 계산 그대로
+frame_rate = 프레임 레이트
+hd_images = HD 이미지 사용
+hd_spell_fx = HD 효과
+kill_feed = 킬 피드
+mouse_accel = Windows 마우스 가속
+original_fonts = 원작 스타일 글꼴
+pixel_light = 픽셀 조명
+record_games = 게임 녹화
+smooth_fx = 부드러운 주문 효과
+subtitles = 자막
+update_check = 업데이트 확인
+vsync = 수직 동기화
+
+[options.tab]
+general = 일반
+more = 기타
+
+[options.tip]
+bloom = 밝은 효과와 조명 주위에 부드러운 빛 번짐을 더합니다.\n+ 주문과 불이 더 밝게 보입니다.\n- 그래픽 카드의 부담이 조금 늘어납니다.
+colour_blind = 팀 색상(이름, 지도 표시, 깃발, 팀 생물 위의 점)과\n지도의 아군·적 점을 적록 색맹과 청황 색맹에서도\n구별되는 색으로 표시합니다.\n내 화면에만 적용: 다른 플레이어는 자신의 색을 봅니다.
+display = 게임 표시 방식: 창으로, 테두리 없는 창으로\n화면을 채워서, 또는 전체 화면으로.
+display_fullscreen = 전체 화면: 화면을 게임이 독점하며, 바탕 화면의\n해상도와 주사율을 씁니다.\n+ 지연 시간이 가장 짧습니다.\n- Alt+Tab을 누르면 화면 모드가 바뀝니다.
+display_fullscreen_windowed = 전체 화면 창 모드: 화면 크기의 테두리 없는 창.\n+ Alt+Tab이 즉시 됩니다.\n- 바탕 화면 컴포지터가 계속 켜져 있습니다.
+display_windowed = 창 모드: 옮기고 크기를 바꿀 수 있는 창.
+exact_maths = 게임의 계산을 원작 게임과 똑같이 반올림합니다.\n끄면 갑옷 적용 후 피해, 물약 회복량, 운반량, 경험치,\n마모가 가끔 1씩 다를 수 있고, 이동, 발사체 궤적,\n시야 경계가 아주 약간 다를 수 있습니다.\n+ 원작의 동작을 정확히 원하는 캠페인 및 맵 스크립트\n  플레이어를 위한 옵션입니다.\n직접 호스팅하는 게임과 솔로 또는 캠페인 플레이에 적용되며, 참가하는 게임에는 적용되지 않습니다.\n다음 게임부터 적용됩니다.
+frame_rate = 오른쪽 위에 프레임 레이트와 프레임 시간을 표시합니다\n(움직임 보정 사용 시 그 지연 시간도).
+hd_images = HD 이미지 팩(video_hd.nxp)에 있는 이미지를 사용합니다.\n- 팩이 없으면 비활성화됩니다.
+hd_spell_fx = 원작의 스프라이트 대신 새로 그린 주문 효과:\n독구름은 부드럽게 피어오르는 구름으로, 역장은\n유리 장벽으로, 화면 해상도에 맞춰 매끄럽게 그립니다.\n물은 원작의 탁한 물 위로 움직이는 수면으로 그리며,\n무언가 지나가면 물결이, 떨어지면 물보라가 입니다.\n+ 어떤 확대 배율에서도 세밀한 주문 효과와 물.\n- 끄면: 원작의 스프라이트와 물.\n불꽃, 광선, 빛은 부드러운 주문 효과(일반 탭)에 있습니다.
+interface_size = 게임의 HUD와 창(막대, 인벤토리, 책, 상점, 대화)을\n원작의 가장 작은 화면이 창에 들어가는 만큼 크게 합니다.\n잘리는 것은 없습니다.\n메뉴는 이미 창을 가득 채웁니다.
+kill_feed = 누가 누구를 무엇으로 처치했는지 화면 위쪽 가운데에\n몇 초 동안 원작처럼 표시합니다.\n끄면: 콘솔에만 표시.
+language = NoX Core와 게임 텍스트의 언어입니다.\n다음 실행부터 적용됩니다.
+mouse_accel = 마우스의 원시 이동에 Windows 포인터 속도와 가속(포인터 정확도\n향상)을 적용합니다.\n끄면: 원시 이동만 사용하며 1카운트가 게임 1픽셀로,\n원작이 읽던 방식과 같습니다(마우스 x1.00일 때).
+mouse_speed = 커서 이동 속도: x0.25~x3. x1.00이면 마우스 1카운트가\n커서를 게임 화면 1픽셀만큼 움직이며, 원작과 같습니다.\n게임에 포커스가 있는 동안 커서는 창 안에 머뭅니다.\n원작도 그랬습니다.
+original_fonts = 게임 텍스트를 Nox 스타일 글꼴로 표시합니다: 원작의 글자를\nHD 이미지 사용 시 매끄럽게 그립니다.\n끄면: 책 글꼴인 Caudex와, 부족한 문자는 Noto Sans.
+pixel_light = 조명이 모든 픽셀을 매끄럽게 비춥니다.\n+ 계단 현상 없는 부드러운 조명.\n- 끄면: 원작의 거친 조명 격자.
+record_games = 플레이하는 모든 게임(싱글, 호스트, 참가)을 리플레이로\n녹화하여 멀티플레이 > 리플레이에서 다시 볼 수 있습니다.\nreplays 폴더에 최근 20개가 보관됩니다. 영구 보관하려면\n그곳에서 보관을 누르세요(게임 중에는 F8).\n리플레이에는 게임이 보낸 내용이 채팅까지 담깁니다.
+smooth_fx = 불꽃, 광선, 빛, 선, 점을 화면 해상도에 맞춰\n매끄럽게 그리고, 연기 폭발은 부드러운 먼지로 그립니다.\n+ 더 깔끔한 불꽃, 광선, 빛.\n- 끄면: 원작의 픽셀 모양.\n독구름과 역장은 HD 효과에 있습니다\n(기타 탭).
+smoothing = 서버의 초당 30회 업데이트 사이의 움직임을 그리는 방식.\n끔: 서버의 초당 30단계 그대로, 내 프레임 레이트로 그림.\n부드러운 이동: 각 단계를 업데이트 사이의 프레임에 나눠 그림.\n부드러운 네트워크: 업데이트 사이의 모든 것을 그림(지연 추가).\n서버에 맞춤: 서버 업데이트를 따름. 솔로 플레이에서는 보통 60 FPS.
+smoothing_match_server = 서버에 맞춤: 싱글 플레이에서는 보통 60 FPS 고정.\n보간 없음. 서버 업데이트가 도착할 때 그리며,\n추가 이동 업데이트(초당 30-120회)도 포함합니다.\n메뉴는 보통 프레임 레이트를 씁니다.
+smoothing_movement = 부드러운 이동: 서버가 무언가를 움직이면 순간이동하지 않고\n한 업데이트(~33ms) 동안 미끄러지듯 이동합니다.\n+ 어떤 프레임 레이트에서도 부드러우며, 서버가 말한 위치를 넘지 않습니다.\n- 평균 약 17ms 늦습니다(최대 한 업데이트).
+smoothing_network = 부드러운 네트워크: 보이는 모든 것을 서버 업데이트\n사이에 부드럽게 그립니다.\n+ 가장 부드러운 화면: 롤플레이, 영상 녹화,\n  친선 서버에 가장 좋습니다.\n- 모든 것이 핑에 더해 약 50ms 늦게 표시됩니다(연결에\n  맞춰 조정됨): 움직이는 대상은 앞을 겨누세요.
+smoothing_off = 끔: 모든 것을 서버가 마지막으로 알려 준 위치에\n초당 30단계로, 추가 지연 없이 그립니다.\n- 30 FPS를 넘으면 단계가 고르지 않게 보일 수 있습니다.
+subtitles = 이야기의 음성 대사를 말하는 동안 화면 아래에\n글로 표시합니다. 대화창이나 말풍선에 이미 보이면\n표시하지 않습니다. 사용하는 언어로 표시됩니다.
+tab_general = 자주 쓰는 설정.
+tab_more = 자주 바꾸지 않는 설정: 시야의 부드러운 경계,\n오브젝트 흐리게, HUD, 프레임 레이트 표시, HD 효과,\n호스팅하는 게임의 원작 계산 그대로,\n날씨 효과, 원작 스타일 글꼴, 그리고\n접근성 옵션: 색각 이상 색상, 자막,\n인터페이스와 글자 크기.
+text_size = 세상 위의 글자를 크게 합니다: 이름과 말풍선, 가운데\n메시지, 킬 피드, 콘솔, 툴팁, 자막.\n창 안의 글자는 인터페이스 크기와 함께 커집니다.
+update_check = 시작할 때 NoX Core 사이트에 새 버전(또는 새 HD 이미지)이\n나왔는지 묻고, 업데이트를 제안합니다.\n허락 없이는 아무것도 내려받지 않습니다.\n- 릴리스의 updateloc.txt가 없는 빌드에서는 회색으로 표시됩니다.
+vsync = 프레임이 화면 새로 고침을 기다립니다.\n+ 화면 찢김 없음.\n- 최대 한 번의 새로 고침만큼 지연이 늘어납니다.\n끄면: 컴퓨터가 그릴 수 있는 만큼 프레임을 그립니다.
+weather = MOD 게임이 켜는 비, 눈, 폭풍, 바람을\n월드 위에 그립니다(게임 내용은 바뀌지 않음).\n- GPU 렌더러가 없으면 비활성화됩니다.
+weather_off = 끔: 날씨를 그리지 않습니다.
+weather_on = 켬: MOD가 정한 대로 날씨를 그리며, 폭풍에는\n번개가 번쩍입니다.
+weather_reduced = 줄임: 빗방울과 눈송이를 줄이고, 번개를 깜빡임 없이\n부드럽고 은은하게 그립니다.\n+ 느린 그래픽 카드와 눈에 부담이 덜합니다.
+
+[options.weather]
+off = 끔
+on = 켬
+reduced = 줄임
+
+[osk.hint]
+caps = 대문자 고정
+close = 닫기
+delete = 지우기
+enter = 엔터
+quick = 빠른 채팅
+shift = Shift
+space = 띄어쓰기
+type = 입력
+
+[osk.key]
+close = 닫기
+delete = 지우기
+enter = 엔터
+quick = 채팅
+shift = Shift
+space = 스페이스
+
+[osk.quick]
+follow = 따라와!
+gg = gg
+help = 도와줘!
+hi = 안녕!
+laugh = (웃기)
+luck = 행운을 빌어!
+nice = 나이스!
+ok = OK
+point = (가리키기)
+sorry = 미안!
+taunt = (도발)
+thanks = 고마워!
+title = 빠른 채팅
+wait = 기다려!
+
+[replay]
+chat_hidden = 채팅 숨김
+chat_shown = 채팅 표시
+follow_camera = 플레이어 시점
+following = {name} 따라가는 중
+free_camera = 자유 카메라: W A S D 또는 마우스 오른쪽 버튼으로 이동
+free_camera_short = 자유 카메라
+kept = 이 게임의 리플레이가 보관됩니다.
+keys = Space 일시정지 - 왼쪽 / 오른쪽 5초 (Shift 30초) - [ ] 속도 - C 채팅 - H HUD - B 막대 - F 자유 카메라 - Tab 플레이어 - Esc 나가기
+muted = (소리 없음)
+not_recording = 이 게임은 녹화되고 있지 않습니다 (옵션, 더 보기: 게임 녹화).
+pad_leave = {button} 나가기
+paused = 일시정지
+playing = 재생 중
+speed = 속도 {speed}
+title = 리플레이: {map}의 {player}
+
+[replay.refused]
+empty = 이 리플레이는 비어 있습니다.
+map = 이 리플레이에는 설치되지 않은 맵 {map}(CRC {crc})이 필요합니다.
+newer = 이 리플레이는 더 새로운 NoX Core로 녹화되었습니다. 보려면 NoX Core를 업데이트하세요.
+types = 이 리플레이는 당신과 다른 오브젝트 종류를 추가하는 콘텐츠 팩으로 녹화되었습니다. 보려면 같은 팩을 mods 폴더에 설치하세요.
+unreadable = 이 파일은 이 버전이 읽을 수 있는 리플레이가 아닙니다.
+
+[script]
+memory_tricks = {map}은(는) NoX Core가 실행하지 않는 원작 게임의 메모리 트릭을 씁니다. 이 맵의 NoX Core 버전을 찾아보세요.
+
+[server]
+stock_refusal = 이 게임은 NoX Core 게임 모드를 사용합니다. noxhub.net에서 NoX Core를 받으세요
+
+[server.bots]
+all_leave = 모두 퇴장
+all_leave_tip = 모든 봇이 나갑니다
+conjurers = 소환사
+difficulty = 난이도
+in_game = 게임 중: {wanted}명 중 {in}명(최대 {most}명)
+one_fewer = 하나 줄이기
+one_more = 하나 늘리기
+state_dead = 사망
+state_downloading_map = 맵 다운로드 중
+state_joining = 참가 중
+state_leaving = 나가는 중
+state_playing = 플레이 중
+state_waiting_map = 맵 대기 중
+state_watching = 관전 중
+tab = 봇
+tab_tip = 이 게임이 직접 돌리는 봇으로, 함께하거나 맞서 싸웁니다
+tier_easy = 쉬움
+tier_from_tip = 봇의 가장 쉬운 난이도: 클릭하면 다음 단계
+tier_hard = 어려움
+tier_medium = 보통
+tier_to = ~
+tier_to_tip = 봇의 가장 어려운 난이도: 클릭하면 다음 단계
+title = 이 게임이 돌리는 봇:
+warriors = 전사
+wizards = 마법사
+
+[server.common]
+not_in_campaign = {campaign} 게임에서는 불가
+
+[server.game]
+coop_hint = 협동: 이름과 접근 권한을 정한 뒤 확인을 누르세요
+
+[server.general]
+map_vote = 맵 투표
+map_vote_tip = 경기가 끝나면 플레이어가 다음 맵을 투표합니다(NoX Core 플레이어는 그림을 클릭, 다른 플레이어는 번호를 말함). 또한 누구나 5분에 한 번 투표를 시작할 수 있습니다(NoX Core 플레이어는 게임 내 메뉴의 맵 투표로, 다른 플레이어는 "?MapVote"라고 말해서). 과반수가 찬성하면 맵이 바뀝니다.
+update_rate = 업데이트 빈도
+update_rate_hz = {rate} Hz
+update_rate_tip = NoX Core 플레이어가 캐릭터와 주문의 위치를 받는 빈도: 60-120 Hz에서 더 부드럽습니다. 게임 자체와 원작 게임 플레이어는 30으로 유지됩니다.
+
+[server.hosting]
+forward_port = 네트워크 밖의 플레이어가 참가하지 못할 수 있습니다: 공유기에서 UDP 포트 {port}을(를) 이 컴퓨터로 포워딩하세요(UPnP: {detail}).
+port_moved = 포트 {asked}을(를) 이 컴퓨터에서 이미 쓰고 있습니다(다른 게임이나 서버): 이 게임은 포트 {port}을(를) 씁니다.
+
+[server.upnp]
+double_nat = 공유기가 다른 NAT 뒤에 있습니다(주소 {address})
+no_router = UPnP 공유기를 찾지 못했습니다
+not_connected = UPnP 공유기가 연결되어 있지 않습니다
+refused = 공유기가 매핑을 거부했습니다({why})
+
+[update]
+checking = 업데이트 확인 중
+download = 다운로드
+downloading = {name} 다운로드 중:\n{total} MB 중 {done} MB ({percent}%)
+failed = 업데이트하지 못했습니다: {why}\n\nNoX Core는 그대로입니다.
+hd = 새 HD 이미지가 있습니다: {new} ({size} MB).\n\n지금 다운로드하시겠습니까? 다음 시작부터 사용됩니다.
+hd_failed = HD 이미지를 다운로드하지 못했습니다: {why}\n\n지금 있는 이미지는 그대로 둡니다.
+hd_ready = 새 HD 이미지가 준비되었습니다. 다음 시작부터 사용됩니다.\n\n지금 다시 시작하시겠습니까?
+installing = 새 파일을 설치하는 중...
+later = 나중에
+no_space = 디스크 공간이 부족합니다 ({size} MB 필요)
+now = 지금 업데이트
+program = 새 NoX Core가 있습니다: {new} (현재 {old}).\n\n지금 업데이트하시겠습니까? 다운로드하고 확인한 뒤 NoX Core가 다시 시작됩니다. 저장, 설정, HD 이미지와 직접 넣은 모드는 그대로 남습니다.
+restart = 다시 시작
+restarting = 업데이트했습니다. NoX Core가 다시 시작됩니다...
+skip = 건너뛰기
+stopping = 멈추는 중...
+title = 업데이트
+title_available = 업데이트 있음
+title_hd = HD 이미지
+unpacking = {name} 압축 푸는 중: {done} MB
