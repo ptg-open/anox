@@ -17,10 +17,12 @@ command -v glslangValidator >/dev/null || command -v glslang >/dev/null || {
 
 # CMake records absolute paths. Use a new cache if the checkout moved.
 native=.work/native
-if [[ -f "$native/CMakeCache.txt" ]] && ! grep -Fxq \
-    "CMAKE_HOME_DIRECTORY:INTERNAL=$PWD/.work/engine" "$native/CMakeCache.txt"; then
-    checkout_key="$(printf '%s' "$PWD" | shasum -a 256 | cut -c1-12)"
-    native=".work/native-$checkout_key"
+if [[ -f "$native/CMakeCache.txt" ]]; then
+    configured_source="$(sed -n 's/^CMAKE_HOME_DIRECTORY:INTERNAL=//p' "$native/CMakeCache.txt")"
+    if [[ ! "$configured_source" -ef .work/engine ]]; then
+        checkout_key="$(printf '%s' "$PWD" | shasum -a 256 | cut -c1-12)"
+        native=".work/native-$checkout_key"
+    fi
 fi
 vendor="$(cd ../vendor && pwd)"
 cmake -S .work/engine -B "$native" -G Ninja \
