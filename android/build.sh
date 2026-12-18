@@ -33,6 +33,7 @@ cmake -S .work/engine -B "$native" -G Ninja \
 cmake --build "$native" --target noxsdl --parallel "${NOX_BUILD_JOBS:-2}"
 
 package=.work/package
+rm -rf "$package"
 mkdir -p "$package/jniLibs/arm64-v8a" "$package/assets/engine"
 cp "$native/noxsdl/libnoxcore.so" "$native/_deps/sdl3-build/libSDL3.so" \
     "$package/jniLibs/arm64-v8a/"
@@ -52,4 +53,5 @@ if printf '%s\n' "$entries" | grep -Eiq '(^|/)(thing|gamedata|modifier|monster)\
     exit 1
 fi
 "$sdk/build-tools/36.0.0/zipalign" -c -P 16 4 "$apk"
+"$sdk/build-tools/36.0.0/apksigner" verify "$apk"
 shasum -a 256 "$apk"

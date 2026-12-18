@@ -164,3 +164,26 @@ player's existing installation. Record measured frame rates alongside this resul
 APK with checksum, Mac-to-phone install and update steps, game-data preparation
 and save-transfer instructions, and the test results. Identify any unverified
 device behavior or incomplete campaign path explicitly.
+
+
+### Release results
+
+The owner confirmed that the earlier APK works on a physical Pixel 8. The
+0.1.1 emulator upgrade retained the selected game data, touch settings and
+campaign saves. The signed APK passed the original-data exclusion and 16 KB
+alignment checks. A fresh test installation copied the supplied game ZIP and
+loaded an imported Android Conjurer save offline. The 0.1.1 launcher verified
+the complete installation and rejected a ZIP missing the Conjurer finale.
+The active copy, touch settings and save checksums were unchanged after the
+rejected import.
+
+| Campaign | Opening played on emulator | Chapter 11 map loaded directly | Ending movie played separately | Full playthrough |
+| --- | --- | --- | --- | --- |
+| Warrior | Yes | War11a | Yes | Pending |
+| Wizard | Yes | Wiz11a | Yes | Pending |
+| Conjurer | Save loaded | Con11a | Yes | Pending |
+
+The emulator shop fixture verified swipe scrolling, a purchase confirmation
+opened by a tap, cancellation and switching to Sell. Live buying and selling
+during a campaign, the chapter-to-ending playthroughs and sustained Pixel 8
+frame times remain release acceptance checks.

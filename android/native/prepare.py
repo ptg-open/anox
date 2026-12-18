@@ -220,16 +220,16 @@ inline const std::filesystem::path& settingsDirectory""")
 #endif""")
     replace(staging, "noxsdl/src/trade_screens.cpp",
             "} // namespace\n\nTradeScreens::TradeScreens",
-            """float tradeScale(int width, int height, bool dialogOpen)
+            """float tradeScale(int width, int height, bool expanded)
 {
     const float base = Hud::scale(width, height);
 #if defined(SDL_PLATFORM_ANDROID)
-    if (dialogOpen) {
+    if (expanded) {
         const float fit = static_cast<float>(width) / 680.0f;
-        return std::max(base, std::min({fit, height / 480.0f, base * 1.5f}));
+        return std::max(base, std::min({fit, height / 390.0f, base * 1.5f}));
     }
 #else
-    (void)dialogOpen;
+    (void)expanded;
 #endif
     return base;
 }
@@ -239,10 +239,81 @@ inline const std::filesystem::path& settingsDirectory""")
 TradeScreens::TradeScreens""")
     replace(staging, "noxsdl/src/trade_screens.cpp",
             "    gui_.setPlacement([](int w, int h) {\n        const float s = Hud::scale(w, h);",
-            "    gui_.setPlacement([this](int w, int h) {\n        const float s = tradeScale(w, h, dialog_.open);")
+            "    gui_.setPlacement([this](int w, int h) {\n        const float s = tradeScale(w, h, shop_.open || dialog_.open);")
     replace(staging, "noxsdl/src/trade_screens.cpp",
             "    const float s = Hud::scale(w, h);\n    gameW_ =",
-            "    const float s = tradeScale(w, h, world.dialog().open);\n    gameW_ =")
+            "    const float s = tradeScale(w, h, world.trade().kind == nox::client::TradeState::Kind::Shop || world.dialog().open);\n    gameW_ =")
+    replace(staging, "noxsdl/src/trade_screens.hpp",
+            "    bool shopOpen() const { return shop_.open; }",
+            """#if defined(SDL_PLATFORM_ANDROID)
+    bool touchStock(const SDL_TouchFingerEvent& finger, SDL_FPoint point, int w, int h);
+    void cancelStockTouch() { stockTouch_.reset(); }
+#endif
+    bool shopOpen() const { return shop_.open; }""")
+    replace(staging, "noxsdl/src/trade_screens.hpp",
+            "    } shop_;\n",
+            """    } shop_;
+#if defined(SDL_PLATFORM_ANDROID)
+    struct StockTouch {
+        SDL_FingerID finger;
+        SDL_FPoint start;
+        int scroll;
+        std::optional<int> slot;
+        bool dragged = false;
+    };
+    std::optional<StockTouch> stockTouch_;
+#endif
+""")
+    replace(staging, "noxsdl/src/trade_screens.cpp", "constexpr int kStockScrollMax = 300;",
+            """#if defined(SDL_PLATFORM_ANDROID)
+constexpr int kStockScrollMax = 8 * kCell; // ten rows, two visible
+#else
+constexpr int kStockScrollMax = 300;
+#endif""")
+    replace(staging, "noxsdl/src/trade_screens.cpp",
+            '            slider->enabledImage = "ShopInventorySlider";',
+            """#if defined(SDL_PLATFORM_ANDROID)
+            if (auto* data = std::get_if<nox::gui::SliderData>(&slider->data)) data->max = kStockScrollMax;
+#endif
+            slider->enabledImage = "ShopInventorySlider";""")
+    replace(staging, "noxsdl/src/trade_screens.cpp", "    shop_.mode = mode;",
+            """#if defined(SDL_PLATFORM_ANDROID)
+    cancelStockTouch();
+#endif
+    shop_.mode = mode;""")
+    replace(staging, "noxsdl/src/trade_screens.cpp",
+            "bool TradeScreens::pressStock(int slot, SDL_FPoint l)",
+            """#if defined(SDL_PLATFORM_ANDROID)
+bool TradeScreens::touchStock(const SDL_TouchFingerEvent& finger, SDL_FPoint point, int w, int h)
+{
+    const SDL_FPoint at = gui_.layoutPoint(point.x, point.y, w, h);
+    if (!stockTouch_) {
+        if (finger.type != SDL_EVENT_FINGER_DOWN || !shop_.open || shop_.mode != 2 || amount_ || messageBox_) {
+            return false;
+        }
+        if (!inRect(at, rectOf(shop_.window ? shop_.window->find(kShopArea) : nullptr))) return false;
+        stockTouch_ = StockTouch{finger.fingerID, at, shop_.scroll, stockAt(at)};
+        return true;
+    }
+    if (finger.fingerID != stockTouch_->finger) return true;
+    if (finger.type == SDL_EVENT_FINGER_CANCELED || amount_ || messageBox_) {
+        cancelStockTouch();
+        return true;
+    }
+
+    const float dy = at.y - stockTouch_->start.y;
+    if (std::hypot(at.x - stockTouch_->start.x, dy) >= 10.0f) stockTouch_->dragged = true;
+    if (stockTouch_->dragged) scrollStock(stockTouch_->scroll - static_cast<int>(std::lround(dy)));
+    if (finger.type == SDL_EVENT_FINGER_UP) {
+        const auto slot = stockTouch_->dragged ? std::nullopt : stockTouch_->slot;
+        cancelStockTouch();
+        if (slot && stockAt(at) == slot) pressStock(*slot, at);
+    }
+    return true;
+}
+#endif
+
+bool TradeScreens::pressStock(int slot, SDL_FPoint l)""")
     (staging / ".android-overlay").write_text(stamp)
     if destination.exists():
         # Retain timestamps of identical generated inputs for incremental native builds.

@@ -52,8 +52,9 @@ ditto -c -k --keepParent "$HOME/Library/Application Support/NoXCore/GameData" "$
 ```
 
 Open **Nox**, choose **Import ZIP** or **Select folder**, and tap **Play** once
-the import completes. The phone keeps a private copy. The build uses only
-engine and application resources. Your GOG installer and game data stay separate.
+the import completes. The phone keeps a private copy. Import checks all 107
+stock campaign maps and the three class endings. The build uses only engine
+and application resources. Your GOG installer and game data stay separate.
 
 Use the Android launcher to verify or reimport game files and change touch
 settings. The in-game **Menu** button opens the native save and pause menu.
@@ -100,5 +101,8 @@ was present in the checkout during the build.
   engine loaded it. The recovery copy and the original campaign slot were
   both preserved.
 
-The physical Pixel 8 performance target, complete playthroughs of all three
-campaigns and remaining phone UI polish still need release testing.
+The owner confirmed that the earlier APK runs on a physical Pixel 8. Android
+0.1.1 installed over that build on the emulator and preserved the active game
+data, touch settings and saves. An Android export also loaded in a fresh
+emulator installation. The [release results](../docs/android/implementation-plan.md#release-results)
+track the campaign checks and the remaining Pixel 8 measurements.

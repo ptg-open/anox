@@ -202,6 +202,7 @@ inline bool handleTouch(App& app, const SDL_Event& event)
         touch.destination.reset();
         touch.pendingSlot.reset();
         touch.attack = false;
+        if (app.tradeScreens) app.tradeScreens->cancelStockTouch();
         if (app.input) app.input->releaseAll();
         if (app.inventory) app.inventory->cancelDrag();
         if (app.book) app.book->cancelDrag();
@@ -304,6 +305,11 @@ inline bool handleTouch(App& app, const SDL_Event& event)
         }
         pointerEvent(app, finger, raw);
         if (release) touch.pointer.reset();
+        return true;
+    }
+    if (!touch.pointer && app.tradeScreens &&
+        app.tradeScreens->touchStock(finger, point, app.camera.viewWidth, app.camera.viewHeight)) {
+        app.testMouse = raw;
         return true;
     }
     if (!down) return true;

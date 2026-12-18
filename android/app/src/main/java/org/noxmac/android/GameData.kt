@@ -26,12 +26,22 @@ internal class GameData(private val context: Context) {
         "movies" to setOf("vqa"), "music" to setOf("wav", "mp3"),
         "window" to setOf("wnd")
     )
+    private val campaignMaps = """
+        war01a war02a war02b war03a war03b war03c war03d war04a war04b war04c
+        war05a war05b war05c war06a war06b war07a war07b war07c war07d war07e war07f war07g war07h
+        war08a war08b war08c war08d war08e war09a war09b war09c war09d war10a war10b war10c war10d war11a
+        wiz01a wiz02a wiz02b wiz02c wiz03a wiz03b wiz03c wiz04a wiz04b wiz04c
+        wiz05a wiz05b wiz05c wiz06a wiz06b wiz06c wiz07a wiz07b wiz07c wiz07d wiz07e wiz07f
+        wiz08a wiz08b wiz08c wiz08d wiz08e wiz09a wiz09b wiz09c wiz09d wiz10a wiz10b wiz10c wiz10d wiz11a
+        con01a con02a con03a con03b con04a con04b con04c
+        con05a con05b con05c con06a con06b con07a con07b con07c con07d con07e con07f con07g con07h
+        con08a con08b con08c con08d con08e con09a con09b con09c con09d con10a con10b con10c con10d con11a
+    """.trim().split(Regex("\\s+")).map { "maps/$it/$it.map" }
     private val required = setOf(
         "thing.bin", "gamedata.bin", "modifier.bin", "monster.bin", "soundset.bin",
         "audio.bag", "audio.idx", "video.bag", "video.idx", "nox.csf", "default.cfg",
-        "window/mainmenu.wnd", "maps/war01a/war01a.map", "maps/wiz01a/wiz01a.map",
-        "maps/con01a/con01a.map"
-    )
+        "window/mainmenu.wnd", "movies/warrior.vqa", "movies/wizard.vqa", "movies/conjurer.vqa"
+    ) + campaignMaps
 
     private fun generations(): List<File> = runCatching { pointer.readFully().decodeToString() }
         .getOrDefault("").lineSequence()
@@ -155,7 +165,7 @@ internal class GameData(private val context: Context) {
                     }
                 }
             }
-            val missing = required.filter { !File(staging, it).let { f -> f.isFile && f.length() > 0 } }
+            val missing = missingRequired(staging)
             check(missing.isEmpty()) { "Missing game files: ${missing.take(5).joinToString()}." }
             File(staging, manifestName).writeText(
                 imported.entries.joinToString("\n", postfix = "\n") { "${it.key}\t${it.value}" }
@@ -173,7 +183,8 @@ internal class GameData(private val context: Context) {
 
     fun verify(cancelled: () -> Boolean, progress: (Int) -> Unit): List<String> {
         val data = active() ?: error("Import game files first.")
-        return File(data, manifestName).useLines { lines ->
+        val missing = missingRequired(data)
+        val changed = File(data, manifestName).useLines { lines ->
             lines.mapIndexedNotNull { index, line ->
                 if (cancelled()) throw CancellationException()
                 val (path, size, hash) = line.split('\t', limit = 3)
@@ -182,6 +193,12 @@ internal class GameData(private val context: Context) {
                 path.takeUnless { file.isFile && file.length().toString() == size && checksum(file, cancelled) == hash }
             }.toList()
         }
+        return (missing + changed).distinct()
+    }
+
+    private fun missingRequired(directory: File): List<String> = required.filter {
+        val file = File(directory, it)
+        !file.isFile || file.length() == 0L
     }
 
     private fun visitFolder(
