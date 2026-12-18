@@ -76,6 +76,23 @@ inline const std::filesystem::path& settingsDirectory""")
     noxsdl::android::loadTouchSettings();
 #endif
     startLog(argc, argv);""")
+    for file in ("menus.cpp", "cinematics.cpp"):
+        relative = f"noxsdl/src/{file}"
+        header = f'#include "{file.removesuffix(".cpp")}.hpp"'
+        replace(staging, relative, header,
+                header + '\n#if defined(SDL_PLATFORM_ANDROID)\n#include "android_save_rows.hpp"\n#endif')
+    replace(staging, "noxsdl/src/menus.cpp",
+            "    if (const int newest = saves::latest(soloSlots_); newest != -1) {",
+            """#if defined(SDL_PLATFORM_ANDROID)
+    android::setupSaveRows(*lists, *dates, *names);
+#endif
+    if (const int newest = saves::latest(soloSlots_); newest != -1) {""")
+    replace(staging, "noxsdl/src/cinematics.cpp",
+            "    const LoadMenuButtons buttons = loadMenuButtons(saved);",
+            """#if defined(SDL_PLATFORM_ANDROID)
+    android::setupSaveRows(*lists, *dates, *names);
+#endif
+    const LoadMenuButtons buttons = loadMenuButtons(saved);""")
     replace(staging, "noxsdl/src/options_window.cpp",
             "    window_ = gui_.load(optionsDef, proc);",
             """#if defined(SDL_PLATFORM_ANDROID)
