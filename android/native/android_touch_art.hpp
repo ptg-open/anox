@@ -151,6 +151,16 @@ inline void icon(SDL_Renderer* renderer, SDL_FRect box, int index, SDL_FColor co
         ink.line({{.38f,.20f},{.38f,.70f}});
         ink.line({{.62f,.31f},{.62f,.81f}});
         break;
+    case 18: // Reset zoom
+        ink.line({{.22f,.49f},{.22f,.30f},{.38f,.18f},{.63f,.18f},{.80f,.35f},
+                  {.80f,.61f},{.64f,.78f},{.37f,.78f},{.24f,.66f}});
+        ink.line({{.15f,.35f},{.22f,.49f},{.37f,.44f}});
+        break;
+    case 19: // Magnifier
+        ink.line({{.43f,.15f},{.60f,.22f},{.67f,.39f},{.60f,.56f},{.43f,.63f},
+                  {.26f,.56f},{.19f,.39f},{.26f,.22f},{.43f,.15f}});
+        ink.line({{.60f,.56f},{.81f,.79f}});
+        break;
     }
     ink.draw(renderer);
 }

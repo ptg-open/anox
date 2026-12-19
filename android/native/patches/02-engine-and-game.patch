@@ -339,7 +339,7 @@
      LocalHost::pumpRetired(); // (hosts that left their game, gone once their players acked)
      tickHost(*app);
      checkSession(*app); // (a map editor session's client side)
-@@ -2842,6 +2917,10 @@
+@@ -2842,7 +2917,14 @@
          }
          return editorFrame(*app);
      }
@@ -348,9 +348,13 @@
 +        ? noxsdl::android::touch.camera.zoom : 1.0f;
 +#endif
      layoutView(*app, embedded);
++#if defined(SDL_PLATFORM_ANDROID)
++    noxsdl::android::magnifierActive(*app); // Close it before returning to menus or another view.
++#endif
      if (embedded && !app->playTestCaptured) {
          editorMouse(*app); // (the game in the editor's Map panel, the input the editor's: the system's pointer)
-@@ -3029,8 +3108,12 @@
+     } else {
+@@ -3029,8 +3111,12 @@
          }
          if (const auto pos = app->interpolator.camera()) {
              // On whole screen pixels, so the floor and the sprites scroll in step.
@@ -363,7 +367,7 @@
          }
          for (auto& [id, ui] : app->modeUis) {
              ui->cameraSet(*app); // (a mode guest's view on the scene's actor while its bars are up)
-@@ -3095,6 +3178,9 @@
+@@ -3095,6 +3181,9 @@
          shotReady = shotReady && ((inGame && !app->mapHeld && SDL_GetTicks() - app->inGameSinceMs >= waitMs) || timedOut);
          if (app->view) {
              extra = liveSprites(*app, markers, healthBars);
@@ -373,17 +377,30 @@
              app->effects->setView(app->camera);
              app->effects->setGameData(&app->gameData, gameFlags(*app));
              app->effects->update(app->interpolator.gameTime(), app->anchors, app->sprites.get());
-@@ -3205,6 +3291,9 @@
+@@ -3155,7 +3244,12 @@
+     // world that frame (one game frame's time, however long the game's clock stands: white_flash.hpp).
+     const bool whiteFlash = app->live && app->effects->whiteFlash(SDL_GetTicks(), app->view && worldShown);
+     const std::uint8_t clear = whiteFlash ? 255 : 0;
++#if defined(SDL_PLATFORM_ANDROID)
++    const bool magnifying = noxsdl::android::magnifierActive(*app);
++    beginFrame(*app, magnifying);
++#else
+     beginFrame(*app);
++#endif
+     SDL_SetRenderDrawColor(app->renderer, clear, clear, clear, SDL_ALPHA_OPAQUE);
+     SDL_RenderClear(app->renderer);
+     if (app->view && !whiteFlash && worldShown) {
+@@ -3205,6 +3299,9 @@
      if (app->live && app->hud && app->view &&
          app->live->client().stage() == nox::client::HeadlessClient::Stage::InGame) {
          drawGameHud(*app);
 +#if defined(SDL_PLATFORM_ANDROID)
-+        noxsdl::android::drawTouch(*app);
++        if (!magnifying && !noxsdl::android::npcInteractionOpen(*app)) noxsdl::android::drawTouch(*app);
 +#endif
      }
      if (app->live) {
          drawSubtitles(*app); // ((noxcpp) over the HUD, under the windows)
-@@ -3227,7 +3316,13 @@
+@@ -3227,7 +3324,13 @@
      if (app->live && app->questWindows) {
          app->questWindows->draw(app->renderer, app->camera.viewWidth, app->camera.viewHeight);
      }
@@ -398,3 +415,48 @@
          app->quitMenu->draw(app->renderer, app->camera.viewWidth, app->camera.viewHeight);
      }
      if (app->live && app->options) {
+@@ -3313,4 +3416,8 @@
+         // only it; a fade's black over it hid the bar for the whole download.
+         app->cinematics->drawOverAll(app->renderer, app->camera.viewWidth, app->camera.viewHeight);
+     }
++#if defined(SDL_PLATFORM_ANDROID)
++    if (magnifying) noxsdl::android::drawMagnifiedTouch(*app);
++    else if (noxsdl::android::npcInteractionOpen(*app)) noxsdl::android::drawTouch(*app);
++#endif
+     endFrame(*app);
+@@ -3370,6 +3477,9 @@
+         app->audio.reset(); // (writes --audio-capture's file)
+         app->scriptPad.reset(); // (--pad-script's pad, then the pads and their subsystem)
+         app->pads.shutdown();
++#if defined(SDL_PLATFORM_ANDROID)
++        noxsdl::android::destroyMagnifierTexture();
++#endif
+         if (app->gammaTarget) {
+             SDL_DestroyTexture(app->gammaTarget);
+         }
+--- a/noxsdl/src/app.hpp
++++ b/noxsdl/src/app.hpp
+@@ -1242,6 +1242,6 @@
+ // frame.cpp
+ bool saveScreenshot(App& app);
+-void beginFrame(App& app);
++void beginFrame(App& app, bool forceTarget = false);
+ void endFrame(App& app);
+ void present(App& app);
+ SDL_AppResult showMovie(App& app, bool shotReady);
+--- a/noxsdl/src/frame.cpp
++++ b/noxsdl/src/frame.cpp
+@@ -93,10 +93,11 @@
+ /// The frame starts: with gamma above 1 (and the GPU renderer's gamma shader), drawn into a
+ /// texture the size of the output, for endFrame to put on the screen through the ramp.
+-void beginFrame(App& app)
++/// An overlay can also request this texture to sample the frame before presenting.
++void beginFrame(App& app, bool forceTarget)
+ {
+     padModeFrame(app); // ((noxcpp) the question which to play with, when it's due)
+     padMenuFrame(app); // ((noxcpp) the pad: which window has it, held directions; nothing without one)
+-    if (!gammaRamp(app) && !app.letterboxed) {
++    if (!forceTarget && !gammaRamp(app) && !app.letterboxed) {
+         return;
+     }
+     int w = 0, h = 0;

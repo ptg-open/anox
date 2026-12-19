@@ -31,6 +31,40 @@ struct UseTarget {
     }
 };
 
+struct Magnifier {
+    struct Finger {
+        SDL_FingerID id;
+        SDL_FPoint start;
+        SDL_FPoint point;
+        bool inPreview;
+        bool moved = false;
+    };
+
+    struct Pinch {
+        float distance;
+        float zoom;
+    };
+
+    static constexpr float defaultZoom = 3.0f;
+    static constexpr float minZoom = 1.0f;
+    static constexpr float maxZoom = 8.0f;
+
+    std::optional<SDL_FPoint> point;
+    std::array<std::optional<Finger>, 2> fingers;
+    std::optional<Pinch> pinch;
+    std::optional<SDL_FingerID> npcButton;
+    float zoom = defaultZoom;
+    std::vector<SDL_FingerID> contacts;
+    SDL_Texture* crop = nullptr;
+
+    void close()
+    {
+        point.reset();
+        fingers = {};
+        pinch.reset();
+    }
+};
+
 struct TouchState {
     std::optional<SDL_FingerID> stick;
     SDL_FPoint stickVector{};
@@ -67,6 +101,7 @@ struct TouchState {
     bool resumeRequired = false;
     bool background = false;
     CameraTouch camera;
+    Magnifier magnifier;
     const LiveSession* cameraSession = nullptr;
     std::uint32_t cameraMap = 0;
     std::optional<SDL_FPoint> worldTap;
@@ -145,12 +180,39 @@ inline bool cameraEnabled(const App& app)
     return app.live && !app.view3d.active() && !app.replay;
 }
 
+inline bool cameraZoomChanged() { return touch.camera.zoom != 1.0f; }
+
+inline bool npcInteractionOpen(const App& app)
+{
+    return app.tradeScreens && (app.tradeScreens->dialogOpen() || app.tradeScreens->shopOpen());
+}
+
+inline bool magnifierAvailable(const App& app)
+{
+    return app.live && app.view && app.hud && app.font && playing(app.live->client()) &&
+           !app.joinWaiting && !touch.resumeRequired && !(app.movie && app.movie->active()) &&
+           app.camera.viewWidth > 0 && app.camera.viewHeight > 0 &&
+           (npcInteractionOpen(app) || (controlsVisible(app) && cameraEnabled(app) && cameraZoomChanged()));
+}
+
+inline bool magnifierActive(const App& app)
+{
+    auto& magnifier = touch.magnifier;
+    if (magnifier.point && !magnifierAvailable(app)) magnifier.close();
+    return magnifier.point.has_value();
+}
+
 inline void syncCamera(const App& app)
 {
     if (touch.cameraSession == app.live.get() && touch.cameraMap == app.liveMapLoads) return;
     if (touch.camera.pinch && touch.camera.pinch->moving) saveZoom();
     touch.camera.clearFingers();
     touch.camera.recenter();
+    touch.magnifier.close();
+    if (touch.magnifier.npcButton) {
+        touch.magnifier.contacts.push_back(*touch.magnifier.npcButton);
+        touch.magnifier.npcButton.reset();
+    }
     touch.worldTap.reset();
     touch.worldTapSlot.reset();
     touch.destination.reset();
@@ -197,7 +259,8 @@ inline float buttonSize(const App& app)
 {
     const float density = std::max(1.0f, SDL_GetWindowDisplayScale(app.window));
     return std::min({std::max(48.0f * density, app.camera.viewHeight * 0.13f),
-                     app.camera.viewWidth / 8.4f, app.camera.viewHeight / 6.2f});
+                     app.camera.viewWidth / 8.4f,
+                     app.camera.viewHeight / (cameraEnabled(app) && cameraZoomChanged() ? 6.8f : 6.2f)});
 }
 
 inline SDL_FRect stickBounds(const App& app)
@@ -208,15 +271,18 @@ inline SDL_FRect stickBounds(const App& app)
 
 inline constexpr std::array labels{
     "1", "2", "3", "4", "5", "Attack", "Set", "HP", "MP", "Inv", "Use", "Menu",
-    "Jump", "Item", "Center", "Map", "Bag", "Book",
+    "Jump", "Item", "Center", "Map", "Bag", "Book", "1×", "Magnify",
 };
 inline constexpr int invButton = 9;
 inline constexpr int useButton = 10;
+inline constexpr int menuButton = 11;
 inline constexpr int itemButton = 13;
 inline constexpr int recenterButton = 14;
 inline constexpr int mapButton = 15;
 inline constexpr int bagButton = 16;
 inline constexpr int bookButton = 17;
+inline constexpr int resetZoomButton = 18;
+inline constexpr int magnifyButton = 19;
 inline constexpr std::uint64_t itemHoldMs = 550;
 inline constexpr std::size_t usePageSize = 5;
 
@@ -227,15 +293,17 @@ inline SDL_FRect buttonBounds(const App& app, int index)
     const float margin = size * 0.19f;
     const float legacy = nativeHudScale(app.camera.viewWidth, app.camera.viewHeight, maxZoom);
     if (index >= 9) {
-        // Coordinates count back from the top-right corner. Keep all tiles clear of the
-        // spell grid, including Center when a pan makes it visible.
-        constexpr std::array<SDL_Point, 9> wide{{
+        // Columns count left from the top-right corner.
+        constexpr std::array<SDL_Point, 11> wide{{
             {3, 0}, {2, 0}, {0, 0}, {1, 1}, {0, 1}, {2, 1}, {1, 0}, {5, 0}, {4, 0},
-        }}; // Bag Book Inv Use Map Menu / Center Jump Item
-        constexpr std::array<SDL_Point, 9> compact{{
+            {3, 1}, {4, 1},
+        }};
+        constexpr std::array<SDL_Point, 11> compact{{
             {2, 0}, {1, 0}, {0, 0}, {2, 1}, {0, 1}, {0, 2}, {1, 1}, {4, 0}, {3, 0},
-        }}; // Bag Book Inv Use Menu / Jump Map Item / Center
-        const bool fitsWide = app.camera.viewWidth - 563.0f * legacy >= 4 * step + margin;
+            {1, 2}, {2, 2},
+        }};
+        const bool zoomControls = cameraEnabled(app) && cameraZoomChanged();
+        const bool fitsWide = app.camera.viewWidth - 563.0f * legacy >= (zoomControls ? 5 : 4) * step + margin;
         const auto cell = (fitsWide ? wide : compact)[static_cast<std::size_t>(index - 9)];
         return {app.camera.viewWidth - margin - size - cell.x * step, margin + cell.y * step, size, size};
     }
@@ -246,10 +314,25 @@ inline SDL_FRect buttonBounds(const App& app, int index)
 
 inline bool contains(SDL_FRect box, SDL_FPoint point) { return SDL_PointInRectFloat(&point, &box); }
 
-inline bool buttonVisible(int index)
+inline bool buttonVisible(const App& app, int index)
 {
     if (index == bagButton || index == bookButton) return touch.inventoryButtons;
+    if (index == resetZoomButton) return cameraEnabled(app) && cameraZoomChanged();
+    if (index == magnifyButton) return magnifierAvailable(app);
     return index != recenterButton || touch.camera.panned();
+}
+
+inline SDL_FRect magnifierBounds(const App& app)
+{
+    // Span the main button group, including the zoom row when it wraps.
+    const auto inv = buttonBounds(app, invButton);
+    const auto use = buttonBounds(app, useButton);
+    const auto magnify = buttonBounds(app, magnifyButton);
+    const float left = std::floor(std::min({inv.x, use.x, magnify.x}));
+    const float right = std::ceil(buttonBounds(app, menuButton).x + inv.w);
+    const float top = std::floor(inv.y);
+    const float bottom = std::ceil(magnify.y + magnify.h);
+    return {left, top, right - left, bottom - top};
 }
 
 inline std::size_t menuChoices()
@@ -476,6 +559,111 @@ inline bool handleMenuFinger(App& app, SDL_FingerID id, SDL_FPoint point, bool d
     return true;
 }
 
+inline void openMagnifier(App& app)
+{
+    auto& magnifier = touch.magnifier;
+    for (const auto& finger : touch.camera.fingers) {
+        if (finger) magnifier.contacts.push_back(finger->id);
+    }
+    if (touch.stick) magnifier.contacts.push_back(*touch.stick);
+    if (touch.pointer) {
+        magnifier.contacts.push_back(*touch.pointer);
+        if (app.input) app.input->releaseAll();
+        if (app.inventory) app.inventory->cancelDrag();
+        if (app.book) app.book->cancelDrag();
+    }
+    if (app.tradeScreens) app.tradeScreens->cancelStockTouch();
+    touch.camera.clearFingers();
+    touch.stick.reset();
+    touch.pointer.reset();
+    touch.worldTap.reset();
+    touch.worldTapSlot.reset();
+    touch.destination.reset();
+    touch.pendingSlot.reset();
+    touch.attack = false;
+    touch.combatAim = false;
+    dismissTouchMenus();
+    magnifier.point = SDL_FPoint{0.5f, 0.5f};
+    magnifier.zoom = Magnifier::defaultZoom;
+}
+
+inline bool handleMagnifierFinger(const App& app, const SDL_TouchFingerEvent& finger, SDL_FPoint point, bool inside)
+{
+    auto& magnifier = touch.magnifier;
+    const bool active = magnifierActive(app);
+    const bool down = finger.type == SDL_EVENT_FINGER_DOWN;
+    const bool released = finger.type == SDL_EVENT_FINGER_UP || finger.type == SDL_EVENT_FINGER_CANCELED;
+    const auto id = finger.fingerID;
+    if (!active) {
+        if (released) return std::erase(magnifier.contacts, id) != 0;
+        return std::ranges::find(magnifier.contacts, id) != magnifier.contacts.end();
+    }
+    auto& [first, second] = magnifier.fingers;
+    const bool inPreview = inside && contains(magnifierBounds(app), point);
+    const float slop = 8.0f * std::max(1.0f, SDL_GetWindowDisplayScale(app.window));
+    if (down) {
+        magnifier.contacts.push_back(id);
+        if (!first || !second) {
+            (!first ? first : second) = Magnifier::Finger{id, point, point, inPreview};
+            if (first && second) {
+                magnifier.pinch = Magnifier::Pinch{
+                    std::max(distance(first->point, second->point), slop), magnifier.zoom,
+                };
+            }
+        }
+    }
+
+    for (auto& contact : magnifier.fingers) {
+        if (!contact || contact->id != id) continue;
+        if (finger.type != SDL_EVENT_FINGER_CANCELED) {
+            contact->point = point;
+            contact->moved |= distance(contact->start, point) >= slop;
+            if (magnifier.pinch) {
+                if (first && second) {
+                    const auto& pinch = *magnifier.pinch;
+                    const float spread = std::max(distance(first->point, second->point), slop);
+                    magnifier.zoom = std::clamp(pinch.zoom * (spread / pinch.distance),
+                                                Magnifier::minZoom, Magnifier::maxZoom);
+                }
+            } else if (!contact->inPreview) {
+                magnifier.point = SDL_FPoint{
+                    std::clamp(point.x / app.camera.viewWidth, 0.0f, 1.0f),
+                    std::clamp(point.y / app.camera.viewHeight, 0.0f, 1.0f),
+                };
+            } else if (finger.type == SDL_EVENT_FINGER_UP && inPreview && !contact->moved) {
+                magnifier.close();
+            }
+        }
+        if (released) {
+            contact.reset();
+            if (!first && !second) magnifier.pinch.reset();
+        }
+        break;
+    }
+    if (released) std::erase(magnifier.contacts, id);
+    return true;
+}
+
+inline bool handleNpcMagnifierButton(App& app, const SDL_TouchFingerEvent& finger, SDL_FPoint point, bool inside)
+{
+    auto& button = touch.magnifier.npcButton;
+    const auto id = finger.fingerID;
+    const bool overButton = npcInteractionOpen(app) && magnifierAvailable(app) && inside &&
+                            contains(buttonBounds(app, menuButton), point);
+    if (button == id) {
+        if (finger.type == SDL_EVENT_FINGER_UP || finger.type == SDL_EVENT_FINGER_CANCELED) {
+            button.reset();
+            if (finger.type == SDL_EVENT_FINGER_UP && overButton) openMagnifier(app);
+        }
+        return true;
+    }
+    if (!button && finger.type == SDL_EVENT_FINGER_DOWN && overButton) {
+        button = id;
+        return true;
+    }
+    return false;
+}
+
 inline void runButton(App& app, int index, SDL_FPoint point)
 {
     if (index == invButton) {
@@ -493,6 +681,15 @@ inline void runButton(App& app, int index, SDL_FPoint point)
     }
     if (index == recenterButton) {
         touch.camera.recenter();
+        return;
+    }
+    if (index == resetZoomButton) {
+        touch.camera.zoom = 1.0f;
+        saveZoom();
+        return;
+    }
+    if (index == magnifyButton) {
+        openMagnifier(app);
         return;
     }
     if (index == mapButton) {
@@ -524,7 +721,7 @@ inline void runButton(App& app, int index, SDL_FPoint point)
     }
     constexpr std::array actions{"NextSpellSet", "QuickHealth", "QuickMana"};
     if (index <= 8) liveControls(app, {actions[static_cast<std::size_t>(index - 6)]});
-    else liveControls(app, {index == 11 ? "ToggleQuitMenu" : "Jump"});
+    else liveControls(app, {index == menuButton ? "ToggleQuitMenu" : "Jump"});
 }
 
 inline void pointerEvent(App& app, const SDL_TouchFingerEvent& finger, SDL_FPoint raw)
@@ -663,6 +860,9 @@ inline bool handleTouch(App& app, const SDL_Event& event)
         if (touch.camera.pinch && touch.camera.pinch->moving) saveZoom();
         touch.camera.clearFingers();
         touch.camera.recenter();
+        touch.magnifier.close();
+        touch.magnifier.contacts.clear();
+        touch.magnifier.npcButton.reset();
         touch.worldTap.reset();
         touch.worldTapSlot.reset();
         touch.stick.reset();
@@ -710,6 +910,9 @@ inline bool handleTouch(App& app, const SDL_Event& event)
     const bool cancelled = event.type == SDL_EVENT_FINGER_CANCELED;
     const bool release = event.type == SDL_EVENT_FINGER_UP || cancelled;
 
+    if (handleMagnifierFinger(app, finger, point, inside)) return true;
+    if (handleNpcMagnifierButton(app, finger, point, inside)) return true;
+
     if (touch.resumeRequired) {
         if (release && !cancelled) {
             touch.resumeRequired = false;
@@ -751,7 +954,7 @@ inline bool handleTouch(App& app, const SDL_Event& event)
     if (onPlayfield) {
         onPlayfield = touch.tapMovement || !containsStick(app, point);
         for (int index = 0; onPlayfield && index < static_cast<int>(labels.size()); ++index) {
-            if (buttonVisible(index)) onPlayfield = !contains(buttonBounds(app, index), point);
+            if (buttonVisible(app, index)) onPlayfield = !contains(buttonBounds(app, index), point);
         }
     }
     if (cameraFinger(app, finger, point, onPlayfield)) return true;
@@ -766,7 +969,8 @@ inline bool handleTouch(App& app, const SDL_Event& event)
                     SDL_GetTicks() - touch.actionStarted >= itemHoldMs) {
                     openItemMenu();
                 }
-                if (index < 6 || ((!touch.itemHeld || index != itemButton) &&
+                if (index < 6 || ((index < resetZoomButton || buttonVisible(app, index)) &&
+                                  (!touch.itemHeld || index != itemButton) &&
                                   contains(buttonBounds(app, index), point))) {
                     runButton(app, index, point);
                 }
@@ -833,7 +1037,7 @@ inline bool handleTouch(App& app, const SDL_Event& event)
             return true;
         }
         for (int i = 0; i < static_cast<int>(labels.size()); ++i) {
-            if (!buttonVisible(i)) continue;
+            if (!buttonVisible(app, i)) continue;
             if (!touch.action && contains(buttonBounds(app, i), point)) {
                 touch.action = id;
                 touch.actionIndex = i;
@@ -916,7 +1120,9 @@ inline PadSteer steerTouch(App& app, PadSteer fallback)
 inline void drawTouch(const App& app)
 {
     updateTouchMenus(app);
-    if ((!controlsVisible(app) && !touch.resumeRequired) || !app.font) return;
+    const bool gameplay = controlsVisible(app);
+    const bool npcInteraction = npcInteractionOpen(app) && magnifierAvailable(app);
+    if ((!gameplay && !npcInteraction && !touch.resumeRequired) || !app.font) return;
     SDL_SetRenderDrawBlendMode(app.renderer, SDL_BLENDMODE_BLEND);
     const auto label = [&](SDL_FRect box, std::string_view value, float y, float fraction, bool dim) {
         const int pixels = std::max(12, static_cast<int>(box.h * fraction));
@@ -932,12 +1138,14 @@ inline void drawTouch(const App& app)
         label(box, "Tap to resume", 0.34f, 0.25f, false);
         return;
     }
-    if (!touch.tapMovement) art::stick(app.renderer, stickBounds(app), touch.stickVector, touch.stick.has_value());
+    if (gameplay && !touch.tapMovement) {
+        art::stick(app.renderer, stickBounds(app), touch.stickVector, touch.stick.has_value());
+    }
     const auto& self = app.live->client().world().self();
     const auto* bottles = quickbarState(app).bottles;
     for (int i = 0; i < static_cast<int>(labels.size()); ++i) {
-        if (!buttonVisible(i)) continue;
-        const auto box = buttonBounds(app, i);
+        if ((!gameplay && i != magnifyButton) || !buttonVisible(app, i)) continue;
+        const auto box = buttonBounds(app, npcInteraction ? menuButton : i);
         const auto slot = i < 5 ? app.bars.current()[static_cast<std::size_t>(i)].id : 0;
         const bool itemAssigned = i == itemButton && touch.itemShortcut != 0;
         const bool unavailable = (slot && isWarrior(app) && slot < self.abilityReady.size() && !self.abilityReady[slot]) ||
@@ -949,7 +1157,8 @@ inline void drawTouch(const App& app)
                               (i == bagButton && bagOpen) || (i == bookButton && bookOpen) ||
                               (i == useButton && touch.menu == TouchMenu::Use) ||
                               (i == mapButton && app.minimap && app.minimap->shown());
-        const auto state = touch.action && touch.actionIndex == i ? art::State::Pressed :
+        const bool pressed = (touch.action && touch.actionIndex == i) || (npcInteraction && touch.magnifier.npcButton);
+        const auto state = pressed ? art::State::Pressed :
                            selected ? art::State::Selected : unavailable ? art::State::Unavailable :
                            i < 5 && !slot ? art::State::Empty : art::State::Ready;
         art::tile(app.renderer, box, state, i == 5);
@@ -1000,6 +1209,86 @@ inline void drawTouch(const App& app)
             y += lineHeight;
         }
     }
+}
+
+inline void destroyMagnifierTexture()
+{
+    auto& crop = touch.magnifier.crop;
+    if (crop) SDL_DestroyTexture(std::exchange(crop, nullptr));
+}
+
+inline bool captureMagnifier(const App& app, const SDL_FRect& source, int width, int height)
+{
+    auto& magnifier = touch.magnifier;
+    auto* scene = SDL_GetRenderTarget(app.renderer);
+    if (!scene || scene != app.gammaTarget || width <= 0 || height <= 0) return false;
+
+    float currentWidth = 0, currentHeight = 0;
+    if (magnifier.crop &&
+        (!SDL_GetTextureSize(magnifier.crop, &currentWidth, &currentHeight) ||
+         currentWidth != width || currentHeight != height)) {
+        destroyMagnifierTexture();
+    }
+    if (!magnifier.crop) {
+        magnifier.crop = SDL_CreateTexture(app.renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET,
+                                           width, height);
+        if (!magnifier.crop) return false;
+        SDL_SetTextureBlendMode(magnifier.crop, SDL_BLENDMODE_NONE);
+    }
+    SDL_ScaleMode scaleMode;
+    if (!SDL_GetTextureScaleMode(scene, &scaleMode)) return false;
+    if (!SDL_SetRenderTarget(app.renderer, magnifier.crop)) return false;
+    const bool copied = SDL_SetTextureScaleMode(scene, SDL_SCALEMODE_NEAREST) &&
+                        SDL_RenderTexture(app.renderer, scene, &source, nullptr);
+    SDL_SetTextureScaleMode(scene, scaleMode);
+    return SDL_SetRenderTarget(app.renderer, scene) && copied;
+}
+
+inline void drawMagnifiedTouch(const App& app)
+{
+    if (!magnifierActive(app)) {
+        drawTouch(app);
+        return;
+    }
+    auto& magnifier = touch.magnifier;
+    const auto box = magnifierBounds(app);
+    const float border = std::max(2.0f, std::round(buttonSize(app) * 0.04f));
+    constexpr int grid = static_cast<int>(Magnifier::defaultZoom);
+    const int width = grid * static_cast<int>((box.w - 2 * border) / grid);
+    const int height = grid * static_cast<int>((box.h - 2 * border) / grid);
+    const float viewWidth = app.camera.viewWidth;
+    const float viewHeight = app.camera.viewHeight;
+    const float sourceWidth = width / magnifier.zoom;
+    const float sourceHeight = height / magnifier.zoom;
+    const SDL_FRect source{
+        std::clamp(std::round(magnifier.point->x * viewWidth - sourceWidth * 0.5f), 0.0f, viewWidth - sourceWidth),
+        std::clamp(std::round(magnifier.point->y * viewHeight - sourceHeight * 0.5f), 0.0f, viewHeight - sourceHeight),
+        sourceWidth, sourceHeight,
+    };
+    // Take the crop before any Android controls are drawn into the scene texture.
+    const bool captured = captureMagnifier(app, source, width, height);
+    if (!captured) magnifier.close();
+    drawTouch(app);
+    if (!captured) return;
+
+    SDL_SetRenderDrawBlendMode(app.renderer, SDL_BLENDMODE_NONE);
+    SDL_SetRenderDrawColor(app.renderer, 28, 21, 15, 255);
+    const auto outside = art::inset(source, -1.0f);
+    const auto inside = art::inset(source, 1.0f);
+    SDL_RenderRect(app.renderer, &outside);
+    SDL_RenderRect(app.renderer, &inside);
+    SDL_SetRenderDrawColor(app.renderer, 252, 214, 148, 255);
+    SDL_RenderRect(app.renderer, &source);
+    SDL_SetRenderDrawColor(app.renderer, 28, 21, 15, 255);
+    SDL_RenderFillRect(app.renderer, &box);
+    SDL_SetRenderDrawColor(app.renderer, 252, 214, 148, 255);
+    SDL_RenderRect(app.renderer, &box);
+    const SDL_FRect preview{
+        box.x + std::floor((box.w - width) * 0.5f),
+        box.y + std::floor((box.h - height) * 0.5f),
+        static_cast<float>(width), static_cast<float>(height),
+    };
+    SDL_RenderTexture(app.renderer, magnifier.crop, nullptr, &preview);
 }
 
 } // namespace noxsdl::android
