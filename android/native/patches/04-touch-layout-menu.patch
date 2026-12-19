@@ -1,0 +1,102 @@
+--- a/noxsdl/src/quit_menu.hpp
++++ b/noxsdl/src/quit_menu.hpp
+@@ -43,6 +43,9 @@
+         std::function<void()> observe;
+         std::function<void()> quit;
+         std::function<void()> options; ///< Options (this has closed)
++#if defined(SDL_PLATFORM_ANDROID)
++        std::function<void()> editTouchLayout;
++#endif
+         /// A solo game (game flag 0x800: main.cpp's soloGame).
+         std::function<bool()> solo;
+         /// The open's refusals in a solo game: our drawable dying or dead (2, 1, 0x33), an
+--- a/noxsdl/src/quit_menu.cpp
++++ b/noxsdl/src/quit_menu.cpp
+@@ -13,6 +13,9 @@
+ // QuitMenu.wnd
+ constexpr std::int32_t kAutoLoad = 9001, kAutoSave = 9002, kSave = 9003, kQuit = 9004, kOptions = 9005,
+                        kResume = 9006, kObserve = 9007, kGameplay = 9008, kVote = 9009;
++#if defined(SDL_PLATFORM_ANDROID)
++constexpr std::int32_t kEditTouchLayout = 9010;
++#endif
+ // dlg.wnd
+ constexpr std::int32_t kDlgText = 4004, kDlgTitle = 4005, kDlgNo = 4006, kDlgYes = 4007, kDlgOk = 4001,
+                        kDlgCancel = 4002;
+@@ -23,7 +26,15 @@
+     : gui_(std::move(res)), windowDir_(std::move(windowDir)), callbacks_(std::move(callbacks))
+ {
+     // wndLoadQuitMenu: loaded once, centred across; hidden until Escape.
+-    menu_ = gui_.load(windowDir_ / "QuitMenu.wnd", [this](gui::Window&, int message, gui::Window& from) {
++    auto definition = nox::gui::loadWindowFile(windowDir_ / "QuitMenu.wnd");
++#if defined(SDL_PLATFORM_ANDROID)
++    if (const auto* options = definition.find(kOptions); options && callbacks_.editTouchLayout) {
++        auto edit = *options;
++        edit.id = kEditTouchLayout;
++        definition.children.push_back(std::move(edit));
++    }
++#endif
++    menu_ = gui_.load(definition, [this](gui::Window&, int message, gui::Window& from) {
+         if (message != gui::Clicked) {
+             return false;
+         }
+@@ -46,6 +57,9 @@
+         gameplayText_ = gameplay->text;
+         gameplayRect_ = gameplay->rect;
+     }
++#if defined(SDL_PLATFORM_ANDROID)
++    if (auto* edit = menu_->find(kEditTouchLayout)) edit->text = "Edit touch layout";
++#endif
+     menu_->show(false);
+ }
+
+@@ -113,6 +127,15 @@
+     }
+     menu_->rect.w = 220;
+     menu_->rect.h = below ? 330 : 285;
++#if defined(SDL_PLATFORM_ANDROID)
++    if (auto* edit = menu_->find(kEditTouchLayout)) {
++        edit->show(solo && !campaign);
++        if (solo && !campaign) {
++            edit->rect.y = voteRect_.y + 45;
++            menu_->rect.h += 45;
++        }
++    }
++#endif
+ }
+
+ void QuitMenu::newGame()
+@@ -206,6 +229,12 @@
+         // 0x232B: closed; solo, the save menu (a network game's CliNet_SendRequestSavePlayer:
+         // not yet).
+         return closeThen(&Callbacks::save, true);
++#if defined(SDL_PLATFORM_ANDROID)
++    case kEditTouchLayout:
++        // Leave the pause menu open to retain its pause while arranging controls.
++        if (callbacks_.editTouchLayout) deferred_.push_back(callbacks_.editTouchLayout);
++        return true;
++#endif
+     case kObserve:
+         return closeThen(&Callbacks::observe);
+     case kOptions:
+--- a/noxsdl/src/game_windows.cpp
++++ b/noxsdl/src/game_windows.cpp
+@@ -2,6 +2,9 @@
+ // chat, the in-game menu, the host's Server Settings, the message of the day, the lag window, the
+ // scoreboard, the map vote, the modes' own UIs (mode_ui.hpp), the map download.
+ #include "app.hpp"
++#if defined(SDL_PLATFORM_ANDROID)
++#include "android_touch.hpp"
++#endif
+ #include "mode_ui.hpp"
+ #include "pad/pad_remap.hpp"
+
+@@ -319,6 +322,9 @@
+
+     QuitMenu::Callbacks quitCallbacks;
+     quitCallbacks.options = [app] { openOptions(*app); };
++#if defined(SDL_PLATFORM_ANDROID)
++    quitCallbacks.editTouchLayout = [app] { android::beginTouchLayout(*app); };
++#endif
+     quitCallbacks.observe = [app] {
+         if (app->live) {
+             app->live->client().observe();

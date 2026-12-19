@@ -7,7 +7,7 @@
 +#if defined(__ANDROID__)
 +#include <fstream>
 +#endif
- 
+
  #include "noxcore/content/content_pack.hpp"
  #include "noxcore/io/byte_reader.hpp"
 @@ -257,7 +260,20 @@
@@ -37,7 +37,7 @@
 @@ -145,6 +145,13 @@
      /// The movie over: its sound stopped, the music let go.
      void endMovie();
- 
+
 +#if defined(SDL_PLATFORM_ANDROID)
 +    void setActivityAudioPaused(bool paused) {
 +        if (!stream_) return;
@@ -47,7 +47,7 @@
 +#endif
      /// Once a frame.
      void update();
- 
+
 --- a/noxsdl/src/live_scene.cpp
 +++ b/noxsdl/src/live_scene.cpp
 @@ -3,6 +3,9 @@
@@ -169,8 +169,11 @@
      // ((noxcpp) Escape, or the pad's B or Start, skips the update check's wait: told from the event as
      // SDL gave it, before the pads' layer below makes it another or nobody's.)
      const bool skipsUpdateWait = updateWaitSkips(*app, *event);
-@@ -1919,7 +1941,11 @@
+@@ -1919,7 +1941,14 @@
          app.letterboxed = app.letterboxed || area.x != 0 || area.y != 0 || area.w != outW || area.h != outH;
++#if defined(SDL_PLATFORM_ANDROID)
++        noxsdl::android::layoutTouchControls(app, area);
++#endif
      }
      if (app.live) {
 -        app.camera.zoom = viewZoom(app); // a game's view is fixed by its Options
@@ -181,8 +184,8 @@
 +#endif
      }
  }
- 
-@@ -2251,7 +2277,9 @@
+
+@@ -2251,7 +2280,9 @@
          app.menus->showReplays();
          handMouseTo(app, MouseOwner::Menus);
          app.logMenuPointer = true;
@@ -192,7 +195,7 @@
          return SDL_APP_CONTINUE;
      }
      const bool failed = app.live->client().stage() == nox::client::HeadlessClient::Stage::Failed || app.live->tooOld();
-@@ -2347,7 +2375,9 @@
+@@ -2347,7 +2378,9 @@
              }
              handMouseTo(app, MouseOwner::Menus);
              app.logMenuPointer = true;
@@ -202,7 +205,7 @@
              return SDL_APP_CONTINUE;
          }
          if (std::exchange(app.soloFromMenus, false)) {
-@@ -2370,7 +2400,9 @@
+@@ -2370,7 +2403,9 @@
          }
          handMouseTo(app, MouseOwner::Menus); // (nothing of a play view's mouse left behind)
          app.logMenuPointer = true;
@@ -212,7 +215,7 @@
          return SDL_APP_CONTINUE;
      }
      return failed ? SDL_APP_FAILURE : SDL_APP_SUCCESS;
-@@ -2446,10 +2478,23 @@
+@@ -2446,10 +2481,23 @@
      const bool keysFree = !(app.quitMenu && app.quitMenu->isOpen());
      // (noxcpp) The left stick first: moving the way it leans (its move and cursor point sent), or
      // at rest with the pad in use facing the way it last went; else the mouse's, as ever.
@@ -237,7 +240,7 @@
      const bool attacking3d = keysFree && app.input && app.input->held(kAction); // (the 3D view faces the crosshair while attacking)
      const bool moving = steer == PadSteer::Moves ||
                          (keysFree && ((app.input && app.input->held(kMoveForward)) || app.view3d.walking(attacking3d)));
-@@ -2466,7 +2511,7 @@
+@@ -2466,7 +2514,7 @@
          }
      }
      app.running = moving;
@@ -246,7 +249,7 @@
      {
          // InvertSpellTarget held: the set's spells turned on or off
          // us while it's down, and back when it's let go.
-@@ -2482,7 +2527,7 @@
+@@ -2482,7 +2530,7 @@
              uiSound(app, 0x399);
          }
      }
@@ -255,7 +258,7 @@
          const SDL_FPoint m = mousePos(app);
          client.setCursor(static_cast<int>(app.camera.left() + m.x / app.camera.zoom),
                           static_cast<int>(app.camera.top() + m.y / app.camera.zoom));
-@@ -2511,11 +2556,16 @@
+@@ -2511,11 +2559,16 @@
  #endif
          weather->update(*told, SDL_GetTicksNS(), app.camera, static_cast<WeatherFx::Level>(std::clamp(app.weatherEffects, 0, 2)));
      }
@@ -273,7 +276,7 @@
          app.light.build(app.view3d.worldCamera(app.camera), weather ? weather->ambient(ambient) : ambient, frameLights(app, liveCodes), frame);
          light = &app.light;
      }
-@@ -2524,7 +2574,7 @@
+@@ -2524,7 +2577,7 @@
          blockers.clear();
          sightBlockers(app, blockers); // (the live ones, then the map's)
          // (The map's near enough to matter, each numbered as in the whole list.)
@@ -282,7 +285,7 @@
          app.view->sightBlockers(blockers, app.live ? &liveCodes : nullptr, &blockerArea);
          // The eye: the view's centre (which holds the shake the camera took) plus the shake as
          // the scene draw swings it before working out the sight, so a shaken view keeps the
-@@ -2532,7 +2582,7 @@
+@@ -2532,7 +2585,7 @@
          const int jiggle = app.effects->jiggle();
          const int eyeShift = jiggle > 0 ? 1 - jiggle : jiggle < 0 ? -1 - jiggle : 0;
          app.sight.setClassicWalls(app.classicWalls);
@@ -291,7 +294,7 @@
                          blockers, eyeShift);
          app.sight.setSoftEdges(app.softShadowEdge);
          sight = &app.sight;
-@@ -2551,6 +2601,9 @@
+@@ -2551,6 +2604,9 @@
              return x < c.left() || x > c.right() || y < c.top() || y > c.bottom();
          });
      }
@@ -301,7 +304,7 @@
      updatePending(app); // (a map editor session's walls, floor and things not yet published: drawing only)
      // The view's clock this frame, before anything of the world's draw goes by it (the ripples'
      // feed, the floor's water, the scene; the 3D view sets its own as it draws). (The viewer's
-@@ -2696,7 +2749,17 @@
+@@ -2696,7 +2752,22 @@
          // the game's view (the windowSize box) and centred across the screen.
          const int w = app.camera.viewWidth;
          const int h = app.camera.viewHeight;
@@ -309,10 +312,15 @@
 +#if defined(SDL_PLATFORM_ANDROID)
 +        const float textScale = noxsdl::android::screenTextScale(w, h);
 +        const bool mobileMessages = noxsdl::android::interfaceZoom > 1.0f && noxsdl::android::controlsVisible(app);
-+        noxsdl::android::messageCeiling = mobileMessages ? noxsdl::android::buttonBounds(app, 0).y : 0.0f;
-+        const float room = mobileMessages ? 2.0f * std::min(noxsdl::android::buttonBounds(app, 9).x,
-+            noxsdl::android::buttonBounds(app, noxsdl::android::mapButton).x) - w - 16 : 0.0f;
-+        noxsdl::android::messageWidth = mobileMessages ? std::max(1.0f, room) : 0.0f;
++        const SDL_FRect view{0, 0, static_cast<float>(w), static_cast<float>(h)};
++        const auto combat = noxsdl::android::touchBoxes[noxsdl::android::CombatButtons];
++        const auto shortcuts = noxsdl::android::touchBoxes[noxsdl::android::ShortcutButtons];
++        const bool combatOverGame = mobileMessages && noxsdl::android::touchBoxesOverlap(combat, view);
++        noxsdl::android::messageCeiling = combatOverGame ? std::max(0.0f, combat.y) : 0.0f;
++        const float room = 2.0f * std::min(noxsdl::android::buttonBounds(app, noxsdl::android::invButton).x,
++            noxsdl::android::buttonBounds(app, noxsdl::android::mapButton).x) - w - 16;
++        noxsdl::android::messageWidth = mobileMessages && noxsdl::android::touchBoxesOverlap(shortcuts, view) && room > 0
++            ? room : 0.0f;
 +#else
 +        const float textScale = Hud::scale(w, h) * a11y::textScale();
 +#endif
@@ -320,7 +328,7 @@
                            gameFrame(app)); // ((noxcpp) at Options' Text Size)
      }
      app.spellLimits.update(client.world(), client.netCode(), clockFrame());
-@@ -2816,6 +2879,18 @@
+@@ -2816,6 +2887,18 @@
  SDL_AppResult SDL_AppIterate(void* appstate)
  {
      auto* app = static_cast<App*>(appstate);
@@ -339,7 +347,7 @@
      LocalHost::pumpRetired(); // (hosts that left their game, gone once their players acked)
      tickHost(*app);
      checkSession(*app); // (a map editor session's client side)
-@@ -2842,7 +2917,14 @@
+@@ -2842,7 +2925,14 @@
          }
          return editorFrame(*app);
      }
@@ -354,7 +362,7 @@
      if (embedded && !app->playTestCaptured) {
          editorMouse(*app); // (the game in the editor's Map panel, the input the editor's: the system's pointer)
      } else {
-@@ -3029,8 +3111,12 @@
+@@ -3029,8 +3119,12 @@
          }
          if (const auto pos = app->interpolator.camera()) {
              // On whole screen pixels, so the floor and the sprites scroll in step.
@@ -367,7 +375,7 @@
          }
          for (auto& [id, ui] : app->modeUis) {
              ui->cameraSet(*app); // (a mode guest's view on the scene's actor while its bars are up)
-@@ -3095,6 +3181,9 @@
+@@ -3095,6 +3189,9 @@
          shotReady = shotReady && ((inGame && !app->mapHeld && SDL_GetTicks() - app->inGameSinceMs >= waitMs) || timedOut);
          if (app->view) {
              extra = liveSprites(*app, markers, healthBars);
@@ -377,7 +385,7 @@
              app->effects->setView(app->camera);
              app->effects->setGameData(&app->gameData, gameFlags(*app));
              app->effects->update(app->interpolator.gameTime(), app->anchors, app->sprites.get());
-@@ -3155,7 +3244,12 @@
+@@ -3155,7 +3252,12 @@
      // world that frame (one game frame's time, however long the game's clock stands: white_flash.hpp).
      const bool whiteFlash = app->live && app->effects->whiteFlash(SDL_GetTicks(), app->view && worldShown);
      const std::uint8_t clear = whiteFlash ? 255 : 0;
@@ -390,7 +398,7 @@
      SDL_SetRenderDrawColor(app->renderer, clear, clear, clear, SDL_ALPHA_OPAQUE);
      SDL_RenderClear(app->renderer);
      if (app->view && !whiteFlash && worldShown) {
-@@ -3205,6 +3299,9 @@
+@@ -3205,6 +3307,9 @@
      if (app->live && app->hud && app->view &&
          app->live->client().stage() == nox::client::HeadlessClient::Stage::InGame) {
          drawGameHud(*app);
@@ -400,13 +408,14 @@
      }
      if (app->live) {
          drawSubtitles(*app); // ((noxcpp) over the HUD, under the windows)
-@@ -3227,7 +3324,13 @@
+@@ -3227,7 +3332,14 @@
      if (app->live && app->questWindows) {
          app->questWindows->draw(app->renderer, app->camera.viewWidth, app->camera.viewHeight);
      }
 -    if (app->live && app->quitMenu) {
 +    if (app->live && app->quitMenu
 +#if defined(SDL_PLATFORM_ANDROID)
++        && !noxsdl::android::touchEditor.draft
 +        && !(app->options && app->options->isOpen())
 +        && !(app->inputConfig && app->inputConfig->isOpen())
 +        && !(app->controllerWindow && app->controllerWindow->isOpen())
@@ -415,7 +424,7 @@
          app->quitMenu->draw(app->renderer, app->camera.viewWidth, app->camera.viewHeight);
      }
      if (app->live && app->options) {
-@@ -3313,4 +3416,8 @@
+@@ -3313,4 +3425,8 @@
          // only it; a fade's black over it hid the bar for the whole download.
          app->cinematics->drawOverAll(app->renderer, app->camera.viewWidth, app->camera.viewHeight);
      }
@@ -424,7 +433,7 @@
 +    else if (noxsdl::android::npcInteractionOpen(*app)) noxsdl::android::drawTouch(*app);
 +#endif
      endFrame(*app);
-@@ -3370,6 +3477,9 @@
+@@ -3370,6 +3486,9 @@
          app->audio.reset(); // (writes --audio-capture's file)
          app->scriptPad.reset(); // (--pad-script's pad, then the pads and their subsystem)
          app->pads.shutdown();
@@ -446,7 +455,15 @@
  SDL_AppResult showMovie(App& app, bool shotReady);
 --- a/noxsdl/src/frame.cpp
 +++ b/noxsdl/src/frame.cpp
-@@ -93,10 +93,11 @@
+@@ -5,4 +5,7 @@
+ #include "app.hpp"
+ #include "backend_hooks.hpp"
++#if defined(SDL_PLATFORM_ANDROID)
++#include "android_touch.hpp"
++#endif
+ #if NOX_PRIVATE_TOOLS
+ #include "dev_hooks.hpp"
+@@ -93,10 +96,11 @@
  /// The frame starts: with gamma above 1 (and the GPU renderer's gamma shader), drawn into a
  /// texture the size of the output, for endFrame to put on the screen through the ramp.
 -void beginFrame(App& app)
@@ -460,3 +477,16 @@
          return;
      }
      int w = 0, h = 0;
+@@ -181,6 +185,12 @@
+             SDL_SetGPURenderState(app.renderer, nullptr);
+         }
+     }
++#if defined(SDL_PLATFORM_ANDROID)
++    if (app.live && app.hud && app.view &&
++        app.live->client().stage() == nox::client::HeadlessClient::Stage::InGame) {
++        android::drawWindowTouch(app);
++    }
++#endif
+     if (std::exchange(app.screenshotWanted, false)) {
+         saveF12Screenshot(app);
+     }

@@ -78,6 +78,11 @@ the separate **Attack** button, potion shortcuts, and **Set** control as before.
 Tap **Map** to show or hide the minimap in the upper-left corner. The Map
 button stays lit while the map is open, and you can keep moving.
 
+Open **Menu → Edit touch layout** to move the stick, combat buttons, or
+utility buttons as a group. Drag a group anywhere in the safe screen area,
+including across the edge of the game view. Tap **Save** to keep your positions,
+or **Reset** and then **Save** to restore the original layout.
+
 Tap **Inv** to reveal **Bag** and **Book**. Choosing one or touching elsewhere
 hides the extra buttons. Drag an item from Bag onto **Item** to assign the
 shortcut. Press and hold the assigned Item button, then tap **Clear shortcut**

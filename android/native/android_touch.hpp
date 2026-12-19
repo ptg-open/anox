@@ -4,6 +4,7 @@
 #include "android_camera.hpp"
 #include "android_ui_zoom.hpp"
 #include "android_touch_art.hpp"
+#include "android_touch_layout.hpp"
 #include "backend_hooks.hpp"
 #include "cursor_pick.hpp"
 
@@ -11,6 +12,8 @@
 #include <cctype>
 #include <cmath>
 #include <fstream>
+#include <iomanip>
+#include <limits>
 #include <optional>
 
 namespace noxsdl::android {
@@ -79,6 +82,7 @@ struct TouchState {
     std::optional<SDL_FingerID> action;
     int actionIndex = 0;
     SDL_FPoint actionStart{};
+    float actionSize = 0;
     std::uint64_t actionStarted = 0;
     bool itemHeld = false;
     bool inventoryButtons = false;
@@ -110,6 +114,74 @@ struct TouchState {
 
 inline TouchState touch;
 
+struct TouchLayoutEditor {
+    std::optional<TouchPositions> draft;
+    std::optional<SDL_FingerID> finger;
+    std::optional<std::size_t> cluster;
+    TouchPositions beforeDrag;
+    SDL_FPoint grab{};
+    int command = -1;
+    bool saveFailed = false;
+
+    void endContact()
+    {
+        finger.reset();
+        cluster.reset();
+        command = -1;
+    }
+
+    void cancelContact()
+    {
+        if (cluster) draft = beforeDrag;
+        endContact();
+    }
+};
+
+inline TouchLayoutEditor touchEditor;
+inline TouchPositions savedTouchPositions;
+inline TouchBoxes defaultTouchBoxes;
+inline TouchBoxes touchBoxes;
+inline SDL_FRect touchSafeArea{};
+
+inline auto touchLayoutPath()
+{
+    return backend::settingsDirectory({}) / "touch-layout";
+}
+
+inline TouchPositions loadTouchPositions()
+{
+    std::ifstream input(touchLayoutPath());
+    int version = 0;
+    if (!(input >> version) || version != 1) return {};
+    TouchPositions positions;
+    for (auto& position : positions) {
+        SDL_FPoint value{};
+        if (!(input >> value.x >> value.y)) return {};
+        if (value.x == -1 && value.y == -1) continue;
+        if (!(value.x >= 0 && value.x <= 1 && value.y >= 0 && value.y <= 1)) return {};
+        position = value;
+    }
+    return positions;
+}
+
+inline bool saveTouchPositions(const TouchPositions& positions)
+{
+    const auto path = touchLayoutPath();
+    auto temporary = path;
+    temporary += ".tmp";
+    std::ofstream output(temporary);
+    output << "1\n" << std::setprecision(std::numeric_limits<float>::max_digits10);
+    for (const auto& position : positions) {
+        const auto value = position.value_or(SDL_FPoint{-1, -1});
+        output << value.x << ' ' << value.y << '\n';
+    }
+    output.close();
+    if (!output) return false;
+    std::error_code error;
+    std::filesystem::rename(temporary, path, error);
+    return !error;
+}
+
 inline void dismissTouchMenus()
 {
     touch.inventoryButtons = false;
@@ -122,6 +194,7 @@ inline void dismissTouchMenus()
 
 inline void loadTouchSettings()
 {
+    savedTouchPositions = loadTouchPositions();
     std::ifstream input(backend::settingsDirectory({}) / "touch-settings");
     int tap = 0, close = 1;
     input >> tap >> close;
@@ -205,6 +278,7 @@ inline bool magnifierActive(const App& app)
 inline void syncCamera(const App& app)
 {
     if (touch.cameraSession == app.live.get() && touch.cameraMap == app.liveMapLoads) return;
+    touchEditor = {};
     if (touch.camera.pinch && touch.camera.pinch->moving) saveZoom();
     touch.camera.clearFingers();
     touch.camera.recenter();
@@ -255,15 +329,19 @@ inline Camera sightCamera(const App& app)
     return sight;
 }
 
+inline float touchDisplayScale(const App& app)
+{
+    return std::max(1.0f, SDL_GetWindowDisplayScale(app.window));
+}
+
 inline float buttonSize(const App& app)
 {
-    const float density = std::max(1.0f, SDL_GetWindowDisplayScale(app.window));
-    return std::min({std::max(48.0f * density, app.camera.viewHeight * 0.13f),
+    return std::min({std::max(48.0f * touchDisplayScale(app), app.camera.viewHeight * 0.13f),
                      app.camera.viewWidth / 8.4f,
                      app.camera.viewHeight / (cameraEnabled(app) && cameraZoomChanged() ? 6.8f : 6.2f)});
 }
 
-inline SDL_FRect stickBounds(const App& app)
+inline SDL_FRect defaultStickBounds(const App& app)
 {
     const float size = buttonSize(app);
     return {size * 0.28f, app.camera.viewHeight - size * 3.34f, size * 1.55f, size * 1.55f};
@@ -286,7 +364,7 @@ inline constexpr int magnifyButton = 19;
 inline constexpr std::uint64_t itemHoldMs = 550;
 inline constexpr std::size_t usePageSize = 5;
 
-inline SDL_FRect buttonBounds(const App& app, int index)
+inline SDL_FRect inGameButtonBounds(const App& app, int index)
 {
     const float size = buttonSize(app);
     const float step = size * 1.06f;
@@ -312,7 +390,147 @@ inline SDL_FRect buttonBounds(const App& app, int index)
     return {right - (2 - index % 3) * step, bottom - (2 - index / 3) * step, size, size};
 }
 
+inline TouchCluster buttonCluster(int index)
+{
+    return index < invButton ? CombatButtons : ShortcutButtons;
+}
+
+inline void applyTouchPositions()
+{
+    const auto& positions = touchEditor.draft ? *touchEditor.draft : savedTouchPositions;
+    touchBoxes = placeTouchClusters(defaultTouchBoxes, touchSafeArea, positions).value_or(defaultTouchBoxes);
+}
+
+inline void layoutTouchControls(const App& app, SDL_Rect safe)
+{
+    const SDL_FRect localSafe{safe.x - app.gameArea.x, safe.y - app.gameArea.y,
+                              static_cast<float>(safe.w), static_cast<float>(safe.h)};
+    TouchBoxes defaults{defaultStickBounds(app), inGameButtonBounds(app, 0), inGameButtonBounds(app, invButton)};
+    for (int index = 0; index < static_cast<int>(labels.size()); ++index) {
+        const auto cluster = buttonCluster(index);
+        defaults[cluster] = touchBoxUnion(defaults[cluster], inGameButtonBounds(app, index));
+    }
+    if (!SDL_RectsEqualFloat(&touchSafeArea, &localSafe) ||
+        !std::ranges::equal(defaults, defaultTouchBoxes, [](const SDL_FRect& a, const SDL_FRect& b) {
+            return SDL_RectsEqualFloat(&a, &b);
+        })) {
+        touchEditor.cancelContact();
+        touch.stick.reset();
+        touch.action.reset();
+    }
+    touchSafeArea = localSafe;
+    defaultTouchBoxes = defaults;
+    if (!app.live || !app.quitMenu || !app.quitMenu->isOpen()) touchEditor = {};
+    applyTouchPositions();
+}
+
+inline SDL_FRect buttonBounds(const App& app, int index)
+{
+    const auto cluster = buttonCluster(index);
+    return moveTouchBox(inGameButtonBounds(app, index),
+                        {touchBoxes[cluster].x - defaultTouchBoxes[cluster].x,
+                         touchBoxes[cluster].y - defaultTouchBoxes[cluster].y});
+}
+
 inline bool contains(SDL_FRect box, SDL_FPoint point) { return SDL_PointInRectFloat(&point, &box); }
+
+inline void beginTouchLayout(App& app)
+{
+    touchEditor = {};
+    touchEditor.draft = savedTouchPositions;
+    touch.stick.reset();
+    touch.action.reset();
+    touch.pointer.reset();
+    touch.camera.clearFingers();
+    touch.pendingSlot.reset();
+    touch.destination.reset();
+    touch.worldTap.reset();
+    touch.worldTapSlot.reset();
+    touch.attack = false;
+    touch.combatAim = false;
+    touch.magnifier.close();
+    dismissTouchMenus();
+    if (app.input) app.input->releaseAll();
+    if (app.inventory) app.inventory->cancelDrag();
+    if (app.book) app.book->cancelDrag();
+    applyTouchPositions();
+}
+
+inline constexpr std::array touchLayoutCommands{"Cancel", "Reset", "Save"};
+
+inline SDL_FRect touchLayoutCommandBounds(const App& app, int command)
+{
+    const float height = 48.0f * touchDisplayScale(app);
+    const float width = std::min(height * 1.75f, touchSafeArea.w * 0.3f);
+    const float step = width * 1.08f;
+    return {touchSafeArea.x + (touchSafeArea.w - width) * 0.5f + (command - 1) * step,
+            touchSafeArea.y + height * 0.15f, width, height};
+}
+
+inline int touchLayoutCommandAt(const App& app, SDL_FPoint point)
+{
+    for (int i = 0; i < static_cast<int>(touchLayoutCommands.size()); ++i) {
+        if (contains(touchLayoutCommandBounds(app, i), point)) return i;
+    }
+    return -1;
+}
+
+inline void closeTouchLayout()
+{
+    touchEditor = {};
+    applyTouchPositions();
+}
+
+inline void handleTouchLayoutFinger(const App& app, const SDL_TouchFingerEvent& event, SDL_FPoint point)
+{
+    if (event.type == SDL_EVENT_FINGER_DOWN && !touchEditor.finger) {
+        touchEditor.finger = event.fingerID;
+        touchEditor.command = touchLayoutCommandAt(app, point);
+        if (touchEditor.command >= 0) return;
+        for (std::size_t i = 0; i < touchBoxes.size(); ++i) {
+            const auto& box = touchBoxes[i];
+            if (!contains(box, point)) continue;
+            touchEditor.cluster = i;
+            touchEditor.beforeDrag = *touchEditor.draft;
+            touchEditor.grab = {point.x - box.x, point.y - box.y};
+            break;
+        }
+        return;
+    }
+    if (touchEditor.finger != event.fingerID) return;
+    if (event.type == SDL_EVENT_FINGER_CANCELED) {
+        touchEditor.cancelContact();
+        applyTouchPositions();
+        return;
+    }
+    if (touchEditor.cluster) {
+        const auto i = *touchEditor.cluster;
+        auto candidate = *touchEditor.draft;
+        if (!placeTouchClusters(defaultTouchBoxes, touchSafeArea, candidate)) candidate = {};
+        const SDL_FPoint origin{point.x - touchEditor.grab.x, point.y - touchEditor.grab.y};
+        candidate[i] = touchPosition(defaultTouchBoxes[i], touchSafeArea, origin);
+        if (const auto boxes = placeTouchClusters(defaultTouchBoxes, touchSafeArea, candidate)) {
+            touchEditor.draft = candidate;
+            touchBoxes = *boxes;
+        }
+    }
+    if (event.type != SDL_EVENT_FINGER_UP) return;
+    const int command = touchEditor.command;
+    touchEditor.endContact();
+    if (command < 0 || command != touchLayoutCommandAt(app, point)) return;
+    if (command == 0) {
+        closeTouchLayout();
+    } else if (command == 1) {
+        touchEditor.draft = TouchPositions{};
+        touchEditor.saveFailed = false;
+        applyTouchPositions();
+    } else if (saveTouchPositions(*touchEditor.draft)) {
+        savedTouchPositions = *touchEditor.draft;
+        closeTouchLayout();
+    } else {
+        touchEditor.saveFailed = true;
+    }
+}
 
 inline bool buttonVisible(const App& app, int index)
 {
@@ -325,11 +543,11 @@ inline bool buttonVisible(const App& app, int index)
 inline SDL_FRect magnifierBounds(const App& app)
 {
     // Span the main button group, including the zoom row when it wraps.
-    const auto inv = buttonBounds(app, invButton);
-    const auto use = buttonBounds(app, useButton);
-    const auto magnify = buttonBounds(app, magnifyButton);
+    const auto inv = inGameButtonBounds(app, invButton);
+    const auto use = inGameButtonBounds(app, useButton);
+    const auto magnify = inGameButtonBounds(app, magnifyButton);
     const float left = std::floor(std::min({inv.x, use.x, magnify.x}));
-    const float right = std::ceil(buttonBounds(app, menuButton).x + inv.w);
+    const float right = std::ceil(inGameButtonBounds(app, menuButton).x + inv.w);
     const float top = std::floor(inv.y);
     const float bottom = std::ceil(magnify.y + magnify.h);
     return {left, top, right - left, bottom - top};
@@ -381,9 +599,9 @@ inline void updateTouchMenus(const App& app)
     }
 }
 
-inline bool containsStick(const App& app, SDL_FPoint point)
+inline bool containsStick(SDL_FPoint point)
 {
-    const auto box = stickBounds(app);
+    const auto box = touchBoxes[MoveStick];
     return distance(point, {box.x + box.w * 0.5f, box.y + box.h * 0.5f}) <= box.w * 0.5f;
 }
 
@@ -601,7 +819,7 @@ inline bool handleMagnifierFinger(const App& app, const SDL_TouchFingerEvent& fi
     auto& [first, second] = magnifier.fingers;
     const bool inPreview = inside && contains(magnifierBounds(app), point);
     const float slop = 8.0f * std::max(1.0f, SDL_GetWindowDisplayScale(app.window));
-    if (down) {
+    if (down && inside) {
         magnifier.contacts.push_back(id);
         if (!first || !second) {
             (!first ? first : second) = Magnifier::Finger{id, point, point, inPreview};
@@ -649,7 +867,7 @@ inline bool handleNpcMagnifierButton(App& app, const SDL_TouchFingerEvent& finge
     auto& button = touch.magnifier.npcButton;
     const auto id = finger.fingerID;
     const bool overButton = npcInteractionOpen(app) && magnifierAvailable(app) && inside &&
-                            contains(buttonBounds(app, menuButton), point);
+                            contains(inGameButtonBounds(app, menuButton), point);
     if (button == id) {
         if (finger.type == SDL_EVENT_FINGER_UP || finger.type == SDL_EVENT_FINGER_CANCELED) {
             button.reset();
@@ -664,7 +882,7 @@ inline bool handleNpcMagnifierButton(App& app, const SDL_TouchFingerEvent& finge
     return false;
 }
 
-inline void runButton(App& app, int index, SDL_FPoint point)
+inline void runButton(App& app, int index, SDL_FPoint point, bool inside)
 {
     if (index == invButton) {
         touch.inventoryButtons = !touch.inventoryButtons;
@@ -709,7 +927,7 @@ inline void runButton(App& app, int index, SDL_FPoint point)
     }
     if (index < 6) {
         if (touch.dragged) {
-            if (std::hypot(point.x - touch.actionStart.x, point.y - touch.actionStart.y) < buttonSize(app) * 0.3f) return;
+            if (!inside || distance(point, touch.actionStart) < touch.actionSize * 0.3f) return;
             touch.worldTap = worldPoint(app, point);
             touch.worldTapSlot = index;
         } else if (touch.tapMovement && slotAim(app, index) != pad::SpellAim::Self) {
@@ -784,7 +1002,7 @@ inline bool cameraFinger(App& app, const SDL_TouchFingerEvent& event, SDL_FPoint
         }
         return true;
     }
-    if (camera.consumed) return true;
+    if (camera.consumed) return eligible;
     if (event.type != SDL_EVENT_FINGER_DOWN || !eligible) return false;
     if (!first) {
         first = CameraTouch::Finger{event.fingerID, point, point};
@@ -857,6 +1075,8 @@ inline bool handleTouch(App& app, const SDL_Event& event)
         if (app.audio && !touch.resumeRequired) app.audio->setActivityAudioPaused(false);
     }
     if (event.type == SDL_EVENT_WINDOW_FOCUS_LOST || event.type == SDL_EVENT_WILL_ENTER_BACKGROUND) {
+        touchEditor.cancelContact();
+        applyTouchPositions();
         if (touch.camera.pinch && touch.camera.pinch->moving) saveZoom();
         touch.camera.clearFingers();
         touch.camera.recenter();
@@ -893,17 +1113,33 @@ inline bool handleTouch(App& app, const SDL_Event& event)
         }
         return false;
     }
+    if (touchEditor.draft) {
+        if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE && !event.key.repeat) {
+            closeTouchLayout();
+            return true;
+        }
+        if (event.type == SDL_EVENT_KEY_DOWN || event.type == SDL_EVENT_KEY_UP ||
+            event.type == SDL_EVENT_MOUSE_MOTION || event.type == SDL_EVENT_MOUSE_BUTTON_DOWN ||
+            event.type == SDL_EVENT_MOUSE_BUTTON_UP || event.type == SDL_EVENT_MOUSE_WHEEL ||
+            event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN || event.type == SDL_EVENT_GAMEPAD_BUTTON_UP) return true;
+    }
     if (event.type != SDL_EVENT_FINGER_DOWN && event.type != SDL_EVENT_FINGER_MOTION &&
         event.type != SDL_EVENT_FINGER_UP && event.type != SDL_EVENT_FINGER_CANCELED) return false;
 
     const auto& finger = event.tfinger;
-    if (finger.touchID == SDL_MOUSE_TOUCHID) return false;
+    if (finger.touchID == SDL_MOUSE_TOUCHID) return touchEditor.draft.has_value();
     touch.mouseAiming = false;
     int width = 0, height = 0;
     SDL_GetWindowSize(app.window, &width, &height);
     const SDL_FPoint raw{finger.x * width, finger.y * height};
+    const SDL_FPoint output{raw.x * app.pixelDensity, raw.y * app.pixelDensity};
+    const SDL_FPoint controlPoint{output.x - app.gameArea.x, output.y - app.gameArea.y};
+    if (touchEditor.draft) {
+        handleTouchLayoutFinger(app, finger, controlPoint);
+        return true;
+    }
     SDL_FPoint point = raw;
-    const bool inside = contains(app.gameArea, {raw.x * app.pixelDensity, raw.y * app.pixelDensity});
+    const bool inside = contains(app.gameArea, output);
     intoGameArea(app, point.x, point.y);
     const auto id = finger.fingerID;
     const bool down = event.type == SDL_EVENT_FINGER_DOWN;
@@ -935,9 +1171,8 @@ inline bool handleTouch(App& app, const SDL_Event& event)
     }
 
     if (handleMenuFinger(app, id, point, down, release, cancelled)) return true;
-    if (down && touch.inventoryButtons &&
-        (!inside || (!contains(buttonBounds(app, invButton), point) &&
-                     !contains(buttonBounds(app, bagButton), point) && !contains(buttonBounds(app, bookButton), point)))) {
+    if (down && touch.inventoryButtons && !contains(buttonBounds(app, invButton), controlPoint) &&
+        !contains(buttonBounds(app, bagButton), controlPoint) && !contains(buttonBounds(app, bookButton), controlPoint)) {
         touch.inventoryButtons = false;
     }
 
@@ -952,15 +1187,14 @@ inline bool handleTouch(App& app, const SDL_Event& event)
                 !(app.summon && app.summon->contains(point.x, point.y, view.viewWidth, view.viewHeight));
     }
     if (onPlayfield) {
-        onPlayfield = touch.tapMovement || !containsStick(app, point);
+        onPlayfield = touch.tapMovement || !containsStick(controlPoint);
         for (int index = 0; onPlayfield && index < static_cast<int>(labels.size()); ++index) {
-            if (buttonVisible(app, index)) onPlayfield = !contains(buttonBounds(app, index), point);
+            if (buttonVisible(app, index)) onPlayfield = !contains(buttonBounds(app, index), controlPoint);
         }
     }
-    if (cameraFinger(app, finger, point, onPlayfield)) return true;
 
     if (touch.action == id) {
-        touch.dragged |= std::hypot(point.x - touch.actionStart.x, point.y - touch.actionStart.y) > buttonSize(app) * 0.36f;
+        touch.dragged |= distance(controlPoint, touch.actionStart) > touch.actionSize * 0.36f;
         if (release) {
             touch.action.reset();
             if (!cancelled && controlsVisible(app)) {
@@ -971,8 +1205,8 @@ inline bool handleTouch(App& app, const SDL_Event& event)
                 }
                 if (index < 6 || ((index < resetZoomButton || buttonVisible(app, index)) &&
                                   (!touch.itemHeld || index != itemButton) &&
-                                  contains(buttonBounds(app, index), point))) {
-                    runButton(app, index, point);
+                                  contains(buttonBounds(app, index), controlPoint))) {
+                    runButton(app, index, controlPoint, inside);
                 }
             }
             if (touch.actionIndex == bagButton || touch.actionIndex == bookButton) touch.inventoryButtons = false;
@@ -980,8 +1214,8 @@ inline bool handleTouch(App& app, const SDL_Event& event)
         return true;
     }
     if (touch.stick == id) {
-        const auto box = stickBounds(app);
-        touch.stickVector = {point.x - box.x - box.w / 2, point.y - box.y - box.h / 2};
+        const auto box = touchBoxes[MoveStick];
+        touch.stickVector = {controlPoint.x - box.x - box.w / 2, controlPoint.y - box.y - box.h / 2};
         if (release) touch.stick.reset();
         return true;
     }
@@ -994,7 +1228,7 @@ inline bool handleTouch(App& app, const SDL_Event& event)
             return true;
         }
         if (release && touch.draggedItemType && app.inventory && app.inventory->dragging() &&
-            contains(buttonBounds(app, itemButton), point)) {
+            contains(buttonBounds(app, itemButton), controlPoint)) {
             setItemShortcut(app, *touch.draggedItemType);
             app.inventory->cancelDrag();
             touch.pointer.reset();
@@ -1003,7 +1237,7 @@ inline bool handleTouch(App& app, const SDL_Event& event)
         if (release && !cancelled && app.book && app.book->isOpen()) {
             if (const auto spell = app.book->dragging(); spell != 0) {
                 for (int i = 0; i < 5; ++i) {
-                    if (contains(buttonBounds(app, i), point)) {
+                    if (contains(buttonBounds(app, i), controlPoint)) {
                         app.book->cancelDrag();
                         bookSpellToSlot(app, spell, i);
                         touch.pointer.reset();
@@ -1022,26 +1256,29 @@ inline bool handleTouch(App& app, const SDL_Event& event)
         if (release) touch.pointer.reset();
         return true;
     }
-    if (!touch.pointer && app.tradeScreens &&
-        app.tradeScreens->touchStock(finger, point, app.camera.viewWidth, app.camera.viewHeight)) {
+    if (cameraFinger(app, finger, point, onPlayfield)) return true;
+    if (!touch.pointer && app.tradeScreens && (inside || !down) &&
+        app.tradeScreens->touchStock(finger, controlPoint, view.viewWidth, view.viewHeight)) {
         app.testMouse = raw;
         return true;
     }
-    if (!down || !inside) return true;
+    if (!down) return true;
 
     if (controlsVisible(app)) {
-        if (!touch.tapMovement && !touch.stick && containsStick(app, point)) {
+        if (!touch.tapMovement && !touch.stick && containsStick(controlPoint)) {
             touch.stick = id;
             touch.stickVector = {};
             touch.stickMoving = false;
             return true;
         }
-        for (int i = 0; i < static_cast<int>(labels.size()); ++i) {
+        for (int i = 0; !touch.action && i < static_cast<int>(labels.size()); ++i) {
             if (!buttonVisible(app, i)) continue;
-            if (!touch.action && contains(buttonBounds(app, i), point)) {
+            const auto box = buttonBounds(app, i);
+            if (contains(box, controlPoint)) {
                 touch.action = id;
                 touch.actionIndex = i;
-                touch.actionStart = point;
+                touch.actionStart = controlPoint;
+                touch.actionSize = box.w;
                 touch.actionStarted = SDL_GetTicks();
                 touch.itemHeld = false;
                 touch.dragged = false;
@@ -1050,7 +1287,7 @@ inline bool handleTouch(App& app, const SDL_Event& event)
         }
 
     }
-    if (!touch.pointer) {
+    if (inside && !touch.camera.consumed && !touch.pointer) {
         touch.pointer = id;
         touch.pointerStart = raw;
         touch.draggedItemType.reset();
@@ -1086,7 +1323,7 @@ inline PadSteer steerTouch(App& app, PadSteer fallback)
     SDL_FPoint way{};
     if (touch.stick) {
         way = touch.stickVector;
-        if (std::hypot(way.x, way.y) < buttonSize(app) * 0.12f) {
+        if (std::hypot(way.x, way.y) < touchBoxes[MoveStick].w * (0.12f / 1.55f)) {
             touch.stickMoving = false;
             return fallback;
         }
@@ -1108,7 +1345,7 @@ inline PadSteer steerTouch(App& app, PadSteer fallback)
     touch.direction = {way.x / length, way.y / length};
     if (!touch.combatAim) {
         // The local server uses cursor distance to choose between walking and running.
-        const float reach = touch.stick ? pad::stickReach(length / (stickBounds(app).w * 0.5f)) : length;
+        const float reach = touch.stick ? pad::stickReach(length / (touchBoxes[MoveStick].w * 0.5f)) : length;
         client.setCursor(static_cast<int>(pos->first + touch.direction.x * reach),
                          static_cast<int>(pos->second + touch.direction.y * reach));
         client.setCursorSprite(std::nullopt);
@@ -1117,12 +1354,21 @@ inline PadSteer steerTouch(App& app, PadSteer fallback)
     return PadSteer::Moves;
 }
 
-inline void drawTouch(const App& app)
+enum class TouchLayer { InGame, Border, Editor };
+
+inline void drawTouch(const App& app, TouchLayer layer = TouchLayer::InGame, const SDL_FRect* clip = nullptr)
 {
-    updateTouchMenus(app);
-    const bool gameplay = controlsVisible(app);
-    const bool npcInteraction = npcInteractionOpen(app) && magnifierAvailable(app);
+    const bool editing = layer == TouchLayer::Editor;
+    const bool border = layer == TouchLayer::Border;
+    if (!editing && touchEditor.draft) return;
+    if (layer == TouchLayer::InGame) updateTouchMenus(app);
+    const bool gameplay = editing || controlsVisible(app);
+    const bool npcInteraction = !editing && npcInteractionOpen(app) && magnifierAvailable(app);
     if ((!gameplay && !npcInteraction && !touch.resumeRequired) || !app.font) return;
+    if (border && (!gameplay || touch.resumeRequired)) return;
+    const auto drawBounds = [&](SDL_FRect box) {
+        return layer == TouchLayer::InGame ? box : moveTouchBox(box, {app.gameArea.x, app.gameArea.y});
+    };
     SDL_SetRenderDrawBlendMode(app.renderer, SDL_BLENDMODE_BLEND);
     const auto label = [&](SDL_FRect box, std::string_view value, float y, float fraction, bool dim) {
         const int pixels = std::max(12, static_cast<int>(box.h * fraction));
@@ -1138,14 +1384,16 @@ inline void drawTouch(const App& app)
         label(box, "Tap to resume", 0.34f, 0.25f, false);
         return;
     }
-    if (gameplay && !touch.tapMovement) {
-        art::stick(app.renderer, stickBounds(app), touch.stickVector, touch.stick.has_value());
+    if (gameplay && (editing || !touch.tapMovement) && (!clip || touchBoxesOverlap(touchBoxes[MoveStick], *clip))) {
+        art::stick(app.renderer, drawBounds(touchBoxes[MoveStick]), touch.stickVector, touch.stick.has_value());
     }
     const auto& self = app.live->client().world().self();
     const auto* bottles = quickbarState(app).bottles;
     for (int i = 0; i < static_cast<int>(labels.size()); ++i) {
-        if ((!gameplay && i != magnifyButton) || !buttonVisible(app, i)) continue;
-        const auto box = buttonBounds(app, npcInteraction ? menuButton : i);
+        if (!editing && ((!gameplay && i != magnifyButton) || !buttonVisible(app, i))) continue;
+        const auto local = npcInteraction ? inGameButtonBounds(app, menuButton) : buttonBounds(app, i);
+        if (clip && !touchBoxesOverlap(*clip, local)) continue;
+        const auto box = drawBounds(local);
         const auto slot = i < 5 ? app.bars.current()[static_cast<std::size_t>(i)].id : 0;
         const bool itemAssigned = i == itemButton && touch.itemShortcut != 0;
         const bool unavailable = (slot && isWarrior(app) && slot < self.abilityReady.size() && !self.abilityReady[slot]) ||
@@ -1191,6 +1439,23 @@ inline void drawTouch(const App& app)
             }
         }
     }
+    if (editing) {
+        if (touchEditor.cluster) {
+            const auto box = drawBounds(touchBoxes[*touchEditor.cluster]);
+            SDL_SetRenderDrawColor(app.renderer, 245, 209, 148, 255);
+            SDL_RenderRect(app.renderer, &box);
+        }
+        for (int i = 0; i < static_cast<int>(touchLayoutCommands.size()); ++i) {
+            const auto box = drawBounds(touchLayoutCommandBounds(app, i));
+            art::tile(app.renderer, box, touchEditor.command == i ? art::State::Pressed : art::State::Ready);
+            label(box, touchLayoutCommands[static_cast<std::size_t>(i)], 0.35f, 0.27f, false);
+        }
+        const auto center = touchLayoutCommandBounds(app, 1);
+        const auto hint = drawBounds({touchSafeArea.x, center.y + center.h, touchSafeArea.w, center.h * 0.5f});
+        label(hint, touchEditor.saveFailed ? "Could not save layout" : "Drag the control groups", 0.12f, 0.45f, false);
+        return;
+    }
+    if (border) return;
     for (std::size_t row = 0; row < menuRows(); ++row) {
         const auto box = menuBounds(app, row);
         const auto state = touch.menuRow == static_cast<int>(row) && touch.menuFinger
@@ -1209,6 +1474,43 @@ inline void drawTouch(const App& app)
             y += lineHeight;
         }
     }
+}
+
+inline void drawWindowTouch(const App& app)
+{
+    if (touchEditor.draft) {
+        drawTouch(app, TouchLayer::Editor);
+        return;
+    }
+    const SDL_FRect game{0, 0, app.gameArea.w, app.gameArea.h};
+    if (!controlsVisible(app) || touch.resumeRequired || std::ranges::all_of(touchBoxes, [&](SDL_FRect box) {
+            return touchBoxInside(box, game);
+        })) return;
+
+    // The game target already contains the in-game parts. Draw only the complementary regions.
+    const auto& safe = touchSafeArea;
+    const std::array<SDL_FRect, 4> borders{{
+        {safe.x, safe.y, safe.w, -safe.y},
+        {safe.x, game.h, safe.w, safe.y + safe.h - game.h},
+        {safe.x, 0, -safe.x, game.h},
+        {game.w, 0, safe.x + safe.w - game.w, game.h},
+    }};
+    const bool hadClip = SDL_RenderClipEnabled(app.renderer);
+    SDL_Rect previous{};
+    if (hadClip) SDL_GetRenderClipRect(app.renderer, &previous);
+    for (const auto& border : borders) {
+        if (border.w <= 0 || border.h <= 0) continue;
+        SDL_Rect clip{static_cast<int>(app.gameArea.x + border.x), static_cast<int>(app.gameArea.y + border.y),
+                      static_cast<int>(border.w), static_cast<int>(border.h)};
+        if (hadClip) {
+            SDL_Rect intersection{};
+            if (!SDL_GetRectIntersection(&clip, &previous, &intersection)) continue;
+            clip = intersection;
+        }
+        SDL_SetRenderClipRect(app.renderer, &clip);
+        drawTouch(app, TouchLayer::Border, &border);
+    }
+    SDL_SetRenderClipRect(app.renderer, hadClip ? &previous : nullptr);
 }
 
 inline void destroyMagnifierTexture()
@@ -1265,7 +1567,7 @@ inline void drawMagnifiedTouch(const App& app)
         std::clamp(std::round(magnifier.point->y * viewHeight - sourceHeight * 0.5f), 0.0f, viewHeight - sourceHeight),
         sourceWidth, sourceHeight,
     };
-    // Take the crop before any Android controls are drawn into the scene texture.
+    // Take the crop before drawing the in-game controls.
     const bool captured = captureMagnifier(app, source, width, height);
     if (!captured) magnifier.close();
     drawTouch(app);
