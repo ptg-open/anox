@@ -1,8 +1,13 @@
 # Build and install Nox on Android
 
-The development APK targets ARM64 phones on Android 14 or later. The reference
-device is the Pixel 8. The [specification](../docs/android/spec.md) and
-[milestones](../docs/android/implementation-plan.md) describe the intended
+The development APK targets ARM64 devices running Android 11
+or later. Use the same APK for the Pixel 8 and the 12th-generation Fire HD 8
+(2022 and 2024, Fire OS 8). The game tries Vulkan first and falls back to
+SDL's default renderer if Vulkan GPU initialization fails. The fallback
+uses simpler lighting and spell effects and omits shader-only effects such
+as bloom. SDL's Android joystick backend requires Android 12 for gamepad
+rumble, RGB lights and motion sensors. The [specification](../docs/android/spec.md)
+and [milestones](../docs/android/implementation-plan.md) describe the intended
 release and its acceptance tests.
 
 ## Build on a Mac
@@ -29,7 +34,7 @@ creates a fresh native build cache for the new path.
 
 The APK uses the build machine's Android debug signing key for personal testing.
 Keep that key to update the existing installation. After authorizing USB
-debugging on the Pixel, run the following from the `android` directory.
+debugging on the device, run the following from the `android` directory.
 
 ```sh
 "$ANDROID_HOME/platform-tools/adb" install -r app/build/outputs/apk/debug/app-debug.apk
@@ -109,6 +114,13 @@ The launcher offers **Restore recovery save** when a completed interruption
 snapshot exists. Choose a slot there and open it through **Solo**.
 
 ## Verification status
+
+The API 30 APK installed over the previous build on an ARM64 Android 16
+emulator. Hashes for the installed game-data manifest, a stock game file,
+saves and touch settings matched after the update. The updated game loaded
+a Conjurer save in airplane mode with Vulkan and wrote a recovery save on
+screen lock. With Vulkan disabled, it loaded a Wizard autosave using
+OpenGL ES. Physical Fire HD 8 and Pixel 8 checks are pending for this APK.
 
 The debug-signed ARM64 APK passes signature and 16 KB alignment checks.
 Inspection found only declared engine and app resources. The GOG installer

@@ -38,10 +38,14 @@ loop and the save format. Test them together before the release build.
   and save-completion events across the boundary. Only swap active game files
   after the engine has released them.
 
-Use ARM64, Android 14 or later, adaptive landscape layout and a target of
-60 fps on the Pixel 8 as planning defaults. The Mac's Pixel 6 emulator has
-the same 2400 × 1080 pixel dimensions and can test workflows. Check Vulkan,
-touch reach, performance and interruptions on physical hardware.
+Use one ARM64 APK with Android 11 as the minimum for the Pixel 8 and the
+12th-generation Fire HD 8. Use an adaptive landscape layout and a target of
+60 fps on the Pixel 8. The Mac's Pixel 6 emulator can test workflows at
+2400 × 1080. On the Fire HD 8, record the renderer selected at startup and
+check offline campaign play, audio, touch and zoom, game-data import, save
+and load, screen-lock recovery, and frame pacing during combat. On the
+Pixel 8, check that an in-place update still uses Vulkan and retains game
+data, saves and touch settings.
 
 ## M1 · Android startup
 

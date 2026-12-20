@@ -27,7 +27,7 @@ fi
 vendor="$(cd ../vendor && pwd)"
 cmake -S .work/engine -B "$native" -G Ninja \
     -DCMAKE_TOOLCHAIN_FILE="$ndk/build/cmake/android.toolchain.cmake" \
-    -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-34 \
+    -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-30 \
     -DANDROID_STL=c++_static -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
     -DNOX_BUILD_TESTS=OFF -DNOX_BUILD_VIDEOTOOLS=OFF \
