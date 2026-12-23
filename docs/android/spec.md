@@ -69,7 +69,7 @@ The player can switch schemes in Settings. Remember the selection across launche
 | Action | Thumbstick with assisted aim (default) | Tap-to-move |
 | --- | --- | --- |
 | Move | Steer with the left thumb. | Tap walkable ground to set a destination. |
-| Attack or cast | Tap the action for assisted targeting. Drag to aim and release to use it. Drag back to the button center to cancel. | Select the action, then tap a creature or ground location. The targeting tap keeps the previous movement destination. |
+| Attack or cast | Tap the action for assisted targeting. Ground-targeted spells show a cursor for choosing a location. Drag from the action to aim and release to use it. Drag back to the button center to cancel. | Select the action, then tap a creature or ground location. The targeting tap keeps the previous movement destination. |
 | Move while casting | Keep steering while the right thumb aims. | Continue toward the destination during targeting. |
 
 Keep **five visible spell or ability buttons** within reach of the right thumb

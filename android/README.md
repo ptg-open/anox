@@ -83,6 +83,12 @@ the separate **Attack** button, potion shortcuts, and **Set** control as before.
 Tap **Map** to show or hide the minimap in the upper-left corner. The Map
 button stays lit while the map is open, and you can keep moving.
 
+For a ground-targeted spell such as Meteor, tap its combat button or its slot
+on the in-game spell bar. Touch the playfield to move the targeting cursor,
+then lift your finger to cast at that spot. You can also drag directly from
+the combat button to the target. Tap the selected combat button again or
+tap **Menu** to cancel.
+
 Open **Menu → Edit touch layout** to move the stick, combat buttons, or
 utility buttons as a group. Drag a group anywhere in the safe screen area,
 including across the edge of the game view. Tap **Save** to keep your positions,

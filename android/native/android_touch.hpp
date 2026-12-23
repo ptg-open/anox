@@ -16,7 +16,14 @@
 #include <limits>
 #include <optional>
 
+namespace noxsdl {
+void castArmed(App& app, App::Armed action);
+std::uint64_t spellAimHoldMs(const App& app, std::uint32_t spell);
+}
+
 namespace noxsdl::android {
+
+constexpr std::uint32_t atLocationSpellFlag = 0x8u;
 
 enum class TouchMenu { None, ClearItem, Use };
 
@@ -69,6 +76,17 @@ struct Magnifier {
 };
 
 struct TouchState {
+    struct TargetRelease {
+        App::Armed action;
+        SDL_FPoint point;
+    };
+
+    struct CastAim {
+        SDL_FPoint point;
+        std::optional<std::uint16_t> sprite;
+        std::uint64_t until;
+    };
+
     std::optional<SDL_FingerID> stick;
     SDL_FPoint stickVector{};
     bool stickMoving = false;
@@ -96,6 +114,10 @@ struct TouchState {
     std::vector<UseTarget> useOptions;
     bool dragged = false;
     std::optional<int> pendingSlot;
+    std::optional<SDL_FingerID> aimFinger;
+    std::optional<SDL_FPoint> aimPoint;
+    std::optional<TargetRelease> targetRelease;
+    std::optional<CastAim> castAim;
     std::optional<SDL_FPoint> destination;
     bool tapMovement = false;
     bool mouseAiming = false;
@@ -275,7 +297,14 @@ inline bool magnifierActive(const App& app)
     return magnifier.point.has_value();
 }
 
-inline void syncCamera(const App& app)
+inline void cancelTouchTarget(App& app)
+{
+    app.armed.reset();
+    touch.aimFinger.reset();
+    touch.aimPoint.reset();
+}
+
+inline void syncCamera(App& app)
 {
     if (touch.cameraSession == app.live.get() && touch.cameraMap == app.liveMapLoads) return;
     touchEditor = {};
@@ -289,6 +318,9 @@ inline void syncCamera(const App& app)
     }
     touch.worldTap.reset();
     touch.worldTapSlot.reset();
+    cancelTouchTarget(app);
+    touch.targetRelease.reset();
+    touch.castAim.reset();
     touch.destination.reset();
     touch.pendingSlot.reset();
     dismissTouchMenus();
@@ -446,6 +478,8 @@ inline void beginTouchLayout(App& app)
     touch.destination.reset();
     touch.worldTap.reset();
     touch.worldTapSlot.reset();
+    cancelTouchTarget(app);
+    touch.targetRelease.reset();
     touch.attack = false;
     touch.combatAim = false;
     touch.magnifier.close();
@@ -617,9 +651,23 @@ inline SDL_FPoint worldPoint(const App& app, SDL_FPoint screen)
     return {app.camera.left() + screen.x / app.camera.zoom, app.camera.top() + screen.y / app.camera.zoom};
 }
 
+inline bool castAimActive()
+{
+    return touch.castAim && SDL_GetTicks() < touch.castAim->until;
+}
+
+inline void setCombatCursor(App& app, SDL_FPoint point, std::optional<std::uint16_t> sprite)
+{
+    auto& client = app.live->client();
+    client.setCursor(static_cast<int>(point.x), static_cast<int>(point.y));
+    client.setCursorSprite(sprite);
+    touch.combatAim = true;
+}
+
 inline void fire(App& app, int slot, std::optional<SDL_FPoint> manual,
                  std::optional<std::uint16_t> manualCreature = std::nullopt)
 {
+    if (castAimActive()) return;
     auto& client = app.live->client();
     const auto position = client.position();
     if (!position) return;
@@ -637,12 +685,22 @@ inline void fire(App& app, int slot, std::optional<SDL_FPoint> manual,
             if (enemy.id == *id) point = {enemy.at.x, enemy.at.y};
         }
     }
-    client.setCursor(static_cast<int>(point.x), static_cast<int>(point.y));
-    client.setCursorSprite(id);
+    setCombatCursor(app, point, id);
     client.face(pick::facing(from.x, from.y, point.x, point.y, std::nullopt));
-    touch.combatAim = true;
     if (slot == 5) touch.attack = true;
-    else castSlot(app, static_cast<std::size_t>(slot));
+    else {
+        client.flushCursor();
+        castSlot(app, static_cast<std::size_t>(slot));
+    }
+}
+
+inline std::uint32_t locationSpell(const App& app, int index)
+{
+    if (index >= 5 || isWarrior(app)) return 0;
+    const auto id = app.bars.current()[static_cast<std::size_t>(index)].id;
+    if (!id || nox::client::isModAbility(id) || nox::client::isTaggedAbility(id)) return 0;
+    // The same at-location flag the quickbar uses for spells in a placed trap.
+    return (nox::client::spellFlags(app.things, id) & atLocationSpellFlag) ? id : 0;
 }
 
 inline pad::SpellAim slotAim(const App& app, int index)
@@ -796,6 +854,8 @@ inline void openMagnifier(App& app)
     touch.pointer.reset();
     touch.worldTap.reset();
     touch.worldTapSlot.reset();
+    cancelTouchTarget(app);
+    touch.targetRelease.reset();
     touch.destination.reset();
     touch.pendingSlot.reset();
     touch.attack = false;
@@ -882,7 +942,16 @@ inline bool handleNpcMagnifierButton(App& app, const SDL_TouchFingerEvent& finge
     return false;
 }
 
-inline void runButton(App& app, int index, SDL_FPoint point, bool inside)
+inline void releaseTouchTarget(App& app, SDL_FPoint point)
+{
+    if (touch.targetRelease || castAimActive()) return;
+    touch.targetRelease = TouchState::TargetRelease{*app.armed, worldPoint(app, point)};
+    touch.worldTap.reset();
+    touch.worldTapSlot.reset();
+    cancelTouchTarget(app);
+}
+
+inline void runButton(App& app, int index, SDL_FPoint controlPoint, SDL_FPoint point, bool inside, bool onPlayfield)
 {
     if (index == invButton) {
         touch.inventoryButtons = !touch.inventoryButtons;
@@ -926,8 +995,20 @@ inline void runButton(App& app, int index, SDL_FPoint point, bool inside)
         return;
     }
     if (index < 6) {
+        const auto spell = cameraEnabled(app) ? locationSpell(app, index) : 0;
+        if (touch.dragged && (!(spell ? onPlayfield : inside) ||
+                              distance(controlPoint, touch.actionStart) < touch.actionSize * 0.3f)) return;
+        const bool wasArmed = spell && app.armed && app.armed->id == spell && !app.armed->ability && !app.armed->trap;
+        cancelTouchTarget(app);
+        if (spell) {
+            touch.pendingSlot.reset();
+            if (!wasArmed || touch.dragged) {
+                app.armed = App::Armed{spell, false};
+                if (touch.dragged) releaseTouchTarget(app, point);
+            }
+            return;
+        }
         if (touch.dragged) {
-            if (!inside || distance(point, touch.actionStart) < touch.actionSize * 0.3f) return;
             touch.worldTap = worldPoint(app, point);
             touch.worldTapSlot = index;
         } else if (touch.tapMovement && slotAim(app, index) != pad::SpellAim::Self) {
@@ -938,6 +1019,10 @@ inline void runButton(App& app, int index, SDL_FPoint point, bool inside)
         return;
     }
     constexpr std::array actions{"NextSpellSet", "QuickHealth", "QuickMana"};
+    if (index == 6) {
+        cancelTouchTarget(app);
+        touch.pendingSlot.reset();
+    }
     if (index <= 8) liveControls(app, {actions[static_cast<std::size_t>(index - 6)]});
     else liveControls(app, {index == menuButton ? "ToggleQuitMenu" : "Jump"});
 }
@@ -970,6 +1055,41 @@ inline void pointerEvent(App& app, const SDL_TouchFingerEvent& finger, SDL_FPoin
     }
     touch.pointerAt = raw;
     app.testMouse = raw;
+}
+
+inline bool targetFinger(App& app, const SDL_TouchFingerEvent& event, SDL_FPoint point, bool onPlayfield)
+{
+    if (touch.aimFinger == event.fingerID) {
+        if (app.armed && onPlayfield && event.type != SDL_EVENT_FINGER_CANCELED) {
+            touch.aimPoint = point;
+            if (event.type == SDL_EVENT_FINGER_UP) releaseTouchTarget(app, point);
+        }
+        if (event.type == SDL_EVENT_FINGER_UP || event.type == SDL_EVENT_FINGER_CANCELED) {
+            touch.aimFinger.reset();
+            touch.aimPoint.reset();
+        }
+        return true;
+    }
+    if (!onPlayfield || (!app.armed && !touch.targetRelease)) return false;
+    if (app.armed && !touch.aimFinger && event.type == SDL_EVENT_FINGER_DOWN) {
+        touch.pendingSlot.reset();
+        touch.aimFinger = event.fingerID;
+        touch.aimPoint = point;
+    }
+    return true;
+}
+
+inline bool drawTouchTarget(App& app)
+{
+    if (!app.cursor || !controlsVisible(app) || !cameraEnabled(app) || touch.mouseAiming || app.pads.padInUse() ||
+        touch.resumeRequired || touchEditor.draft || touch.magnifier.point || (app.movie && app.movie->active())) {
+        return false;
+    }
+    const bool dragging = touch.action && touch.dragged && locationSpell(app, touch.actionIndex);
+    if (!app.armed && !dragging) return false;
+    const auto point = touch.aimPoint.value_or(SDL_FPoint{app.camera.viewWidth * 0.5f, app.camera.viewHeight * 0.5f});
+    app.cursor->draw(app.renderer, CursorType::Target, point.x, point.y, std::max(app.camera.zoom, 1.0f));
+    return true;
 }
 
 inline bool cameraFinger(App& app, const SDL_TouchFingerEvent& event, SDL_FPoint point, bool eligible)
@@ -1019,8 +1139,41 @@ inline bool cameraFinger(App& app, const SDL_TouchFingerEvent& event, SDL_FPoint
     return true;
 }
 
+inline std::optional<SDL_FPoint> touchPickPoint()
+{
+    if (touch.targetRelease) return touch.targetRelease->point;
+    return touch.worldTap;
+}
+
 inline void resolveWorldTap(App& app)
 {
+    if (const auto release = std::exchange(touch.targetRelease, std::nullopt)) {
+        if (!controlsVisible(app) || !cameraEnabled(app) || castAimActive()) return;
+        const auto& [action, point] = *release;
+        const auto flags = nox::client::spellFlags(app.things, action.id);
+        const bool creature = !action.ability && !action.trap && !(flags & atLocationSpellFlag) &&
+                              pad::spellAim(flags, false) == pad::SpellAim::Creature;
+        const auto sprite = creature ? app.hovered : std::nullopt;
+        setCombatCursor(app, point, sprite);
+        auto& client = app.live->client();
+        if (const auto position = client.position()) {
+            client.face(pick::facing(position->first, position->second, point.x, point.y, std::nullopt));
+        }
+        client.flushCursor();
+        if (!action.ability) {
+            auto hold = spellAimHoldMs(app, action.id);
+            if (action.trap) {
+                const auto grace = spellAimHoldMs(app, 0);
+                // Count each spell's chant and the delay before the next one, with one grace period.
+                for (const auto spell : app.bars.trapCast()) {
+                    hold += spellAimHoldMs(app, spell) - grace + 100;
+                }
+            }
+            touch.castAim = TouchState::CastAim{point, sprite, SDL_GetTicks() + hold};
+        }
+        castArmed(app, action);
+        return;
+    }
     if (!touch.worldTap) return;
     const auto target = *std::exchange(touch.worldTap, std::nullopt);
     const auto action = std::exchange(touch.worldTapSlot, std::nullopt);
@@ -1060,6 +1213,8 @@ inline void noteMouseInput(App& app, const SDL_Event& event)
     touch.mouseAiming = true;
     touch.destination.reset();
     touch.pendingSlot.reset();
+    touch.aimFinger.reset();
+    touch.aimPoint.reset();
     app.testMouse.reset();
 }
 
@@ -1085,6 +1240,9 @@ inline bool handleTouch(App& app, const SDL_Event& event)
         touch.magnifier.npcButton.reset();
         touch.worldTap.reset();
         touch.worldTapSlot.reset();
+        cancelTouchTarget(app);
+        touch.targetRelease.reset();
+        touch.castAim.reset();
         touch.stick.reset();
         touch.pointer.reset();
         touch.action.reset();
@@ -1195,8 +1353,11 @@ inline bool handleTouch(App& app, const SDL_Event& event)
 
     if (touch.action == id) {
         touch.dragged |= distance(controlPoint, touch.actionStart) > touch.actionSize * 0.36f;
+        const bool dragAim = touch.dragged && cameraEnabled(app) && locationSpell(app, touch.actionIndex);
+        if (dragAim && onPlayfield && !release) touch.aimPoint = point;
         if (release) {
             touch.action.reset();
+            if (dragAim) touch.aimPoint.reset();
             if (!cancelled && controlsVisible(app)) {
                 const int index = touch.actionIndex;
                 if (index == itemButton && touch.itemShortcut && !touch.itemHeld && !touch.dragged &&
@@ -1206,7 +1367,7 @@ inline bool handleTouch(App& app, const SDL_Event& event)
                 if (index < 6 || ((index < resetZoomButton || buttonVisible(app, index)) &&
                                   (!touch.itemHeld || index != itemButton) &&
                                   contains(buttonBounds(app, index), controlPoint))) {
-                    runButton(app, index, controlPoint, inside);
+                    runButton(app, index, controlPoint, point, inside, onPlayfield);
                 }
             }
             if (touch.actionIndex == bagButton || touch.actionIndex == bookButton) touch.inventoryButtons = false;
@@ -1256,7 +1417,8 @@ inline bool handleTouch(App& app, const SDL_Event& event)
         if (release) touch.pointer.reset();
         return true;
     }
-    if (cameraFinger(app, finger, point, onPlayfield)) return true;
+    const bool cameraTap = onPlayfield && !app.armed && !touch.targetRelease;
+    if (cameraFinger(app, finger, point, cameraTap) || targetFinger(app, finger, point, onPlayfield)) return true;
     if (!touch.pointer && app.tradeScreens && (inside || !down) &&
         app.tradeScreens->touchStock(finger, controlPoint, view.viewWidth, view.viewHeight)) {
         app.testMouse = raw;
@@ -1287,6 +1449,11 @@ inline bool handleTouch(App& app, const SDL_Event& event)
         }
 
     }
+    if (inside && app.armed && controlsVisible(app) && cameraEnabled(app)) {
+        // Native bar and panel touches put the spell down. Only the playfield can confirm it.
+        cancelTouchTarget(app);
+        return true;
+    }
     if (inside && !touch.camera.consumed && !touch.pointer) {
         touch.pointer = id;
         touch.pointerStart = raw;
@@ -1312,7 +1479,17 @@ inline PadSteer steerTouch(App& app, PadSteer fallback)
     if (!controlsVisible(app)) {
         touch.destination.reset();
         touch.attack = false;
+        if (!touch.mouseAiming && !app.pads.padInUse()) cancelTouchTarget(app);
         return fallback;
+    }
+    if (castAimActive()) {
+        setCombatCursor(app, touch.castAim->point, touch.castAim->sprite);
+    } else {
+        touch.castAim.reset();
+    }
+    if (!app.armed && touch.aimFinger) {
+        touch.aimFinger.reset();
+        touch.aimPoint.reset();
     }
     if (touch.mouseAiming) return fallback;
     auto& client = app.live->client();
@@ -1401,6 +1578,8 @@ inline void drawTouch(const App& app, TouchLayer layer = TouchLayer::InGame, con
         const bool bagOpen = app.inventory && app.inventory->isOpen();
         const bool bookOpen = app.book && app.book->isOpen();
         const bool selected = touch.pendingSlot == i ||
+                              (i < 5 && app.armed && !app.armed->ability && !app.armed->trap &&
+                               slot == app.armed->id && locationSpell(app, i)) ||
                               (i == invButton && (touch.inventoryButtons || bagOpen || bookOpen)) ||
                               (i == bagButton && bagOpen) || (i == bookButton && bookOpen) ||
                               (i == useButton && touch.menu == TouchMenu::Use) ||

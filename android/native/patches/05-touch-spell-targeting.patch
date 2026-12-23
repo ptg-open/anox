@@ -1,0 +1,131 @@
+--- a/noxsdl/src/quickbar.cpp
++++ b/noxsdl/src/quickbar.cpp
+@@ -1291,6 +1291,24 @@
+ 
+ } // namespace
+ 
++/// Commits an armed action at the cursor already supplied by the input device.
++void castArmed(App& app, App::Armed a)
++{
++    auto& client = app.live->client();
++    if (a.trap) {
++        buildTrap(app); // where the cursor is
++    } else if (nox::client::isModAbility(a.id)) {
++        useModBarAbility(app, a.id); // (noxcpp: a mod's, at the click)
++    } else if (a.ability) {
++        client.useAbility(static_cast<std::uint8_t>(a.id));
++    } else {
++        const std::array<std::uint32_t, 1> spells{a.id};
++        client.castSpells(spells, false);
++        app.lastTargetFlag = false;
++        noteCast(app, a.id);
++    }
++}
++
+ /// The left button in a game, to what's on top first: a spell waiting for its target, the
+ /// book, the inventory, the bars. Whether one of them took it.
+ bool leftMouse(App& app, bool down, float x, float y)
+@@ -1317,18 +1335,7 @@
+                 auto& client = app.live->client();
+                 client.setCursor(static_cast<int>(app.camera.left() + x / app.camera.zoom),
+                                  static_cast<int>(app.camera.top() + y / app.camera.zoom));
+-                if (a.trap) {
+-                    buildTrap(app); // where the cursor is
+-                } else if (nox::client::isModAbility(a.id)) {
+-                    useModBarAbility(app, a.id); // (noxcpp: a mod's, at the click)
+-                } else if (a.ability) {
+-                    client.useAbility(static_cast<std::uint8_t>(a.id));
+-                } else {
+-                    const std::array<std::uint32_t, 1> spells{a.id};
+-                    client.castSpells(spells, false);
+-                    app.lastTargetFlag = false;
+-                    noteCast(app, a.id);
+-                }
++                castArmed(app, a);
+             }
+         }
+         return true;
+--- a/noxsdl/src/pad/pad_play.cpp
++++ b/noxsdl/src/pad/pad_play.cpp
+@@ -20,6 +20,14 @@
+ #include <string_view>
+ 
+ namespace noxsdl {
++
++/// How long a cast's aim is held: its chant (a phoneme every three frames) and a little for the
++/// server's word that it began.
++std::uint64_t spellAimHoldMs(const App& app, std::uint32_t spell)
++{
++    const auto* def = spell != 0 ? app.things.findSpell(spell) : nullptr;
++    return 400 + (def ? def->phonemes.size() : 0) * 100;
++}
+ 
+ namespace {
+ 
+@@ -263,14 +271,6 @@
+ }
+ 
+ // ---------------------------------------------------------------------------- casts
+-
+-/// How long a cast's aim is held: its chant (a phoneme every three frames) and a little for the
+-/// server's word that it began.
+-std::uint64_t castHoldMs(const App& app, std::uint32_t spell)
+-{
+-    const auto* def = spell != 0 ? app.things.findSpell(spell) : nullptr;
+-    return 400 + (def ? def->phonemes.size() : 0) * 100;
+-}
+ 
+ /// The cursor put on a cast's aim and sent at once, ahead of the cast; held there through its chant.
+ void aimCast(App& app, pad::SpellAim kind, std::uint32_t spell)
+@@ -296,7 +296,7 @@
+         client.flushCursor();
+         s.castAt = point;
+         s.castTarget = sprite;
+-        s.castUntilMs = SDL_GetTicks() + castHoldMs(app, spell);
++        s.castUntilMs = SDL_GetTicks() + spellAimHoldMs(app, spell);
+         if (app.scriptPad) {
+             SDL_Log("pad: 3D cast %u aimed at %.0f, %.0f (target %d)", spell, point.x, point.y, sprite ? static_cast<int>(*sprite) : -1);
+         }
+@@ -315,7 +315,7 @@
+     setPointer(app, *point);
+     s.castAt = point;
+     s.castTarget = sprite;
+-    s.castUntilMs = SDL_GetTicks() + castHoldMs(app, spell);
++    s.castUntilMs = SDL_GetTicks() + spellAimHoldMs(app, spell);
+     if (app.scriptPad) {
+         SDL_Log("pad: cast %u aimed at %.0f, %.0f (target %d)", spell, point->x, point->y, sprite ? static_cast<int>(*sprite) : -1);
+     }
+@@ -592,7 +592,7 @@
+         if (isSlotControl(c)) {
+             const auto aim = slotAim(app, static_cast<std::size_t>(c[10] - '1'));
+             if (app.view3d.active()) {
+-                app.view3d.noteCast(castHoldMs(app, aim ? aim->second : 0)); // (facing the crosshair, as after 1-5)
++                app.view3d.noteCast(spellAimHoldMs(app, aim ? aim->second : 0)); // (facing the crosshair, as after 1-5)
+             }
+             if (aim && aim->first != pad::SpellAim::Self) {
+                 aimCast(app, aim->first, aim->second);
+--- a/noxsdl/src/live_scene.cpp
++++ b/noxsdl/src/live_scene.cpp
+@@ -303,7 +303,7 @@
+     SDL_FPoint cursor{app.camera.left() + mouse.x / app.camera.zoom,
+                       app.camera.top() + mouse.y / app.camera.zoom};
+ #if defined(SDL_PLATFORM_ANDROID)
+-    if (android::touch.worldTap) cursor = *android::touch.worldTap;
++    if (const auto pick = android::touchPickPoint()) cursor = *pick;
+ #endif
+     const float cursorX = cursor.x;
+     const float cursorY = cursor.y;
+--- a/noxsdl/src/main.cpp
++++ b/noxsdl/src/main.cpp
+@@ -3418,7 +3418,10 @@
+     drawKillFeed(*app);
+     drawOsk(*app); // ((noxcpp) the pad's on-screen keyboard, while it's up)
+     drawPadModeAsk(*app); // ((noxcpp) which to play with, while it's asked)
+-    drawCursor(*app, app->live && !briefing ? app->cursorType : CursorType::Select, app->camera.zoom);
++#if defined(SDL_PLATFORM_ANDROID)
++    if (!noxsdl::android::drawTouchTarget(*app))
++#endif
++        drawCursor(*app, app->live && !briefing ? app->cursorType : CursorType::Select, app->camera.zoom);
+     if (app->live && app->cinematics && !app->live->client().downloadPercent()) {
+         // The fades over everything, the pointer too (mainloop's fades' draw with 1). Not while a
+         // map downloads: the exe's download screen runs its own loop, which draws
